@@ -94,7 +94,7 @@ government_setup_on_action = {
 		initialize_starting_federation_on_action
 		
 		# Legislatures
-		initialize_starting_legislature_on_action
+		initialize_starting_assembly_on_action
 		
 		# Laws
 		province_taxes_on_action
@@ -112,12 +112,9 @@ government_update_on_action = {
 		no_longer_federation_ruler_on_action
 		
 		# Legislatures
-		initialize_new_legislature_on_action
-		
-		abolish_legislature_on_action
-		
-		reattach_legislature_on_action
-		merge_legislatures_on_action
+		abolish_assembly_on_action
+		merge_assemblies_on_action
+		change_assembly_title_on_action
 		
 		# Laws
 		province_taxes_on_action
@@ -452,6 +449,155 @@ no_longer_federation_ruler_on_action = {
 	}
 }
 
+##############
+# ASSEMBLIES #
+##############
+initialize_starting_assembly_on_action = {
+	trigger = { has_realm_law_flag = democratic_assembly }
+	effect = { initialize_starting_assembly = yes }
+}
+assembly_term_length_tick_on_action = { # Progress toward the next election
+	trigger = { NOT = { has_variable = assembly_election } }
+	effect = {
+		change_variable = { name = assembly_term_length add = 1 }
+		if = { # Maximum term length reached, call a general election
+			limit = { var:assembly_term_length >= holder.max_assembly_term_length }
+			holder = {
+				switch = {
+					trigger = has_realm_law
+					republic_assembly_composition_elected_barony = { initiate_general_election = { TIER = barony } }
+					republic_assembly_composition_elected_county = { initiate_general_election = { TIER = county } }
+					republic_assembly_composition_elected_duchy = { initiate_general_election = { TIER = duchy } }
+					fallback = { trigger_event = { on_action = abolish_assembly_on_action } }
+				}
+			}
+		}
+		else = { # Continue progressing
+			trigger_event = { on_action = assembly_term_length_tick_on_action months = 1 }
+		}
+	}
+}
+assembly_election_tick_on_action = { # Progress toward the end of the election
+	trigger = { has_variable = assembly_election }
+	effect = {
+		change_variable = { name = assembly_election add = 1 }
+		if = {
+			limit = { var:assembly_election >= election_length }
+			remove_variable = assembly_election
+			resolve_general_election = yes
+		}
+		else = { trigger_event = { on_action = assembly_election_tick_on_action months = 1 } }
+	}
+}
+abolish_assembly_on_action = { # Call this whenever an elected assembly is made oligarchic or abolished
+	trigger = {
+		NOT = { has_realm_law_flag = democratic_assembly }
+		any_held_title = {
+			OR = {
+				has_variable = assembly_term_length
+				has_variable = assembly_election
+				has_variable_list = ridings
+				has_variable_map = assembly_members
+				has_variable_map = party_leaders
+			}
+		}
+	}
+	effect = {
+		every_held_title = {
+			limit = {
+				OR = {
+					has_variable = assembly_term_length
+					has_variable = assembly_election
+					has_variable_list = ridings
+					has_variable_map = assembly_members
+					has_variable_map = party_leaders
+				}
+			}
+			remove_variable = assembly_term_length
+			remove_variable = assembly_election
+			remove_variable = assembly_members
+			remove_variable = party_leaders
+			save_temporary_scope_as = temp_assembly_title
+			every_in_list = {
+				variable = ridings
+				save_temporary_scope_as = temp_riding
+				every_in_variable_map = {
+					variable = candidates
+					limit = { "scope:temp_riding.variable_map(candidates|THIS)" = scope:temp_assembly_title }
+					scope:temp_riding = { remove_from_variable_map = { name = candidates key = PREV } }
+				}
+			}
+		}
+	}
+}
+merge_assemblies_on_action = { # We have multiple titles with assemblies for some reason
+	trigger = {
+		NOT = { exists = scope:previous_title }
+		has_realm_law_flag = democratic_assembly
+		any_held_title = {
+			this != holder.primary_title
+			OR = {
+				has_variable = assembly_term_length
+				has_variable = assembly_election
+				has_variable_list = ridings
+				has_variable_map = assembly_members
+				has_variable_map = party_leaders
+			}
+		}
+	}
+	effect = {
+		every_held_title = {
+			limit = {
+				this != holder.primary_title
+				OR = {
+					has_variable = assembly_term_length
+					has_variable = assembly_election
+					has_variable_list = ridings
+					has_variable_map = assembly_members
+					has_variable_map = party_leaders
+				}
+			}
+			save_scope_as = previous_title
+			ROOT = { trigger_event = { on_action = change_assembly_title_on_action } }
+		}
+	}
+}
+change_assembly_title_on_action = { # We changed our primary title, move all relevant information to the new one
+	trigger = {
+		exists = scope:previous_title
+		has_realm_law_flag = democratic_assembly
+	}
+	effect = {
+		primary_title = { save_scope_as = new_title }
+		scope:previous_title = {
+			if = {
+				limit = {
+					has_variable = assembly_term_length
+					scope:new_title = { NOT = { has_variable = assembly_term_length } }
+				}
+				scope:new_title = {
+					set_variable = { name = assembly_term_length value = scope:previous_title.var:assembly_term_length }
+					trigger_event_on_next_month = { TYPE = on_action ID = assembly_term_length_tick_on_action }
+				}
+				remove_variable = assembly_term_length
+			}
+			if = {
+				limit = {
+					has_variable = assembly_election
+					scope:new_title = { NOT = { has_variable = assembly_election } }
+				}
+				scope:new_title = {
+					set_variable = { name = assembly_election value = scope:previous_title.var:assembly_election }
+					trigger_event_on_next_month = { TYPE = on_action ID = assembly_election_tick_on_action }
+				}
+				remove_variable = assembly_election
+			}
+		}
+		transfer_assembly_members = { OLD_ASSEMBLY = scope:previous_title NEW_ASSEMBLY = scope:new_title }
+		transfer_assembly_parties = { OLD_ASSEMBLY = scope:previous_title NEW_ASSEMBLY = scope:new_title }
+		transfer_assembly_elections = { OLD_ASSEMBLY = scope:previous_title NEW_ASSEMBLY = scope:new_title }
+	}
+}
 ################
 # LEGISLATURES #
 ################

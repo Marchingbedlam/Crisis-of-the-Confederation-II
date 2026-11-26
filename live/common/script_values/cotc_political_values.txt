@@ -1,4 +1,193 @@
-﻿##########################
+﻿###########################
+# ELECTED ASSEMBLY VALUES #
+###########################
+election_length = 3
+election_timeout = 4
+max_assembly_term_length = {
+	switch = {
+		trigger = has_realm_law
+		two_year_terms_law = { add = 24 }
+		four_year_terms_law = { add = 48 }
+		six_year_terms_law = { add = 72 }
+		eight_year_terms_law = { add = 96 }
+		ten_year_terms_law = { add = 120 }
+		fallback = { add = 72 }
+	}
+	subtract = election_length
+}
+assembly_election_score = {
+	save_temporary_scope_as = candidate
+	scope:assembly_title.holder = {
+		switch = {
+			trigger = has_realm_law
+			republic_assembly_composition_elected_barony = { scope:riding = { county = { add = assembly_election_score_by_county } } }
+			republic_assembly_composition_elected_county = { scope:riding = { add = assembly_election_score_by_county } }
+			republic_assembly_composition_elected_duchy = {
+				every_sub_realm_county = {
+					limit = { target_is_de_jure_liege_or_above = scope:riding }
+					add = {
+						value = assembly_election_score_by_county
+						multiply = county_population
+					}
+				}
+				divide = {
+					every_sub_realm_county = {
+						limit = { target_is_de_jure_liege_or_above = scope:riding }
+						add = county_population
+					}
+					min = 1
+				}
+			}
+		}
+	}
+	# Candidate's Prestige
+	add = {
+		value = prestige_level
+		multiply = 3
+	}
+	# Skill Effects
+	add = {
+		value = diplomacy
+		subtract = 10
+		multiply = 3
+	}
+}
+assembly_election_score_by_county = {
+	value = 0
+	title_province = {
+		rite = { save_temporary_scope_as = temp_rite }
+		culture = { save_temporary_scope_as = temp_culture }
+	}
+	# Opinion of incumbent
+	if = {
+		limit = { scope:assembly_title = { is_target_in_variable_list = { name = incumbents target = scope:candidate } } }
+		add = county_opinion
+	}
+	scope:candidate = {
+		# Opinion of candidate's ideology and credibility
+		add = {
+			value = 0
+			if = {
+				limit = { scope:temp_rite = { rite_hostility_level = { target = scope:candidate.rite value = 3 } } }
+				subtract = 50
+			}
+			else_if = {
+				limit = { scope:temp_rite = { rite_hostility_level = { target = scope:candidate.rite value = 2 } } }
+				subtract = 25
+			}
+			else = {
+				add = {
+					value = piety_level
+					multiply = 5
+				}
+			}
+			multiply = scope:temp_rite.fervor
+			divide = 100
+		}
+		# Opinion of candidate's personality
+		if = {
+			limit = { num_virtuous_traits = { value >= 5 target = scope:temp_rite } }
+			add = 25
+		}
+		else_if = {
+			limit = { num_virtuous_traits = { value >= 4 target = scope:temp_rite } }
+			add = 20
+		}
+		else_if = {
+			limit = { num_virtuous_traits = { value >= 3 target = scope:temp_rite } }
+			add = 15
+		}
+		else_if = {
+			limit = { num_virtuous_traits = { value >= 2 target = scope:temp_rite } }
+			add = 10
+		}
+		else_if = {
+			limit = { num_virtuous_traits = { value >= 1 target = scope:temp_rite } }
+			add = 5
+		}
+		if = {
+			limit = { num_sinful_traits = { value >= 5 target = scope:temp_rite } }
+			subtract = 25
+		}
+		else_if = {
+			limit = { num_sinful_traits = { value >= 4 target = scope:temp_rite } }
+			subtract = 20
+		}
+		else_if = {
+			limit = { num_sinful_traits = { value >= 3 target = scope:temp_rite } }
+			subtract = 15
+		}
+		else_if = {
+			limit = { num_sinful_traits = { value >= 2 target = scope:temp_rite } }
+			subtract = 10
+		}
+		else_if = {
+			limit = { num_sinful_traits = { value >= 1 target = scope:temp_rite } }
+			subtract = 5
+		}
+		# Skill effects
+		if = {
+			limit = { scope:temp_rite = { has_doctrine = doctrine_military_power } }
+			add = {
+				value = martial
+				subtract = 10
+				multiply = 3
+			}
+		}
+		if = {
+			limit = { scope:temp_rite = { has_doctrine = doctrine_commercial_power } }
+			add = {
+				value = stewardship
+				subtract = 10
+				multiply = 3
+			}
+		}
+		if = {
+			limit = {
+				scope:temp_rite = {
+					OR = {
+						has_doctrine = doctrine_technocratic_power
+						has_doctrine = doctrine_theocratic_power
+					}
+				}
+			}
+			add = {
+				value = learning
+				subtract = 10
+				multiply = 3
+			}
+		}
+		# Cultural bias
+		if = {
+			limit = { NOT = { culture = scope:temp_culture } }
+			divide = {
+				value = 2
+				if = {
+					limit = { scope:temp_rite = { has_doctrine = doctrine_particularism } }
+					multiply = 5
+				}
+			}
+		}
+		# Sexism
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						is_male_cotc = no
+						scope:temp_rite = { has_doctrine = doctrine_gender_male_dominated }
+					}
+					AND = {
+						is_female_cotc = no
+						scope:temp_rite = { has_doctrine = doctrine_gender_female_dominated }
+					}
+				}
+			}
+			divide = 10
+		}
+	}
+}
+
+##########################
 # LEGISLATOR INFORMATION #
 # Constants
 miniscule_campaign_strength_change = 0.01

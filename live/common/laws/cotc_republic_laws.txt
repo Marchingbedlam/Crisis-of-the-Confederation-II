@@ -1,0 +1,548 @@
+﻿### COTC ASSEMBLY LAWS ###
+republic_assembly_composition_federal = { # Federal Council
+	law_group_type = republic_assembly_composition_laws
+	index = 6
+	flag = federal_assembly
+	
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_federal
+	}
+	can_have = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_federal
+	}
+	
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	pass_cost = { prestige = total_republic_law_prestige_cost }
+	on_pass = {
+		gdp_consume_republic_assembly_preparation_effect = yes
+		gdp_spend_pledged_law_approvers_effect = yes
+	}
+	on_after_pass = {
+		trigger_event = { on_action = abolish_assembly_on_action }
+		update_assembly = yes
+	}
+	
+	assembly = {
+		major = { # Liege, member state rulers
+			sources = { liege vassals }
+			limit = {
+				OR = {
+					gdp_is_assembly_head_trigger = yes
+					AND = {
+						is_adult = yes
+						subject_contract_has_flag = federal_member_state
+					}
+				}
+			}
+		}
+	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_assembly_composition_federal_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+
+	ai_will_do = { value = ai_will_do_republic_assembly_composition_federal_value }
+}
+# REPRESENTATIVE ASSEMBLIES #
+republic_assembly_composition_elected_barony = { # Baronies elect representatives
+	law_group_type = republic_assembly_composition_laws
+	index = 7
+	flag = democratic_assembly
+	
+	can_keep = {
+		should_have_assembly_trigger = yes
+		custom_tooltip = {
+			text = AT_LEAST_TWO_BARONIES
+			any_sub_realm_barony = { count >= 2 }
+		}
+	}
+	can_have = {
+		should_have_assembly_trigger = yes
+		custom_tooltip = {
+			text = AT_LEAST_TWO_BARONIES
+			any_sub_realm_barony = { count >= 2 }
+		}
+		custom_tooltip = {
+			text = AT_MOST_THIRTY_BARONIES
+			any_sub_realm_barony = { count <= 30 }
+		}
+	}
+	
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	pass_cost = { prestige = total_republic_law_prestige_cost }
+	on_pass = {
+		gdp_consume_republic_assembly_preparation_effect = yes
+		gdp_spend_pledged_law_approvers_effect = yes
+	}
+	on_after_pass = {
+		initiate_general_election = { TIER = barony }
+		update_assembly = yes
+	}
+	
+	assembly = {
+		major = { # Liege, party leaders
+			sources = { liege courtiers }
+			limit = {
+				OR = {
+					gdp_is_assembly_head_trigger = yes
+					AND = {
+						is_adult = yes
+						in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders }
+						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+					}
+				}
+			}
+		}
+		minor = { # Other elected representatives
+			sources = { courtiers }
+			limit = {
+				is_adult = yes
+				in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = assembly_members }
+				NOT = { in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders } }
+				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+			}
+		}
+	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_assembly_composition_elected_barony_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+
+	ai_will_do = { value = ai_will_do_republic_assembly_composition_elected_barony_value }
+}
+republic_assembly_composition_elected_county = { # Counties elect representatives
+	law_group_type = republic_assembly_composition_laws
+	index = 8
+	flag = democratic_assembly
+	
+	can_keep = {
+		should_have_assembly_trigger = yes
+		custom_tooltip = {
+			text = AT_LEAST_TWO_COUNTIES
+			any_sub_realm_county = { count >= 2 }
+		}
+	}
+	can_have = {
+		should_have_assembly_trigger = yes
+		custom_tooltip = {
+			text = AT_LEAST_TWO_COUNTIES
+			any_sub_realm_county = { count >= 2 }
+		}
+		custom_tooltip = {
+			text = AT_MOST_THIRTY_COUNTIES
+			any_sub_realm_county = { count <= 30 }
+		}
+	}
+	
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	pass_cost = { prestige = total_republic_law_prestige_cost }
+	on_pass = {
+		gdp_consume_republic_assembly_preparation_effect = yes
+		gdp_spend_pledged_law_approvers_effect = yes
+	}
+	on_after_pass = {
+		initiate_general_election = { TIER = county }
+		update_assembly = yes
+	}
+	
+	assembly = {
+		major = { # Liege, party leaders
+			sources = { liege courtiers }
+			limit = {
+				OR = {
+					gdp_is_assembly_head_trigger = yes
+					AND = {
+						is_adult = yes
+						in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders }
+						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+					}
+				}
+			}
+		}
+		minor = { # Other elected representatives
+			sources = { courtiers }
+			limit = {
+				is_adult = yes
+				in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = assembly_members }
+				NOT = { in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders } }
+				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+			}
+		}
+	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_assembly_composition_elected_county_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+
+	ai_will_do = { value = ai_will_do_republic_assembly_composition_elected_county_value }
+}
+republic_assembly_composition_elected_duchy = { # Duchies elect representatives
+	law_group_type = republic_assembly_composition_laws
+	index = 9
+	flag = democratic_assembly
+	
+	can_keep = {
+		should_have_assembly_trigger = yes
+		custom_tooltip = {
+			text = AT_LEAST_TWO_DUCHIES
+			any_sub_realm_duchy = { count >= 2 }
+		}
+	}
+	can_have = {
+		should_have_assembly_trigger = yes
+		custom_tooltip = {
+			text = AT_LEAST_TWO_DUCHIES
+			any_sub_realm_duchy = { count >= 2 }
+		}
+	}
+	
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	pass_cost = { prestige = total_republic_law_prestige_cost }
+	on_pass = {
+		gdp_consume_republic_assembly_preparation_effect = yes
+		gdp_spend_pledged_law_approvers_effect = yes
+	}
+	on_after_pass = {
+		initiate_general_election = { TIER = duchy }
+		update_assembly = yes
+	}
+	
+	assembly = {
+		major = { # Liege, party leaders
+			sources = { liege courtiers }
+			limit = {
+				OR = {
+					gdp_is_assembly_head_trigger = yes
+					AND = {
+						is_adult = yes
+						in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders }
+						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+					}
+				}
+			}
+		}
+		minor = { # Other elected representatives
+			sources = { courtiers }
+			limit = {
+				is_adult = yes
+				in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = assembly_members }
+				NOT = { in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders } }
+				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+			}
+		}
+	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_assembly_composition_elected_duchy_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+
+	ai_will_do = { value = ai_will_do_republic_assembly_composition_elected_duchy_value }
+}
+# POWER-BASE SPECIFIC ASSEMBLIES #
+republic_assembly_composition_military = { # Military Junta
+	law_group_type = republic_assembly_composition_laws
+	index = 10
+	flag = oligarchic_assembly
+	
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_military
+	}
+	can_have = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_military
+	}
+	
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	pass_cost = { prestige = total_republic_law_prestige_cost }
+	on_pass = {
+		gdp_consume_republic_assembly_preparation_effect = yes
+		gdp_spend_pledged_law_approvers_effect = yes
+	}
+	on_after_pass = {
+		trigger_event = { on_action = abolish_assembly_on_action }
+		update_assembly = yes
+	}
+	
+	assembly = {
+		major = { # Liege, marshal, county+ military vassals
+			sources = { vassals liege courtiers }
+			limit = {
+				OR = {
+					gdp_is_assembly_head_trigger = yes
+					AND = {
+						is_adult = yes
+						OR = {
+							AND = {
+								government_has_flag = government_is_military
+								highest_held_title_tier >= tier_county
+							}
+							liege ?= { cp:councillor_marshal = PREV }
+						}
+						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+					}
+				}
+			}
+		}
+		minor = { # Barony military vassals, knights
+			sources = { baronies courtiers }
+			limit = {
+				is_adult = yes
+				OR = {
+					AND = {
+						government_has_flag = government_is_military
+						highest_held_title_tier = tier_barony
+					}
+					is_knight = yes
+				}
+				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+			}
+		}
+	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_assembly_composition_military_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+
+	ai_will_do = { value = ai_will_do_republic_assembly_composition_military_value }
+}
+republic_assembly_composition_commercial = { # Board of Directors
+	law_group_type = republic_assembly_composition_laws
+	index = 11
+	flag = oligarchic_assembly
+	
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_commercial
+	}
+	can_have = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_commercial
+	}
+	
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	pass_cost = { prestige = total_republic_law_prestige_cost }
+	on_pass = {
+		gdp_consume_republic_assembly_preparation_effect = yes
+		gdp_spend_pledged_law_approvers_effect = yes
+	}
+	on_after_pass = {
+		trigger_event = { on_action = abolish_assembly_on_action }
+		update_assembly = yes
+	}
+	
+	assembly = {
+		major = { # Liege, patrician vassals
+			sources = { vassals liege }
+			limit = {
+				OR = {
+					gdp_is_assembly_head_trigger = yes
+					AND = {
+						any_held_title = { is_noble_family_title = yes }
+						is_adult = yes
+						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+					}
+				}
+			}
+		}
+		minor = { # Commercial vassals
+			sources = { vassals baronies }
+			limit = {
+				government_has_flag = government_is_commercial
+				NOT = { any_held_title = { is_noble_family_title = yes } }
+				is_adult = yes
+				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+			}
+		}
+	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_assembly_composition_commercial_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+
+	ai_will_do = { value = ai_will_do_republic_assembly_composition_commercial_value }
+}
+republic_assembly_composition_technocratic = { # Administrative Council
+	law_group_type = republic_assembly_composition_laws
+	index = 12
+	flag = oligarchic_assembly
+	
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_technocratic
+	}
+	can_have = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_technocratic
+	}
+	
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	pass_cost = { prestige = total_republic_law_prestige_cost }
+	on_pass = {
+		gdp_consume_republic_assembly_preparation_effect = yes
+		gdp_spend_pledged_law_approvers_effect = yes
+	}
+	on_after_pass = {
+		trigger_event = { on_action = abolish_assembly_on_action }
+		update_assembly = yes
+	}
+	
+	assembly = {
+		major = { # Liege, councillors
+			sources = { vassals liege courtiers }
+			limit = {
+				OR = {
+					gdp_is_assembly_head_trigger = yes
+					AND = {
+						is_councillor = yes
+						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+					}
+				}
+			}
+		}
+		minor = { # Technocratic vassals
+			sources = { vassals baronies }
+			limit = {
+				government_has_flag = government_is_technocratic
+				is_councillor = no
+				is_adult = yes
+				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+			}
+		}
+	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_assembly_composition_technocratic_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+
+	ai_will_do = { value = ai_will_do_republic_assembly_composition_technocratic_value }
+}
+republic_assembly_composition_theocratic = { # Holy Synod
+	law_group_type = republic_assembly_composition_laws
+	index = 13
+	flag = oligarchic_assembly
+	
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_theocratic
+	}
+	can_have = {
+		should_have_assembly_trigger = yes
+		government_has_flag = government_is_theocratic
+	}
+	
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	pass_cost = { prestige = total_republic_law_prestige_cost }
+	on_pass = {
+		gdp_consume_republic_assembly_preparation_effect = yes
+		gdp_spend_pledged_law_approvers_effect = yes
+	}
+	on_after_pass = {
+		trigger_event = { on_action = abolish_assembly_on_action }
+		update_assembly = yes
+	}
+	
+	assembly = {
+		major = { # Liege, theocratic vassals
+			sources = { vassals liege }
+			limit = {
+				OR = {
+					gdp_is_assembly_head_trigger = yes
+					AND = {
+						is_adult = yes
+						government_has_flag = government_is_theocratic
+						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+					}
+				}
+			}
+		}
+		minor = { # All other clergy
+			sources = { baronies courtiers }
+			limit = {
+				is_clergy = yes
+				is_adult = yes
+				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
+			}
+		}
+	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_assembly_composition_theocratic_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+
+	ai_will_do = { value = ai_will_do_republic_assembly_composition_theocratic_value }
+}

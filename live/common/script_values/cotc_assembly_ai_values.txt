@@ -1,0 +1,989 @@
+﻿### ASSEMBLY COMPOSITION AI VALUES ###
+ai_will_do_republic_assembly_composition_federal_value = {
+	if = { # General conservatism, mimicking higher assemblies
+		limit = { highest_liege_matching_rule:uses_assembly = { has_realm_law = republic_assembly_composition_federal } }
+		add = 1
+	}
+	if = { # This is a personal tenet for us
+		limit = { has_personal_tenet = tenet_federalism }
+		add = 1
+	}
+	if = { # Political interest
+		limit = { ai_greed > 0 }
+		if = {
+			limit = { subject_contract_has_flag = federal_member_state }
+			add = 1
+		}
+		else = { subtract = 1 }
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_assembly_composition_federal_value = {
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	value = {
+		value = 0
+		desc = LAW_BASE_RELUCTANCE_DESC
+	}
+	
+	# I would lose my seat!
+	if = {
+		limit = {
+			NOT = { this = scope:assembly_ruler }
+			NOT = { subject_contract_has_flag = federal_member_state }
+			ai_greed > -25
+		}
+		add = {
+			value = -25
+			subtract = ai_greed
+			max = 0
+			desc = LAW_WOULD_LOSE_SEAT
+		}
+	}
+	
+	# Opinion
+	add = {
+		value = ai_law_approval_opinion_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_OPINION_DESC
+	}
+	# House relation
+	add = {
+		value = ai_law_approval_house_relation_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_HOUSE_RELATION_DESC
+	}
+	
+	# Ideological values
+	if = {
+		limit = {
+			OR = {
+				rite = { rite_has_tenet = tenet_federalism }
+				has_personal_tenet = tenet_federalism
+			}
+			ai_zeal > 0
+		}
+		add = {
+			value = ai_zeal
+			multiply = 0.5
+			desc = LAW_SUPPORTS_FEDERALISM
+		}
+	}
+	if = {
+		limit = {
+			scope:assembly_ruler = { has_realm_law_flag = democratic_assembly }
+			ai_authoritarianism < 0
+		}
+		add = {
+			value = ai_authoritarianism
+			multiply = 0.5
+			desc = LAW_SUPPORTS_DEMOCRACY
+		}
+	}
+	else_if = {
+		limit = {
+			scope:assembly_ruler = { has_realm_law_flag = oligarchic_assembly }
+			ai_authoritarianism > 0
+		}
+		add = {
+			value = ai_authoritarianism
+			multiply = -0.5
+			desc = LAW_SUPPORTS_OLIGARCHY
+		}
+	}
+}
+ai_will_do_republic_assembly_composition_elected_barony_value = {
+	if = { # General conservatism, mimicking higher assemblies
+		limit = { highest_liege_matching_rule:uses_assembly = { has_realm_law = republic_assembly_composition_elected_barony } }
+		add = 1
+	}
+	if = { # We currently have an oligarchic assembly
+		limit = { highest_liege_matching_rule:uses_assembly = { has_realm_law_flag = oligarchic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			subtract = 1
+		}
+		else = { # We hate oligarchy
+			add = 1
+		}
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_assembly_composition_elected_barony_value = {
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	value = {
+		value = 0
+		desc = LAW_BASE_RELUCTANCE_DESC
+	}
+	
+	# I would lose my seat!
+	if = {
+		limit = {
+			NOT = { this = scope:assembly_ruler }
+			scope:assembly_ruler = { NOT = { has_realm_law_flag = democratic_assembly } } # Has a decent chance of winning one of the new seats
+			ai_greed > -25
+		}
+		add = {
+			value = -25
+			subtract = ai_greed
+			max = 0
+			desc = LAW_WOULD_LOSE_SEAT
+		}
+	}
+	
+	# Opinion
+	add = {
+		value = ai_law_approval_opinion_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_OPINION_DESC
+	}
+	# House relation
+	add = {
+		value = ai_law_approval_house_relation_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_HOUSE_RELATION_DESC
+	}
+	
+	# Ideological factors
+	if = {
+		limit = { scope:assembly_ruler = { has_realm_law_flag = oligarchic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = -0.5
+				desc = LAW_SUPPORTS_OLIGARCHY
+			}
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = -0.5
+				desc = LAW_SUPPORTS_DEMOCRACY
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ai_zeal > 0
+			scope:assembly_ruler = { has_realm_law = republic_assembly_composition_federal }
+			OR = {
+				rite = { rite_has_tenet = tenet_federalism }
+				has_personal_tenet = tenet_federalism
+			}
+		}
+		add = {
+			add = ai_zeal
+			multiply = -0.5
+			desc = LAW_SUPPORTS_FEDERALISM
+		}
+	}
+	else_if = {
+		limit = { ai_rationality > 0 }
+		if = {
+			limit = { scope:assembly_ruler = { has_realm_law = republic_assembly_composition_elected_county } }
+			if = {
+				limit = { scope:assembly_ruler = { any_sub_realm_county = { count < 2 } } }
+				add = {
+					add = ai_rationality
+					min = 0
+					desc = LAW_ASSEMBLY_IS_TOO_SMALL
+				}
+			}
+			else = {
+				add = {
+					add = ai_rationality
+					multiply = -0.5
+					max = 0
+					desc = LAW_ASSEMBLY_WOULD_BE_TOO_LARGE
+				}
+			}
+		}
+		else_if = {
+			limit = { scope:assembly_ruler = { has_realm_law = republic_assembly_composition_elected_duchy } }
+			if = {
+				limit = { scope:assembly_ruler = { any_sub_realm_duchy = { count < 2 } } }
+				add = {
+					add = ai_rationality
+					min = 0
+					desc = LAW_ASSEMBLY_IS_TOO_SMALL
+				}
+			}
+			else = {
+				add = {
+					add = ai_rationality
+					multiply = -0.5
+					max = 0
+					desc = LAW_ASSEMBLY_WOULD_BE_TOO_LARGE
+				}
+			}
+		}
+	}
+	
+}
+ai_will_do_republic_assembly_composition_elected_county_value = {
+	if = { # General conservatism, mimicking higher assemblies
+		limit = {
+			highest_liege_matching_rule:uses_assembly = {
+				OR = {
+					has_realm_law = republic_assembly_composition_elected_barony
+					has_realm_law = republic_assembly_composition_elected_county
+				}
+			}
+		}
+		add = 1
+	}
+	if = { # We currently have an oligarchic assembly
+		limit = { highest_liege_matching_rule:uses_assembly = { has_realm_law_flag = oligarchic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			subtract = 1
+		}
+		else = { # We hate oligarchy
+			add = 1
+		}
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_assembly_composition_elected_county_value = {
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	value = {
+		value = 0
+		desc = LAW_BASE_RELUCTANCE_DESC
+	}
+	
+	# I would lose my seat!
+	if = {
+		limit = {
+			NOT = { this = scope:assembly_ruler }
+			scope:assembly_ruler = { NOT = { has_realm_law = republic_assembly_composition_elected_duchy } } # Has a decent chance of winning one of the new seats
+			ai_greed > -25
+		}
+		add = {
+			value = -25
+			subtract = ai_greed
+			max = 0
+			desc = LAW_WOULD_LOSE_SEAT
+		}
+	}
+	
+	# Opinion
+	add = {
+		value = ai_law_approval_opinion_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_OPINION_DESC
+	}
+	# House relation
+	add = {
+		value = ai_law_approval_house_relation_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_HOUSE_RELATION_DESC
+	}
+	
+	# Ideological factors
+	if = {
+		limit = { scope:assembly_ruler = { has_realm_law_flag = oligarchic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = -0.5
+				desc = LAW_SUPPORTS_OLIGARCHY
+			}
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = -0.5
+				desc = LAW_SUPPORTS_DEMOCRACY
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ai_zeal > 0
+			scope:assembly_ruler = { has_realm_law = republic_assembly_composition_federal }
+			OR = {
+				rite = { rite_has_tenet = tenet_federalism }
+				has_personal_tenet = tenet_federalism
+			}
+		}
+		add = {
+			add = ai_zeal
+			multiply = -0.5
+			desc = LAW_SUPPORTS_FEDERALISM
+		}
+	}
+	else_if = {
+		limit = { ai_rationality > 0 }
+		if = {
+			limit = {
+				scope:assembly_ruler = {
+					has_realm_law = republic_assembly_composition_elected_barony
+					any_sub_realm_barony = { count > 30 }
+				}
+			}
+			add = {
+				add = ai_rationality
+				multiply = 0.5
+				desc = LAW_ASSEMBLY_IS_TOO_LARGE
+			}
+		}
+		else_if = {
+			limit = { scope:assembly_ruler = { has_realm_law = republic_assembly_composition_elected_duchy } }
+			if = {
+				limit = { scope:assembly_ruler = { any_sub_realm_duchy = { count < 2 } } }
+				add = {
+					add = ai_rationality
+					min = 0
+					desc = LAW_ASSEMBLY_IS_TOO_SMALL
+				}
+			}
+			else = {
+				add = {
+					add = ai_rationality
+					multiply = -0.5
+					max = 0
+					desc = LAW_ASSEMBLY_WOULD_BE_TOO_LARGE
+				}
+			}
+		}
+	}
+}
+ai_will_do_republic_assembly_composition_elected_duchy_value = {
+	if = { # General conservatism, mimicking higher assemblies
+		limit = {
+			highest_liege_matching_rule:uses_assembly = {
+				OR = {
+					has_realm_law = republic_assembly_composition_elected_barony
+					has_realm_law = republic_assembly_composition_elected_county
+					has_realm_law = republic_assembly_composition_elected_duchy
+				}
+			}
+		}
+		add = 1
+	}
+	if = { # We currently have an oligarchic assembly
+		limit = { highest_liege_matching_rule:uses_assembly = { has_realm_law_flag = oligarchic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			subtract = 1
+		}
+		else = { # We hate oligarchy
+			add = 1
+		}
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_assembly_composition_elected_duchy_value = {
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	value = {
+		value = 0
+		desc = LAW_BASE_RELUCTANCE_DESC
+	}
+	
+	# I would lose my seat!
+	if = {
+		limit = {
+			NOT = { this = scope:assembly_ruler }
+			ai_greed > -25
+		}
+		add = {
+			value = -25
+			subtract = ai_greed
+			max = 0
+			desc = LAW_WOULD_LOSE_SEAT
+		}
+	}
+	
+	# Opinion
+	add = {
+		value = ai_law_approval_opinion_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_OPINION_DESC
+	}
+	# House relation
+	add = {
+		value = ai_law_approval_house_relation_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_HOUSE_RELATION_DESC
+	}
+	
+	# Ideological factors
+	if = {
+		limit = { scope:assembly_ruler = { has_realm_law_flag = oligarchic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = -0.5
+				desc = LAW_SUPPORTS_OLIGARCHY
+			}
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = -0.5
+				desc = LAW_SUPPORTS_DEMOCRACY
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ai_zeal > 0
+			scope:assembly_ruler = { has_realm_law = republic_assembly_composition_federal }
+			OR = {
+				rite = { rite_has_tenet = tenet_federalism }
+				has_personal_tenet = tenet_federalism
+			}
+		}
+		add = {
+			add = ai_zeal
+			multiply = -0.5
+			desc = LAW_SUPPORTS_FEDERALISM
+		}
+	}
+	else_if = {
+		limit = {
+			ai_rationality > 0
+			scope:assembly_ruler = {
+				trigger_if = {
+					limit = { has_realm_law = republic_assembly_composition_elected_barony }
+					any_sub_realm_barony = { count > 30 }
+				}
+				trigger_else_if = {
+					limit = { has_realm_law = republic_assembly_composition_elected_county }
+					any_sub_realm_county = { count > 30 }
+				}
+				trigger_else = { always = no }
+			}
+		}
+		add = {
+			add = ai_rationality
+			multiply = 0.5
+			desc = LAW_ASSEMBLY_IS_TOO_LARGE
+		}
+	}
+}
+ai_will_do_republic_assembly_composition_oligarchy_value = {
+	if = { # General conservatism, mimicking higher assemblies
+		limit = { highest_liege_matching_rule:uses_assembly = { has_realm_law_flag = oligarchic_assembly } }
+		add = 1
+	}
+	else_if = { # We currently have a democratic assembly
+		limit = { highest_liege_matching_rule:uses_assembly = { has_realm_law_flag = democratic_assembly } }
+		if = { # We hate democracy
+			limit = { ai_authoritarianism > 0 }
+			add = 1
+		}
+		else = { # We're okay with democracy
+			subtract = 1
+		}
+	}
+}
+ai_will_do_republic_assembly_composition_military_value = {
+	add = ai_will_do_republic_assembly_composition_oligarchy_value
+	if = { # Support for military rule in particular
+		limit = { ai_hawkishness > 0 }
+		add = 1
+	}
+	else_if = {
+		limit = { ai_hawkishness < 0 }
+		subtract = 1
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_assembly_composition_military_value = {
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	value = {
+		value = 0
+		desc = LAW_BASE_RELUCTANCE_DESC
+	}
+	
+	# I would lose my seat!
+	if = {
+		limit = {
+			NOT = { this = scope:assembly_ruler }
+			NOT = { this = scope:assembly_ruler.cp:councillor_marshal }
+			NOT = { government_has_flag = government_is_military }
+			is_knight = no
+			ai_greed > -25
+		}
+		add = {
+			value = -25
+			subtract = ai_greed
+			max = 0
+			desc = LAW_WOULD_LOSE_SEAT
+		}
+	}
+	
+	# Opinion
+	add = {
+		value = ai_law_approval_opinion_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_OPINION_DESC
+	}
+	# House relation
+	add = {
+		value = ai_law_approval_house_relation_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_HOUSE_RELATION_DESC
+	}
+	
+	# Ideological factors
+	if = {
+		limit = { scope:assembly_ruler = { has_realm_law_flag = democratic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = 0.5
+				desc = LAW_SUPPORTS_OLIGARCHY
+			}
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = 0.5
+				desc = LAW_SUPPORTS_DEMOCRACY
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ai_zeal > 0
+			scope:assembly_ruler = { has_realm_law = republic_assembly_composition_federal }
+			OR = {
+				rite = { rite_has_tenet = tenet_federalism }
+				has_personal_tenet = tenet_federalism
+			}
+		}
+		add = {
+			add = ai_zeal
+			multiply = -0.5
+			desc = LAW_SUPPORTS_FEDERALISM
+		}
+	}
+	if = {
+		limit = { ai_hawkishness != 0 }
+		add = {
+			add = ai_hawkishness
+			multiply = 0.25
+			desc = LAW_HAWKISHNESS
+		}
+	}
+}
+ai_will_do_republic_assembly_composition_commercial_value = {
+	add = ai_will_do_republic_assembly_composition_oligarchy_value
+	if = { # Support for commercial rule in particular
+		limit = { has_personal_tenet = tenet_capitalism }
+		add = 1
+	}
+	else_if = {
+		limit = { has_personal_tenet = tenet_communal_possessions }
+		subtract = 1
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_assembly_composition_theocratic_value = {
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	value = {
+		value = 0
+		desc = LAW_BASE_RELUCTANCE_DESC
+	}
+	
+	# I would lose my seat!
+	if = {
+		limit = {
+			NOT = { this = scope:assembly_ruler }
+			NOT = { any_held_title = { is_noble_family_title = yes } }
+			NOT = { government_has_flag = government_is_commercial }
+			ai_greed > -25
+		}
+		add = {
+			value = -25
+			subtract = ai_greed
+			max = 0
+			desc = LAW_WOULD_LOSE_SEAT
+		}
+	}
+	
+	# Opinion
+	add = {
+		value = ai_law_approval_opinion_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_OPINION_DESC
+	}
+	# House relation
+	add = {
+		value = ai_law_approval_house_relation_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_HOUSE_RELATION_DESC
+	}
+	
+	# Ideological factors
+	if = {
+		limit = { scope:assembly_ruler = { has_realm_law_flag = democratic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = 0.5
+				desc = LAW_SUPPORTS_OLIGARCHY
+			}
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = 0.5
+				desc = LAW_SUPPORTS_DEMOCRACY
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ai_zeal > 0
+			scope:assembly_ruler = { has_realm_law = republic_assembly_composition_federal }
+			OR = {
+				rite = { rite_has_tenet = tenet_federalism }
+				has_personal_tenet = tenet_federalism
+			}
+		}
+		add = {
+			add = ai_zeal
+			multiply = -0.5
+			desc = LAW_SUPPORTS_FEDERALISM
+		}
+	}
+	if = {
+		limit = { ai_zeal != 0 }
+		if = {
+			limit = {
+				OR = {
+					rite = { rite_has_tenet = tenet_capitalism }
+					has_personal_tenet = tenet_capitalism
+				}
+			}
+			add = {
+				add = ai_zeal
+				multiply = 0.25
+				min = 0
+				desc = LAW_SUPPORTS_CAPITALISM
+			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					rite = { rite_has_tenet = tenet_communal_possessions }
+					has_personal_tenet = tenet_communal_possessions
+				}
+			}
+			add = {
+				add = ai_zeal
+				multiply = -0.25
+				max = 0
+				desc = LAW_OPPOSES_CAPITALISM
+			}
+		}
+	}
+}
+ai_will_do_republic_assembly_composition_technocratic_value = {
+	add = ai_will_do_republic_assembly_composition_oligarchy_value
+	if = { # Support for technocratic rule in particular
+		limit = { ai_intellectualism > 0 }
+		add = 1
+	}
+	else_if = {
+		limit = { ai_intellectualism < 0 }
+		subtract = 1
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_assembly_composition_technocratic_value = {
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	value = {
+		value = 0
+		desc = LAW_BASE_RELUCTANCE_DESC
+	}
+	
+	# I would lose my seat!
+	if = {
+		limit = {
+			NOT = { this = scope:assembly_ruler }
+			NOT = { government_has_flag = government_is_technocratic }
+			is_councillor = no
+			ai_greed > -25
+		}
+		add = {
+			value = -25
+			subtract = ai_greed
+			max = 0
+			desc = LAW_WOULD_LOSE_SEAT
+		}
+	}
+	
+	# Opinion
+	add = {
+		value = ai_law_approval_opinion_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_OPINION_DESC
+	}
+	# House relation
+	add = {
+		value = ai_law_approval_house_relation_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_HOUSE_RELATION_DESC
+	}
+	
+	# Ideological factors
+	if = {
+		limit = { scope:assembly_ruler = { has_realm_law_flag = democratic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = 0.5
+				desc = LAW_SUPPORTS_OLIGARCHY
+			}
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = 0.5
+				desc = LAW_SUPPORTS_DEMOCRACY
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ai_zeal > 0
+			scope:assembly_ruler = { has_realm_law = republic_assembly_composition_federal }
+			OR = {
+				rite = { rite_has_tenet = tenet_federalism }
+				has_personal_tenet = tenet_federalism
+			}
+		}
+		add = {
+			add = ai_zeal
+			multiply = -0.5
+			desc = LAW_SUPPORTS_FEDERALISM
+		}
+	}
+	if = {
+		limit = { ai_intellectualism != 0 }
+		add = {
+			add = ai_intellectualism
+			multiply = 0.25
+			desc = LAW_INTELLECTUALISM
+		}
+	}
+}
+ai_will_do_republic_assembly_composition_theocratic_value = {
+	add = ai_will_do_republic_assembly_composition_oligarchy_value
+	if = { # Support for theocratic rule in particular
+		limit = { ai_zeal > 0 }
+		add = 1
+	}
+	else_if = {
+		limit = { ai_zeal < 0 }
+		subtract = 1
+	}
+	if = { # Political interest
+		limit = { ai_greed > 0 }
+		if = {
+			limit = { is_clergy = yes }
+			add = 1
+		}
+		else = { subtract = 1 }
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_assembly_composition_theocratic_value = {
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	value = {
+		value = 0
+		desc = LAW_BASE_RELUCTANCE_DESC
+	}
+	
+	# I would lose my seat!
+	if = {
+		limit = {
+			NOT = { this = scope:assembly_ruler }
+			NOT = { government_has_flag = government_is_theocratic }
+			is_clergy = no
+			ai_greed > -25
+		}
+		add = {
+			value = -25
+			subtract = ai_greed
+			max = 0
+			desc = LAW_WOULD_LOSE_SEAT
+		}
+	}
+	
+	# Opinion
+	add = {
+		value = ai_law_approval_opinion_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_OPINION_DESC
+	}
+	# House relation
+	add = {
+		value = ai_law_approval_house_relation_value
+		multiply = 0.5
+		desc = LAW_PROPOSER_HOUSE_RELATION_DESC
+	}
+	
+	# Ideological factors
+	if = {
+		limit = { scope:assembly_ruler = { has_realm_law_flag = democratic_assembly } }
+		if = { # We like oligarchy
+			limit = { ai_authoritarianism > 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = 0.5
+				desc = LAW_SUPPORTS_OLIGARCHY
+			}
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			add = {
+				add = ai_authoritarianism
+				multiply = 0.5
+				desc = LAW_SUPPORTS_DEMOCRACY
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			ai_zeal > 0
+			scope:assembly_ruler = { has_realm_law = republic_assembly_composition_federal }
+			OR = {
+				rite = { rite_has_tenet = tenet_federalism }
+				has_personal_tenet = tenet_federalism
+			}
+		}
+		add = {
+			add = ai_zeal
+			multiply = -0.5
+			desc = LAW_SUPPORTS_FEDERALISM
+		}
+	}
+	if = {
+		limit = { ai_zeal != 0 }
+		add = {
+			add = ai_zeal
+			multiply = 0.25
+			desc = LAW_ZEAL
+		}
+	}
+}

@@ -1,4 +1,31 @@
-﻿eligible_legislator_candidate_trigger = {
+﻿in_assembly_group = {
+	save_temporary_scope_as = temp_char
+	$ASSEMBLY$ = { save_temporary_scope_as = temp_assembly }
+	custom_tooltip = {
+		text = IN_ASSEMBLY_GROUP_$GROUP$
+		$ASSEMBLY$ = { is_key_in_variable_map = { name = $GROUP$ target = scope:temp_char } }
+	}
+}
+eligible_assembly_candidate_trigger = {
+	is_capable_adult = yes
+	is_alive = yes
+	is_landed = no
+}
+initial_assembly_candidate_trigger = {
+	NOT = { $ASSEMBLY$ = { is_key_in_variable_map = { name = assembly_members key = PREV } } }
+	OR = {
+		is_ruler = no
+		liege = $ASSEMBLY$.holder
+	}
+	# You are interested in politics
+	ai_political_ambition > 0
+	# This is not a demotion to a lower assembly
+	trigger_if = {
+		limit = { is_assembly_member = yes }
+		liege = { tier_difference = { target = $ASSEMBLY$.holder value <= 0 } }
+	}
+}
+eligible_legislator_candidate_trigger = {
 	is_adult = yes
 	is_alive = yes
 	is_incapable = no

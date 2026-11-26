@@ -1,4 +1,33 @@
-﻿should_be_federal_territory_trigger = {
+﻿should_have_assembly_trigger = {
+	government_has_flag = government_has_assembly
+	is_landed = yes
+}
+party_is_legal_in_title = {
+	$TITLE$ = {
+		trigger_if = {
+			limit = { NOT = { exists = state_rite } }
+			always = yes
+		}
+		trigger_if = {
+			limit = { holder = { has_realm_law = single_party_law } }
+			state_rite ?= { rite_hostility_level = { target = $RITE$ value <= 0 } }
+		}
+		trigger_else_if = {
+			limit = { holder = { has_realm_law = restricted_parties_law } }
+			state_rite ?= { rite_hostility_level = { target = $RITE$ value <= 1 } }
+		}
+		trigger_else_if = {
+			limit = { holder = { has_realm_law = extremists_banned_law } }
+			state_rite ?= { rite_hostility_level = { target = $RITE$ value <= 2 } }
+		}
+		trigger_else_if = {
+			limit = { holder = { has_realm_law = freedom_of_thought_law } }
+			state_rite ?= { rite_hostility_level = { target = $RITE$ value <= 3 } }
+		}
+		trigger_else = { always = yes }
+	}
+}
+should_be_federal_territory_trigger = {
 	primary_title = { save_temporary_scope_as = temp_primary_title }
 	$LIEGE$ = {
 		any_held_title = {
