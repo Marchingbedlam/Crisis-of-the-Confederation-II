@@ -19,6 +19,31 @@ later_historical_copper_mine_trigger = {
 	always = no
 }
 
+# Province scope; whether bp3_survey.1060 can roll each mine type
+survey_copper_mine_possible_trigger = {
+	county = { has_potential_for_trade_good = trade_good_type:trade_good_copper }
+	NOR = {
+		later_historical_gold_mine_trigger = yes
+		later_historical_silver_mine_trigger = yes
+	}
+}
+
+survey_silver_mine_possible_trigger = {
+	county = { has_potential_for_trade_good = trade_good_type:trade_good_silver }
+	NOR = {
+		later_historical_gold_mine_trigger = yes
+		later_historical_copper_mine_trigger = yes
+	}
+}
+
+survey_gold_mine_possible_trigger = {
+	county = { has_potential_for_trade_good = trade_good_type:trade_good_gold }
+	NOR = {
+		later_historical_silver_mine_trigger = yes
+		later_historical_copper_mine_trigger = yes
+	}
+}
+
 reminiscing_event_trigger = {
 	is_ai = no
 	has_variable = reminiscing_location
@@ -26,11 +51,30 @@ reminiscing_event_trigger = {
 }
 
 local_guild_trigger = {
+<<<<<<< HEAD
 	always = no
 }
 
 local_guild_compare_trigger = {
 	always = no
+=======
+	OR = {
+		province_has_district = market_district
+		province_has_district = guild_district
+		province_has_district = port_district
+	}
+}
+
+local_guild_compare_trigger = {
+	any_built_regular_district = {
+		OR = {
+			district_type = district_type:villages_district
+			district_type = district_type:market_district
+			district_type = district_type:port_district
+		}
+		free_building_slots > 0
+	}
+>>>>>>> 1.21
 }
 
 landless_inspector_terrain_knowing_the_land_trigger = {

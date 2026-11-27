@@ -24,9 +24,19 @@
  family_name:1 "Family Minded"
  diplomacy_majesty_focus:0 "Political Focus"
  diplomacy_majesty_focus_modifier:1 "[GetFocus('diplomacy_majesty_focus').GetName]"
+<<<<<<< HEAD
  diplomacy_majesty_focus_desc:0 "Political power flows from inspiring trust and showing yourself a true leader."
  diplomacy_majesty_focus_effect_desc:0 "Focusing on Politics grants:"
  majesty_name:1 "Politico"
+=======
+ diplomacy_majesty_focus_desc:0 "Regality flows from ritual, tradition and glory."
+ diplomacy_majesty_focus_effect_desc:0 "Focusing on Majesty grants:"
+ majesty_name:1 "August"
+ diplomacy_merchant_focus: "Silver Tongue"
+ diplomacy_merchant_focus_modifier: "[GetFocus('diplomacy_merchant_focus').GetName]"
+ diplomacy_merchant_focus_desc: "Build influence through contracts, courtesy, and a reputation for profitable friendship."
+ diplomacy_merchant_focus_effect_desc: "Focusing on $diplomacy_merchant_focus$ grants:"
+>>>>>>> 1.21
 
  #Martial
  martial_lifestyle_name:0 "Martial"
@@ -50,6 +60,10 @@
  martial_chivalry_focus_desc:0 "Spreadsheets and machines make war possible, but it is up to us to make it meaningful and true."
  martial_chivalry_focus_effect_desc:0 "Focusing on Heroism grants:"
  chivalry_name:1 "Gallant"
+ martial_merchant_focus: "Competitive"
+ martial_merchant_focus_modifier: "[GetFocus('martial_merchant_focus').GetName]"
+ martial_merchant_focus_desc: "Every market has rivals and every contract is a field of battle."
+ martial_merchant_focus_effect_desc: "Focusing on $martial_merchant_focus$ grants:"
  
  #Intrigue
  intrigue_lifestyle_name:0 "Intrigue"
@@ -70,6 +84,10 @@
  intrigue_intimidation_focus_effect_desc:0 "Focusing on Intimidation grants:"
  intrigue_intimidation_focus_desc:0 "Threats, both overt and subtle, guide the path to true power."
  intimidation_name:0 "Torturer"
+ intrigue_merchant_focus: "Cutthroat"
+ intrigue_merchant_focus_modifier: "[GetFocus('intrigue_merchant_focus').GetName]"
+ intrigue_merchant_focus_desc: "Gold moves most freely when no one asks where it came from."
+ intrigue_merchant_focus_effect_desc: "Focusing on $intrigue_merchant_focus$ grants:"
 
  #Stewardship
  stewardship_lifestyle_name:0 "Stewardship"
@@ -91,6 +109,10 @@
  stewardship_wealth_focus_desc:0 "The whole galaxy turns on the balance of a bank statement."
  stewardship_wealth_focus_effect_desc:0 "Focusing on Economics grants:"
  wealth_name:1 "Avaricious"
+ stewardship_merchant_focus: "Master of Coin"
+ stewardship_merchant_focus_modifier: "[GetFocus('stewardship_merchant_focus').GetName]"
+ stewardship_merchant_focus_desc: "Count every coin, weigh every cargo, and let no opportunity pass unexploited."
+ stewardship_merchant_focus_effect_desc: "Focusing on $stewardship_merchant_focus$ grants:"
  
  #Learning
  learning_lifestyle_name:0 "Learning"
@@ -108,17 +130,25 @@
  medicine_name:1 "Mastery of Self"
  learning_scholarship_focus:0 "Academic Focus"
  learning_scholarship_focus_modifier:1 "[GetFocus('learning_scholarship_focus').GetName]"
+<<<<<<< HEAD
  learning_scholarship_focus_desc:0 "The study of knowledge itself. Debate, ponder, and publish your way to victory."
  learning_scholarship_focus_effect_desc:0 "Focusing on Academics grants:"
  scholarship_name:1 "Academician"
+=======
+ learning_scholarship_focus_desc:0 "The knowledge of those who have come before, the knowledge of those still living, and the knowledge of perpetual truths."
+ learning_scholarship_focus_effect_desc:0 "Focusing on Scholarship grants:"
+ scholarship_name:1 "Scholar"
+ learning_merchant_focus: "Cosmopolitan"
+ learning_merchant_focus_modifier: "[GetFocus('learning_merchant_focus').GetName]"
+ learning_merchant_focus_desc: "Many ports, many tongues, many gods; all are lessons for those willing to listen."
+ learning_merchant_focus_effect_desc: "Focusing on $learning_merchant_focus$ grants:"
+>>>>>>> 1.21
 
  #Wanderer
  wanderer_lifestyle_name: "Wandering"
  wanderer_lifestyle_desc: "Focus on traveling to the corners of the world, seeing great sights that others can only dream of, and surviving to tell the tale."
  wanderer_lifestyle_highlight_desc: "[GetPlayer.Custom('GetWandererLifestyleXPHighlight')]"
  wanderer_lifestyle_highlight: "Because of your [GetTrait('lifestyle_traveler').GetName( GetPlayer )] [trait|E], you gain #P [GetPlayer.Custom('GetLifestyleBoostWanderer')]#! more [experience|E] in this Lifestyle."
- wanderer_lifestyle_adventurer_no_highlight: "Unlocks new [activities|E]\n[hike_i] [monument_expedition_i]"
- wanderer_lifestyle_no_highlight: "Unlocks new [activities|E]\n[inspection_i] [hike_i] [monument_expedition_i]"
  wanderer_journey_focus: "Journey Focus"
  wanderer_journey_focus_modifier: "[GetFocus('wanderer_journey_focus').GetName]"
  wanderer_journey_focus_desc: "Every step is a journey in itself."
@@ -128,7 +158,7 @@
  wanderer_destination_focus_modifier: "[GetFocus('wanderer_destination_focus').GetName]"
  wanderer_destination_focus_desc: "There is a world out there waiting to be seen."
  wanderer_destination_focus_effect_desc: "Focusing on the Destination grants:\n$wanderer_destination_focus_effect$"
- wanderer_destination_focus_effect: "[point_of_interest|E] [prestige|E]: $game_concept_prestige_i$#P +50#!"
+ wanderer_destination_focus_effect: "[point_of_interest|E] [prestige|E]: $game_concept_prestige_i$#P +[GetPlayer.MakeScope.ScriptValue('wanderer_destination_prestige_value')|0]#!"
  wanderer_internal_affairs_focus: "Internal Affairs Focus"
  wanderer_internal_affairs_focus_desc: "Guiding progress and prosperity through a personal touch."
  wanderer_internal_affairs_focus_effect_desc: "Focusing on Internal Affairs grants:\n$wanderer_internal_affairs_focus_effect$"

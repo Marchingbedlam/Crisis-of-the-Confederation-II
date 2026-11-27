@@ -293,6 +293,45 @@ long_beard = {
 	}
 }
 
+<<<<<<< HEAD
+=======
+enclosed_helmet = {
+
+	usage = game
+	enclosed_helmet = {
+			dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_enclosed_helmet
+				template = enclosed_helmet
+				value = 1 # For the randomness to work correctly
+			}
+		}
+	}
+}
+
+hooded_clothes = { # Hoods that are activated by tags on clothes or cloaks
+	usage = game
+	hooded_clothes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes_hoods
+				template = hoods
+				range = {0 1}
+			}
+		}
+
+		outfit_tags = { }
+		weight = {
+			base = 10
+			modifier = {
+			}
+		}
+	}
+}
+
+>>>>>>> 1.21
 special_prophet = {
 
 	usage = game
@@ -420,6 +459,7 @@ special_beardless_eunuch = {
 
 	usage = game
 	selection_behavior = weighted_random
+	priority = 11
 
 	no_body_hair = { # Has no portrait 
 		dna_modifiers = {

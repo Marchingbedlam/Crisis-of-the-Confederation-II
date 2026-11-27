@@ -1594,6 +1594,7 @@
 		# }
 	# }
 
+<<<<<<< HEAD
 	# cost = {
 		# influence = {
 			# value = 0
@@ -1626,6 +1627,53 @@
 			# }
 		# }
 	# }
+=======
+	cost = {
+		influence = {
+			value = 0
+			if = {
+				limit = {
+					is_valid_for_legitimacy_change = no
+					government_has_flag = government_has_influence
+					NOT = {
+						top_participant_group:the_christian_church ?= {
+							has_participant_group_parameter = the_christian_church_withdraw_funds_from_treasury_decision
+						}
+					}
+				}
+				add = massive_influence_value
+			}
+		}
+		piety = {
+			value = 0
+			if = {
+				limit = {
+					is_valid_for_legitimacy_change = no
+					government_has_flag = government_is_ecclesiastical
+					NOT = {
+						top_participant_group:the_christian_church ?= {
+							has_participant_group_parameter = the_christian_church_withdraw_funds_from_treasury_decision
+						}
+					}
+				}
+				add = massive_piety_value
+			}
+		}
+		prestige = {
+			value = 0
+			if = {
+				limit = {
+					is_valid_for_legitimacy_change = no
+					NOR = {
+						government_has_flag = government_is_ecclesiastical
+						government_has_flag = government_has_influence
+					}
+				}
+				add = massive_prestige_value
+			}
+		}
+	}
+>>>>>>> 1.21
 
 	# ai_potential = {
 		# OR = {

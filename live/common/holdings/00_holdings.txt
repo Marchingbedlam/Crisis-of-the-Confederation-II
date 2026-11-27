@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿castle_holding = {
 	primary_building = castle_01
 	buildings = {
@@ -37,12 +38,53 @@
 		ds_surveys_01
 		asteroid_ambushes_01
 
+=======
+﻿#Ordering here is also ordering in the game.
+#Every District that is locked by another district must appear above that district.
+#Keep Color Groups Together
+
+castle_holding = {
+	primary_district = castle_holding_district
+
+	districts = {
+		household_district
+
+		#Rural (shows at top when unlocked)
+		manor_houses_district
+		religious_community_district
+
+		#Economy
+		market_district
+		guild_district
+		port_district
+
+		#Urban 
+		entertainment_district
+		patrician_district
+		temple_district
+
+		#Fortifications/Control
+		walls_district
+		border_forts_district
+
+		#Rural / Urban entry (these two unlock all above, so the ones that are unlocked will show above the other unlocking district - you do not want to build both)
+		villages_district
+		urban_housing_district
+
+
+		#Military
+		military_district
+
+		#Civic/Capital
+		bureaucratic_district
+>>>>>>> 1.21
 	}
 }
 
 tribal_holding = {
-	primary_building = tribe_01
+	primary_district = tribal_holding_district
 
+<<<<<<< HEAD
 	buildings = {
 		# COTC Buildings
 		ice_collector_01
@@ -62,18 +104,22 @@ tribal_holding = {
 		hillside_grazing_01
 		warrior_lodges_01
 		horse_pastures_01
+=======
+	districts = {
+		port_district
+		tribal_economy_prestige_district
+		tribal_military_district
+		tribal_wanua_district
+	}
+>>>>>>> 1.21
 
-		common_tradeport_01 # only for trade_ports_enabled_for_tribals culture parameter
-
-		oath_warriors_building_01
-		oath_faithful_building_01
-		oath_poor_building_01
-		
-		monastic_schools_01 # only for the monastic_schools_allowed_in_every_holding_type faith tenet
+	parameters = {
+		no_sprawl
 	}
 }
 
 city_holding = {
+<<<<<<< HEAD
 	primary_building = city_01
 	buildings = {
 		# COTC Buildings
@@ -112,11 +158,48 @@ city_holding = {
 		manufactories_01
 
 	}
+=======
+	primary_district = city_holding_district
+>>>>>>> 1.21
 
 	can_be_inherited = yes
+
+	districts = {
+		household_district
+		
+		#Rural (shows at top when unlocked)
+		manor_houses_district
+		religious_community_district
+
+		#Economy
+		market_district
+		guild_district
+		port_district
+
+		#Urban 
+		entertainment_district
+		patrician_district
+		temple_district
+
+		#Fortifications/Control
+		walls_district
+		border_forts_district
+
+		#Rural / Urban entry (these two unlock all above, so the ones that are unlocked will show above the other unlocking district - you do not want to build both)
+		villages_district
+		urban_housing_district
+
+		#Military
+		military_district
+
+		#Civic/Capital
+		bureaucratic_district
+		
+	}
 }
 
 church_holding = {
+<<<<<<< HEAD
 	primary_building = temple_01
 	buildings = {
 		# COTC Buildings
@@ -157,17 +240,92 @@ church_holding = {
 		propaganda_01
 		diplomatic_corps_01
 	}
+=======
+	primary_district = temple_holding_district
+>>>>>>> 1.21
 
 	can_be_inherited = yes
+
+	districts = {
+		#Rural (shows at top when unlocked)
+		manor_houses_district
+		religious_community_district
+
+		#Economy
+		market_district
+		guild_district
+		port_district
+
+		#Urban 
+		entertainment_district
+		patrician_district
+		temple_district
+
+		#Fortifications/Control
+		walls_district
+		border_forts_district
+
+		#Rural / Urban entry (these two unlock all above, so the ones that are unlocked will show above the other unlocking district - you do not want to build both)
+		villages_district
+		urban_housing_district
+
+		#Military
+		military_district
+
+		#Civic/Capital
+		bureaucratic_district
+	}
+}
+
+temple_citadel_holding = {
+	primary_district = temple_citadel_holding_district
+
+	can_be_inherited = yes
+
+	districts = {
+		household_district
+
+		#Religious
+		mandala_district
+
+		#Rural (shows at top when unlocked)
+		manor_houses_district
+		religious_community_district
+
+		#Economy
+		market_district
+		guild_district
+		port_district
+
+		#Urban 
+		entertainment_district
+		patrician_district
+		temple_district
+
+		#Fortifications/Control
+		walls_district
+		border_forts_district
+
+		#Rural / Urban entry (these two unlock all above, so the ones that are unlocked will show above the other unlocking district - you do not want to build both)
+		villages_district
+		urban_housing_district
+
+		#Military
+		military_district
+
+		#Civic/Capital
+		bureaucratic_district
+	}
 }
 
 nomad_holding = {
-	primary_building = nomadic_camp_01
+	primary_district = nomad_holding_district
 	counts_toward_domain_limit_if_disabled = no
 	can_be_inherited = yes
 	required_heir_government_types = { nomad_government }
 
 	parameters = {
+		no_sprawl
 		no_buildings
 		no_levies
 		county_fertility
@@ -175,7 +333,7 @@ nomad_holding = {
 }
 
 herder_holding = {
-	primary_building = herder_camp_01
+	primary_district = herder_holding_district 
 	counts_toward_domain_limit_if_disabled = no
 	can_be_inherited = yes
 	required_heir_government_types = {
@@ -184,11 +342,13 @@ herder_holding = {
 	}
 	
 	parameters = {
+		no_sprawl
 		no_buildings
 		no_levies
 		county_fertility
 	}
 }
+<<<<<<< HEAD
 
 temple_citadel_holding = {
 	primary_building = temple_citadel_01
@@ -234,3 +394,5 @@ temple_citadel_holding = {
 
 	can_be_inherited = yes
 }
+=======
+>>>>>>> 1.21

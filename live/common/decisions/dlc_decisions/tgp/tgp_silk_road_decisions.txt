@@ -18,6 +18,7 @@
 		# hegemony = 36
 	# }
 
+<<<<<<< HEAD
 	# is_shown = {
 		# exists = situation:silk_road_situation
 		# OR = {
@@ -42,6 +43,34 @@
 		# is_adult = yes
 		# gold >= major_gold_value
 	# }	
+=======
+	is_shown = {
+		exists = situation:silk_road_situation
+		OR = {
+			is_ai = no
+			any_character_situation = { situation_type = silk_road_situation }
+		}
+		OR = {
+			has_tgp_dlc_trigger = yes # All Under Heaven
+			has_gdp_dlc_trigger = yes # Silk & Silver
+		}
+		is_playable_character = yes
+
+		#There is no point in showing this decision if you cannot benefit from going at all:
+		OR = {
+			silk_road_valid_market_to_visit_trigger = { SUB_REGION = china }
+			silk_road_valid_market_to_visit_trigger = { SUB_REGION = tibet }
+			silk_road_valid_market_to_visit_trigger = { SUB_REGION = india }
+			silk_road_valid_market_to_visit_trigger = { SUB_REGION = central_asia }
+			silk_road_valid_market_to_visit_trigger = { SUB_REGION = transcaspia }
+			silk_road_valid_market_to_visit_trigger = { SUB_REGION = occident }
+		}
+	}
+
+	is_valid = {
+		is_adult = yes
+	}	
+>>>>>>> 1.21
 
 	# is_valid_showing_failures_only = {
 		# is_available_adult = yes
@@ -49,6 +78,7 @@
 		# is_incapable = no
 	# }
 
+<<<<<<< HEAD
 	# widget = {
 		# gui = "decision_view_widget_option_list_generic"
 		# controller = decision_option_list_controller
@@ -442,6 +472,410 @@
 			# }
 		# }
 	# }
+=======
+	cost = {
+		gold = major_gold_value
+	}
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "THE_SILK_ROAD_AWAITS"
+		show_from_start = yes
+
+		# there are six potential silk road markets
+		item = { # Chang'an
+			value = c_jingzhao
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = no_building_at_silk_road_market_desc
+					title:b_zhouzhi.title_province = { # Chang'an
+						has_building_with_flag = silk_road_node
+					}
+				}
+				custom_tooltip = {
+					text = no_available_innovation_at_silk_road_market_desc
+					silk_road_valid_market_to_visit_trigger = { SUB_REGION = china }
+				}
+			}
+			localization = visit_silk_road_market_decision_changan
+			icon = "gfx/interface/icons/travel/icon_travel_silk_road_marketplace.dds"
+			ai_chance = {
+				value = 1
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_jingzhao.title_province
+								value <= squared_distance_small
+							}
+						}
+					}
+					multiply = 10
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_jingzhao.title_province
+								value <= squared_distance_large
+							}
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_jingzhao.title_province
+								value > squared_distance_huge
+							}
+						}
+					}
+					multiply = 0.1
+				}
+			}
+		}
+		item = { # Lhasa
+			value = c_lhasa
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = no_building_at_silk_road_market_desc
+					title:b_potala.title_province = { # Lhasa
+						has_building_with_flag = silk_road_node
+					}
+	            }
+				custom_tooltip = {
+					text = no_available_innovation_at_silk_road_market_desc
+					silk_road_valid_market_to_visit_trigger = { SUB_REGION = tibet }
+	            }
+			}
+			localization = visit_silk_road_market_decision_lhasa
+			icon = "gfx/interface/icons/travel/icon_travel_silk_road_marketplace.dds"
+			ai_chance = {
+				value = 1
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_lhasa.title_province
+								value <= squared_distance_small
+							}
+						}
+					}
+					multiply = 10
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_lhasa.title_province
+								value <= squared_distance_large
+							}
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_lhasa.title_province
+								value > squared_distance_huge
+							}
+						}
+					}
+					multiply = 0.1
+				}
+			}
+		}
+		item = { # Lahur
+			value = c_lahur
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = no_building_at_silk_road_market_desc
+					title:b_lahur.title_province = { # Lahur
+						has_building_with_flag = silk_road_node
+					}
+	            }
+				custom_tooltip = {
+					text = no_available_innovation_at_silk_road_market_desc
+					silk_road_valid_market_to_visit_trigger = { SUB_REGION = india }
+	            }
+			}
+			localization = visit_silk_road_market_decision_lahur
+			icon = "gfx/interface/icons/travel/icon_travel_silk_road_marketplace.dds"
+			ai_chance = {
+				value = 1
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_lahur.title_province
+								value <= squared_distance_small
+							}
+						}
+					}
+					multiply = 10
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_lahur.title_province
+								value <= squared_distance_large
+							}
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_lahur.title_province
+								value > squared_distance_huge
+							}
+						}
+					}
+					multiply = 0.1
+				}
+			}
+		}
+		item = { # Dunhuang
+			value = c_shazhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = no_building_at_silk_road_market_desc
+					title:b_dunhuang_2.title_province = { # Dunhuang
+						has_building_with_flag = silk_road_node
+					}
+	            }
+				custom_tooltip = {
+					text = no_available_innovation_at_silk_road_market_desc
+					silk_road_valid_market_to_visit_trigger = { SUB_REGION = central_asia }
+	            }
+			}
+			localization = visit_silk_road_market_decision_dunhuang
+			icon = "gfx/interface/icons/travel/icon_travel_silk_road_marketplace.dds"
+			ai_chance = {
+				value = 1
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_shazhou.title_province # Dunhuang
+								value <= squared_distance_small
+							}
+						}
+					}
+					multiply = 10
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_shazhou.title_province # Dunhuang
+								value <= squared_distance_large
+							}
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_shazhou.title_province # Dunhuang
+								value > squared_distance_huge
+							}
+						}
+					}
+					multiply = 0.1
+				}
+			}
+		}
+		item = { # Gurganj
+			value = c_gurganj
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = no_building_at_silk_road_market_desc
+					title:b_gurganj.title_province = { # Gurganj
+						has_building_with_flag = silk_road_node
+					}
+	            }
+				custom_tooltip = {
+					text = no_available_innovation_at_silk_road_market_desc
+					silk_road_valid_market_to_visit_trigger = { SUB_REGION = transcaspia }
+	            }
+			}
+			localization = visit_silk_road_market_decision_gurganj
+			icon = "gfx/interface/icons/travel/icon_travel_silk_road_marketplace.dds"
+			ai_chance = {
+				value = 1
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_gurganj.title_province
+								value <= squared_distance_small
+							}
+						}
+					}
+					multiply = 10
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_gurganj.title_province
+								value <= squared_distance_large
+							}
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_gurganj.title_province
+								value > squared_distance_huge
+							}
+						}
+					}
+					multiply = 0.1
+				}
+			}
+		}
+		item = { # Tabriz
+			value = c_tabriz
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = no_building_at_silk_road_market_desc
+					title:b_tabriz.title_province = { # Tabriz
+						has_building_with_flag = silk_road_node
+					}
+	            }
+				custom_tooltip = {
+					text = no_available_innovation_at_silk_road_market_desc
+					silk_road_valid_market_to_visit_trigger = { SUB_REGION = occident }
+	            }
+			}
+			localization = visit_silk_road_market_decision_tabriz
+			icon = "gfx/interface/icons/travel/icon_travel_silk_road_marketplace.dds"
+			ai_chance = {
+				value = 1
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_tabriz.title_province
+								value <= squared_distance_small
+							}
+						}
+					}
+					multiply = 10
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_tabriz.title_province
+								value <= squared_distance_large
+							}
+						}
+					}
+					multiply = 2
+				}
+				if = {
+					limit = {
+						root.location = {
+							squared_distance = {
+								target = title:c_tabriz.title_province
+								value > squared_distance_huge
+							}
+						}
+					}
+					multiply = 0.1
+				}
+			}
+		}
+	}
+
+	effect = {
+		switch = {
+			trigger = yes
+			scope:c_tabriz = { # Tabriz
+				title:c_tabriz = { tgp_silk_road_decision_scope_effect = yes }
+			}
+			scope:c_jingzhao = { # Chang'an
+				title:c_jingzhao = { tgp_silk_road_decision_scope_effect = yes }
+			}
+			scope:c_lahur = { # Lahur
+				title:c_lahur = { tgp_silk_road_decision_scope_effect = yes }
+			}
+			scope:c_shazhou = { # Dunhuang
+				title:c_shazhou = { tgp_silk_road_decision_scope_effect = yes }
+			}
+			scope:c_lhasa = { # Lhasa
+				title:c_lhasa = { tgp_silk_road_decision_scope_effect = yes }
+			}
+			scope:c_gurganj = { # Gurganj
+				title:c_gurganj = { tgp_silk_road_decision_scope_effect = yes }
+			}
+		}
+		if = {
+			limit = { exists = scope:destination_province }
+			# EVENTS
+			if = {
+				limit = { scope:destination_province = root.location }
+				trigger_event = { id = tgp_silk_road_events.0010 }
+			}
+			else = {
+				custom_tooltip = travel_silk_road_market_desc
+				start_travel_plan = {
+					destination = scope:destination_province
+					on_arrival_event = tgp_silk_road_events.0010
+					travel_with_domicile = no
+					return_trip = yes
+					on_travel_planner_cancel_event = tgp_silk_road_events.0011
+					players_use_planner = yes
+					#on_arrival_destinations = last
+				}
+			}
+			if = {
+				limit = { government_has_flag = government_is_merchant }
+				custom_tooltip = visit_silk_road_market_merchant_rewards_tt
+			}
+			else = {
+				if = {
+					limit = { exists = scope:innovation_temp }
+					custom_tooltip = potential_innovation_at_silk_road_market_desc
+				}
+				custom_tooltip = travel_silk_road_market_innovation_warning_tt
+			}
+			if = {
+				limit = {
+					root.location = {
+						squared_distance = {
+							target = scope:destination_province
+							value >= squared_distance_huge
+						}
+					}
+				}
+				custom_tooltip = travel_silk_road_market_long_tt
+			}
+		}
+	}
+>>>>>>> 1.21
 	
 	# ai_potential = {
 		# is_at_war = no

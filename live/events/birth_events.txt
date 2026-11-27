@@ -1551,17 +1551,16 @@ birth.1003 = {
 	lower_center_portrait =  scope:child
 	lower_right_portrait =  scope:child_2
 	trigger = {
-		OR = {
-			scope:father = scope:real_father
-			AND = {
-				scope:father != scope:real_father
-				scope:father = {
-					NOT = {
-						any_known_secret = {
-							secret_owner = scope:mother
-							secret_type = secret_disputed_heritage
-							secret_target = scope:child
-						}
+		trigger_if = {
+			limit = {
+				scope:real_father ?= { this != scope:father }
+			}
+			scope:father = {
+				NOT = {
+					any_known_secret = {
+						secret_owner = scope:mother
+						secret_type = secret_disputed_heritage
+						secret_target = scope:child
 					}
 				}
 			}
@@ -1938,8 +1937,8 @@ birth.1006 = {
 		animation = newborn
 		outfit_tags = { nightgown }
 	}
-	lower_left_portrait = scope:child
-	lower_center_portrait =  scope:child_2
+	lower_center_portrait =  scope:child
+	lower_left_portrait = scope:child_2
 	lower_right_portrait = scope:spouse_of_mother
 
 	trigger = {
@@ -1961,6 +1960,18 @@ birth.1006 = {
 				reveal_to_without_events_effect = {
 					CHARACTER = root
 				}
+			}
+		}
+		scope:child = {
+			if = {
+				limit = { has_trait = bastard }
+				show_as_tooltip = { add_trait_force_tooltip = bastard }
+			}
+		}
+		scope:child_2 ?= {
+			if = {
+				limit = { has_trait = bastard }
+				show_as_tooltip = { add_trait_force_tooltip = bastard }
 			}
 		}
 	}
@@ -3449,18 +3460,33 @@ birth.8011 = {
 				liege_has_co_emperorship_trigger = yes
 				liege = {
 					OR = {
+<<<<<<< HEAD
 						has_title = title:e_byzantium	#Must be the current emperor.
 						has_title = title:e_roman_empire	#Or the other emperor.
+=======
+						capital_county = title:c_byzantion	#Must rule from the Bucoleon Palace.
+						capital_county = title:c_roma # ... or from Rome itself.
+						capital_county = title:c_roma_urbs
+>>>>>>> 1.21
 					}
 					capital_county = title:c_avalon	#Must rule from the Bucoleon Palace.
 				}
 			}
 			trigger_else = {
+<<<<<<< HEAD
 				OR = {
 					has_title = title:e_byzantium	#Must be the current emperor.
 					has_title = title:e_roman_empire	#Or the other emperor.
 				}
 				capital_county = title:c_avalon	#Must rule from the Bucoleon Palace.
+=======
+				is_roman_emperor_trigger = yes
+					OR = {
+						capital_county = title:c_byzantion	#Must rule from the Bucoleon Palace.
+						capital_county = title:c_roma # ... or from Rome itself.
+						capital_county = title:c_roma_urbs
+					}
+>>>>>>> 1.21
 			}
 		}
 		mother = {
@@ -3469,7 +3495,13 @@ birth.8011 = {
 					is_ruler = no
 					exists = location # Security check
 					OR = {
+<<<<<<< HEAD
 						location = title:c_avalon.title_province
+=======
+						location = title:c_byzantion.title_province
+						location = title:c_roma.title_province
+						location = title:c_roma_urbs.title_province
+>>>>>>> 1.21
 						# Be a bit more lenient with co-emperors.
 						AND = {
 							is_diarch = yes

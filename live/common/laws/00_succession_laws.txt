@@ -280,6 +280,10 @@ confederate_partition_succession_law = {
 		}
 	}
 	can_have = {
+		NOR = {
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
 		can_have_confederate_partition_succession_law_trigger = yes
 		trigger_if = {
 			limit = { exists = primary_title }
@@ -315,7 +319,7 @@ confederate_partition_succession_law = {
 	flag = partition_succession_law
 	flag = aristocratic_succession_law
 	modifier = {
-		glory_hound_opinion = 10
+		glory_hound_opinion = 5
 		parochial_opinion = 5
 		belligerent_opinion = -10
 		dynasty_house_opinion = 5
@@ -326,9 +330,25 @@ confederate_partition_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		realm_government_is_aristocratic_trigger = yes
+=======
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_clan
+			government_has_flag = government_is_administrative
+			government_has_flag = government_is_mandala
+			government_has_flag = government_is_celestial
+			government_has_flag = government_is_meritocratic
+			government_has_flag = government_is_steppe_admin
+			government_has_flag = government_is_republic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
+>>>>>>> 1.21
 	}
 }
+
 
 partition_succession_law = {
 	law_group_type = succession_order_laws
@@ -354,15 +374,24 @@ partition_succession_law = {
 		trigger_else = { can_change_partition_succession_law_trigger = yes }
 	}
 	can_have = {
-		# it's failure only block, workaround for showing correct toolip.
-		trigger_if = {
-			limit = {
-				exists = primary_title
+		NOR = {
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
+		OR = {
+			can_have_partition_succession_law_trigger = yes
+			trigger_if = {
+				limit = {
+					exists = primary_title
+				}
 				is_confederation_member = yes
 			}
 			is_confederation_member = yes
 		}
+<<<<<<< HEAD
 		trigger_else = { can_have_partition_succession_law_trigger = yes }
+=======
+>>>>>>> 1.21
 	}
 	should_start_with = {
 		NOR = {
@@ -385,7 +414,7 @@ partition_succession_law = {
 	flag = partition_succession_law
 	flag = aristocratic_succession_law
 	modifier = {
-		glory_hound_opinion = 10
+		glory_hound_opinion = 5
 		parochial_opinion = 5
 		belligerent_opinion = -10
 		player_heir_opinion = 10
@@ -400,9 +429,25 @@ partition_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		realm_government_is_aristocratic_trigger = yes
+=======
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_clan
+			government_has_flag = government_is_administrative
+			government_has_flag = government_is_mandala
+			government_has_flag = government_is_celestial
+			government_has_flag = government_is_meritocratic
+			government_has_flag = government_is_steppe_admin
+			government_has_flag = government_is_republic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
+>>>>>>> 1.21
 	}
 }
+
 
 high_partition_succession_law = {
 	law_group_type = succession_order_laws
@@ -415,7 +460,11 @@ high_partition_succession_law = {
 		can_change_partition_succession_law_trigger = yes
 	}
 	can_have = {
-		NOT = { government_has_flag = government_is_nomadic }
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
 		can_have_high_partition_succession_law_trigger = yes
 	}
 	should_start_with = {
@@ -461,9 +510,25 @@ high_partition_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		realm_government_is_aristocratic_trigger = yes
+=======
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_clan
+			government_has_flag = government_is_administrative
+			government_has_flag = government_is_mandala
+			government_has_flag = government_is_celestial
+			government_has_flag = government_is_meritocratic
+			government_has_flag = government_is_steppe_admin
+			government_has_flag = government_is_republic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
+>>>>>>> 1.21
 	}
 }
+
 
 single_heir_succession_law = {
 	law_group_type = succession_order_laws
@@ -485,8 +550,15 @@ single_heir_succession_law = {
 		NOT = { exists = var:administrative_ui_special_title.holder }
 	}
 	can_have = {
-		NOT = { government_has_flag = government_is_nomadic }
-		can_have_single_heir_succession_law_trigger = yes
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
+		OR = {
+			can_have_single_heir_succession_law_trigger = yes
+			historical_succession_access_single_heir_succession_law_trigger = yes
+		}
 	}
 	can_pass = {
 		can_change_succession_law_trigger = yes
@@ -550,9 +622,29 @@ single_heir_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		realm_government_is_aristocratic_trigger = yes
+=======
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_mandala
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+			government_has_flag = government_is_republic
+		}
+		trigger_if = {
+			limit = {
+				government_has_mechanic = administrative
+			}
+			OR = {
+				is_independent_ruler = yes
+				tgp_is_ceremonial_liege_trigger = yes
+			}
+		}
+>>>>>>> 1.21
 	}
 }
+
 
 single_heir_succession_kurultai_law = {
 	law_group_type = succession_order_laws
@@ -600,6 +692,7 @@ single_heir_succession_kurultai_law = {
 	}
 }
 
+
 single_heir_succession_law_youngest = {
 	law_group_type = succession_order_laws
 	index = 5
@@ -616,7 +709,11 @@ single_heir_succession_law_youngest = {
 		}
 	}
 	can_have = {
-		NOT = { government_has_flag = government_is_nomadic }
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
 		can_have_single_heir_youngest_succession_law_trigger = yes
 	}
 	can_pass = {
@@ -665,9 +762,26 @@ single_heir_succession_law_youngest = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		realm_government_is_aristocratic_trigger = yes
+=======
+		trigger_if = {
+			limit = {
+				government_has_flag = government_is_administrative
+			}
+			is_independent_ruler = yes
+		}
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_mandala
+			government_has_flag = government_is_republic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
+>>>>>>> 1.21
 	}
 }
+
 
 single_heir_dynasty_house = { # LAST CALL
 	law_group_type = succession_order_laws
@@ -685,7 +799,11 @@ single_heir_dynasty_house = { # LAST CALL
 		}
 	}
 	can_have = {
-		NOT = { government_has_flag = government_is_nomadic }
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+		}
 		can_have_single_heir_dynasty_house_trigger = yes
 	}
 	can_pass = {
@@ -747,9 +865,21 @@ single_heir_dynasty_house = { # LAST CALL
 	}
 
 	potential = {
+<<<<<<< HEAD
 		realm_government_is_aristocratic_trigger = yes
+=======
+		NOR = {
+			government_has_flag = government_is_administrative
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_mandala
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_merchant
+			government_has_flag = government_is_republic
+		}
+>>>>>>> 1.21
 	}
 }
+
 
 acclamation_succession_law = {
 	law_group_type = succession_order_laws
@@ -796,6 +926,7 @@ acclamation_succession_law = {
 		always = no # We'll re-add this if we ever need it
 	}
 }
+
 
 appointment_succession_law = {
 	law_group_type = succession_order_laws
@@ -860,11 +991,21 @@ appointment_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		always = no # Should be replaced with more specific appointment types
+=======
+		government_has_mechanic = administrative # Default succession law for all admin types...
+		NOR = { # ... Unless you have a unique succession available
+			government_has_flag = government_is_japan_administrative
+			government_has_flag = government_has_merit
+		}
+		use_governor_appointment_law_trigger = yes
+>>>>>>> 1.21
 	}
 }
 
 #The prowess succession of LAAMPs is determined in code
+
 landless_adventurer_succession_law = {
 	law_group_type = succession_order_laws
 	index = 9
@@ -1005,6 +1146,7 @@ bishop_theocratic_succession_law = {
 	}
 }
 
+
 holy_order_succession_law = {
 	law_group_type = succession_order_laws
 	index = 13
@@ -1033,6 +1175,7 @@ holy_order_succession_law = {
 		can_have_holy_order_succession_law_trigger = yes
 	}
 }
+
 cultural_holy_order_succession_law = {
 	law_group_type = succession_order_laws
 	index = 14
@@ -1059,6 +1202,7 @@ cultural_holy_order_succession_law = {
 		can_have_cultural_holy_order_succession_law_trigger = yes
 	}
 }
+
 monastic_holy_order_succession_law = {
 	law_group_type = succession_order_laws
 	index = 15
@@ -1090,6 +1234,7 @@ monastic_holy_order_succession_law = {
 		can_have_monastic_holy_order_succession_law_trigger = yes
 	}
 }
+
 female_monastic_holy_order_succession_law = {
 	law_group_type = succession_order_laws
 	index = 16
@@ -1116,6 +1261,7 @@ female_monastic_holy_order_succession_law = {
 		can_have_female_monastic_holy_order_succession_law_trigger = yes
 	}
 }
+
 male_monastic_holy_order_succession_law = {
 	law_group_type = succession_order_laws
 	index = 17
@@ -1143,6 +1289,7 @@ male_monastic_holy_order_succession_law = {
 	}
 }
 
+
 mercenary_company_succession_law = {
 	law_group_type = succession_order_laws
 	index = 18
@@ -1166,18 +1313,21 @@ mercenary_company_succession_law = {
 	}
 }
 
+
 city_succession_law = {
 	law_group_type = succession_order_laws
 	index = 19
 
 	can_keep = {
 		can_have_city_succession_law_trigger = yes
+		highest_held_title_tier < tier_county
 	}
 	can_have = {
 		can_have_city_succession_law_trigger = yes
 	}
 	should_start_with = {
 		government_has_flag = government_is_republic
+		highest_held_title_tier < tier_county
 	}
 	succession = {
 		order_of_succession = generate
@@ -1189,9 +1339,114 @@ city_succession_law = {
 	}
 }
 
-clan_antagonistic_partition_succession_law = {
+## Despot "Republics"
+#
+# Feudal posing as a "Republic".
+#
+
+republican_despot_succession_law = {
 	law_group_type = succession_order_laws
 	index = 20
+
+	modifier = {
+		character_capital_popular_opinion_add = -25
+	}
+
+	can_have = {
+		government_has_flag = government_is_republic
+		highest_held_title_tier >= tier_county
+		liege = {
+			OR = {
+				this = root
+				NOT = { government_has_flag = government_is_republic }
+			}
+		}
+	}
+	can_pass = {
+		government_has_flag = government_is_republic
+		capital_county = {
+			county_control >= county_control_baseline
+		}
+		has_realm_law = republic_assembly_authority_legislative
+		has_realm_law = republic_assembly_term_length_indefinite
+		has_realm_law = republic_end_term_law_1
+		has_realm_law = republic_vassal_refusal_2_treason
+		has_realm_law = republic_title_revocation_2_allowed
+		has_realm_law = republic_retract_vassal_2_allowed
+		has_realm_law = republic_banishment_3_unrestricted
+		has_realm_law = republic_execution_3_unrestricted
+	}
+
+	succession = {
+		order_of_succession = inheritance
+		traversal_order = children
+		rank = oldest
+		title_division = single_heir
+	}
+	
+	flag = advanced_succession_law
+	flag = can_designate_heirs
+	
+	modifier = {
+		player_heir_opinion = 20
+		close_relative_opinion = 10
+		republic_government_opinion = -20
+	}
+
+	revoke_cost = {
+		prestige = change_hre_title_succession_law_prestige_cost
+	}
+	pass_cost = {
+		prestige = gdp_republican_despot_law_prestige_cost
+	}
+
+	requires_approve = { government_has_flag = government_is_republic }
+	voting_session = { government_has_flag = government_is_republic }
+
+	on_pass = {
+		capital_county = { add_popular_opinion = -25 }
+	}
+
+	ai_approval = {
+		value = {
+			value = -100
+			desc = LAW_BASE_RELUCTANCE_DESC
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				house ?= {
+					has_house_aspiration_parameter = republic_signorial
+				}
+			}
+			add = 2
+		}
+		if = {
+			limit = {
+				OR = {
+					has_trait = ambitious
+					has_trait = arrogant
+				}
+			}
+			add = 1
+		}
+		# Grace period
+		multiply = ai_law_grace_period_value
+	}
+
+	potential = {
+		government_has_flag = government_is_republic
+		gdp_is_assembly_head_trigger = yes
+	}
+}
+
+
+clan_antagonistic_partition_succession_law = {
+	law_group_type = succession_order_laws
+	index = 21
 
 	can_keep = {
 		government_has_flag = government_is_clan
@@ -1222,9 +1477,11 @@ clan_antagonistic_partition_succession_law = {
 	}
 
 	requires_approve = {
-		NOT = {
-			government_has_flag = government_is_clan
-		}
+		always = no
+	}
+
+	manual_law_change = {
+		always = no
 	}
 
 	succession = {
@@ -1249,9 +1506,10 @@ clan_antagonistic_partition_succession_law = {
 	widget_name = "widget_clan_law"
 }
 
+
 clan_competitive_partition_succession_law = {
 	law_group_type = succession_order_laws
-	index = 21
+	index = 22
 
 	can_keep = {
 		government_has_flag = government_is_clan
@@ -1281,9 +1539,11 @@ clan_competitive_partition_succession_law = {
 	}
 
 	requires_approve = {
-		NOT = {
-			government_has_flag = government_is_clan
-		}
+		always = no
+	}
+
+	manual_law_change = {
+		always = no
 	}
 
 	succession = {
@@ -1307,9 +1567,10 @@ clan_competitive_partition_succession_law = {
 	widget_name = "widget_clan_law"
 }
 
+
 clan_impassive_partition_succession_law = {
 	law_group_type = succession_order_laws
-	index = 22
+	index = 23
 
 	can_keep = {
 		government_has_flag = government_is_clan
@@ -1349,9 +1610,11 @@ clan_impassive_partition_succession_law = {
 	}
 
 	requires_approve = {
-		NOT = {
-			government_has_flag = government_is_clan
-		}
+		always = no
+	}
+
+	manual_law_change = {
+		always = no
 	}
 
 	flag = house_unity_stage_impassive
@@ -1372,9 +1635,10 @@ clan_impassive_partition_succession_law = {
 	widget_name = "widget_clan_law"
 }
 
+
 clan_friendly_partition_succession_law = {
 	law_group_type = succession_order_laws
-	index = 23
+	index = 24
 
 	can_keep = {
 		government_has_flag = government_is_clan
@@ -1404,9 +1668,11 @@ clan_friendly_partition_succession_law = {
 	}
 
 	requires_approve = {
-		NOT = {
-			government_has_flag = government_is_clan
-		}
+		always = no
+	}
+
+	manual_law_change = {
+		always = no
 	}
 
 	flag = house_unity_stage_friendly
@@ -1427,9 +1693,10 @@ clan_friendly_partition_succession_law = {
 	widget_name = "widget_clan_law"
 }
 
+
 clan_harmonious_partition_succession_law = {
 	law_group_type = succession_order_laws
-	index = 24
+	index = 25
 
 	can_keep = {
 		government_has_flag = government_is_clan
@@ -1460,9 +1727,11 @@ clan_harmonious_partition_succession_law = {
 	}
 
 	requires_approve = {
-		NOT = {
-			government_has_flag = government_is_clan
-		}
+		always = no
+	}
+
+	manual_law_change = {
+		always = no
 	}
 
 	flag = house_unity_stage_harmonious
@@ -1483,9 +1752,10 @@ clan_harmonious_partition_succession_law = {
 	widget_name = "widget_clan_law"
 }
 
+
 herder_succession_law = {
 	law_group_type = succession_order_laws
-	index = 25
+	index = 26
 
 	can_keep = {
 		can_have_herder_succession_law_trigger = yes
@@ -1509,9 +1779,10 @@ herder_succession_law = {
 	}
 }
 
+
 celestial_appointment_succession_law = {
 	law_group_type = succession_order_laws
-	index = 26
+	index = 27
 
 	can_keep = {
 		government_has_mechanic = administrative
@@ -1579,13 +1850,19 @@ celestial_appointment_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		always = no # Unused vanilla succession law
+=======
+		government_has_flag = government_is_celestial
+		use_governor_appointment_law_trigger = yes
+>>>>>>> 1.21
 	}
 }
 
+
 celestial_military_appointment_succession_law = {
 	law_group_type = succession_order_laws
-	index = 27
+	index = 28
 
 	can_keep = {
 		government_has_mechanic = administrative
@@ -1654,13 +1931,19 @@ celestial_military_appointment_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		always = no # Unused vanilla succession law
+=======
+		government_has_flag = government_is_celestial
+		use_governor_appointment_law_trigger = yes
+>>>>>>> 1.21
 	}
 }
 
+
 japanese_regency_succession_law = {
 	law_group_type = succession_order_laws
-	index = 28
+	index = 29
 
 	can_keep = {
 		can_have_japanese_regency_succession_law_trigger = yes
@@ -1704,9 +1987,10 @@ japanese_regency_succession_law = {
 	}
 }
 
+
 japanese_appointment_succession_law = {
 	law_group_type = succession_order_laws
-	index = 29
+	index = 30
 
 	can_keep = {
 		can_keep_japanese_appointment_succession_law_trigger = yes
@@ -1768,13 +2052,19 @@ japanese_appointment_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		always = no # Unused vanilla succession law
+=======
+		government_has_flag = government_is_japan_administrative
+		use_governor_appointment_law_trigger = yes
+>>>>>>> 1.21
 	}
 }
 
+
 japanese_military_appointment_succession_law = {
 	law_group_type = succession_order_laws
-	index = 30
+	index = 31
 
 	can_keep = {
 		government_has_mechanic = administrative
@@ -1844,13 +2134,19 @@ japanese_military_appointment_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		always = no # Unused vanilla succession law
+=======
+		government_has_flag = government_is_japan_administrative
+		use_governor_appointment_law_trigger = yes
+>>>>>>> 1.21
 	}
 }
 
+
 mandala_succession_law = {
 	law_group_type = succession_order_laws
-	index = 31
+	index = 32
 
 	can_keep = {
 		realm_law_is_mandala = yes
@@ -1883,9 +2179,10 @@ mandala_succession_law = {
 	}
 }
 
+
 meritocratic_appointment_succession_law = {
 	law_group_type = succession_order_laws
-	index = 32
+	index = 33
 
 	can_keep = {
 		government_has_mechanic = administrative
@@ -1956,13 +2253,26 @@ meritocratic_appointment_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		always = no # Unused vanilla succession law
 	}
 }
 
 meritocratic_military_appointment_succession_law = {
+=======
+		OR = {
+			government_has_flag = government_is_steppe_admin
+			government_has_flag = government_is_meritocratic
+		}
+		use_governor_appointment_law_trigger = yes
+	}
+}
+
+
+meritocratic_military_appointment_succession_law = {	
+>>>>>>> 1.21
 	law_group_type = succession_order_laws
-	index = 33
+	index = 34
 
 	can_keep = {
 		government_has_mechanic = administrative
@@ -2033,13 +2343,22 @@ meritocratic_military_appointment_succession_law = {
 	}
 
 	potential = {
+<<<<<<< HEAD
 		always = no # Unused vanilla succession law
+=======
+		OR = {
+			government_has_flag = government_is_steppe_admin
+			government_has_flag = government_is_meritocratic
+		}
+		use_governor_appointment_law_trigger = yes
+>>>>>>> 1.21
 	}
 }
 
+
 meritocratic_regency_succession_law = {
 	law_group_type = succession_order_laws
-	index = 34
+	index = 35
 
 	can_keep = {
 		can_have_meritocratic_regency_succession_law_trigger = yes
@@ -2084,6 +2403,189 @@ meritocratic_regency_succession_law = {
 }
 
 
+merchant_succession_law = {
+	law_group_type = succession_order_laws
+	index = 36
+
+	can_keep = {
+		government_has_flag = government_is_merchant
+	}
+	can_have = {
+		government_has_flag = government_is_merchant
+	}
+	can_pass = {
+		government_has_flag = government_is_merchant
+	}
+	should_start_with = {
+		government_has_flag = government_is_merchant
+	}
+	should_show_for_title = { # Never show this in the UI, just apply it through script
+		always = no
+	}
+	can_remove_from_title = {
+		always = no
+	}
+	succession = {
+		order_of_succession = inheritance
+		traversal_order = children
+		rank = oldest
+		title_division = single_heir
+		exclude_rulers = yes
+		limit_to_courtiers = yes
+	}
+	flag = can_designate_heirs
+
+	potential = {
+		government_has_flag = government_is_merchant
+	}
+}
+
+    ## Republic election
+    #
+    # The succession law most republics (county or greater) start with.
+    #
+
+republican_elective_succession_law = {
+	law_group_type = succession_order_laws
+	index = 37
+
+	can_keep = {
+		government_has_flag = government_is_republic
+		highest_held_title_tier >= tier_county
+		liege = {
+			OR = {
+				this = root
+				NOT = { government_has_flag = government_is_republic }
+			}
+		}
+	}
+	can_have = {
+		government_has_flag = government_is_republic
+		highest_held_title_tier >= tier_county
+	}
+	can_pass = {
+		government_has_flag = government_is_republic
+	}
+	should_start_with = {
+		government_has_flag = government_is_republic
+		highest_held_title_tier >= tier_county
+	}
+
+	succession = {
+		allow_same_successor = yes
+		order_of_succession = election
+		election_type = republican_elective
+		use_term_length = yes
+	}
+
+	modifier = {
+		short_reign_duration_mult = -2
+	}
+
+	flag = elective_succession_law
+	flag = succession_uses_term_length
+
+	revoke_cost = {
+		prestige = {
+			value = change_title_succession_law_prestige_cost
+			multiply = gdp_republic_revoke_title_law_cost_scale_value
+		}
+		gold = {
+			value = gdp_republic_revoke_title_law_monetary_cost_value
+			multiply = gdp_republic_revoke_title_law_cost_scale_value
+		}
+	}
+	pass_cost = {
+		prestige = change_title_succession_law_prestige_cost
+		treasury_or_gold = gdp_republic_pass_title_law_monetary_cost_value
+	}
+
+	requires_approve = { government_has_flag = government_is_republic }
+	voting_session = { government_has_flag = government_is_republic }
+
+	ai_approval = {
+		value = {
+			value = 100
+			desc = LAW_BASE_WILLINGNESS_DESC
+		}
+	}
+
+	ai_will_do = {
+		value = 10 # TODO_GDP - Add proper AI values and weights
+	}
+
+	potential = {
+		government_has_flag = government_is_republic
+		gdp_is_assembly_head_trigger = yes
+	}
+}
+
+
+republican_appointment_succession_law = {
+	law_group_type = succession_order_laws
+	index = 38
+
+	can_keep = {
+		government_has_flag = government_is_republic
+		highest_held_title_tier >= tier_county
+		liege = {
+			this != root
+			government_has_flag = government_is_republic
+		}
+	}
+	can_have = {
+		government_has_flag = government_is_republic
+		highest_held_title_tier >= tier_county
+		liege = {
+			this != root
+			government_has_flag = government_is_republic
+		}
+	}
+	can_pass = {
+	}
+	should_start_with = {
+		government_has_flag = government_is_republic
+		highest_held_title_tier >= tier_county
+		liege = {
+			this != root
+			government_has_flag = government_is_republic
+		}
+	}
+	succession = {
+		order_of_succession = appointment
+		appointment_type = republic_governor
+	}
+	flag = advanced_succession_law
+	flag = appointment_type_succession
+	modifier = {
+	}
+	pass_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+	revoke_cost = {
+		prestige = change_succession_law_prestige_cost
+	}
+
+	ai_will_do = {
+		if = {
+			limit = {
+				OR = {
+					has_realm_law = confederate_partition_succession_law
+					has_realm_law = partition_succession_law
+					has_realm_law = high_partition_succession_law
+				}
+			}
+			value = 3
+		}
+	}
+
+	potential = {
+		government_has_flag = government_is_republic
+		gdp_is_assembly_head_trigger = no
+	}
+}
+
+
 male_only_law = {
 	law_group_type = succession_gender_laws
 	index = 0
@@ -2110,6 +2612,12 @@ male_only_law = {
 		trigger_else_if = {
 			limit = { should_synchronize_liege_law = yes }
 			top_liege = { has_realm_law = male_only_law }
+		}
+		trigger_else_if = {
+			limit = {
+				culture = { has_cultural_parameter = male_only_inheritance }
+			}
+			culture = { has_cultural_parameter = male_only_inheritance }
 		}
 		trigger_else = {
 			custom_tooltip = {
@@ -2184,7 +2692,59 @@ male_only_law = {
 	revoke_cost = {
 		prestige = change_succession_law_prestige_cost
 	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	
+	ai_approval = {
+		value = 0
+		if = {
+			limit = {
+				liege ?= {
+					gdp_requires_assembly_approval_trigger = yes
+				}
+			}
+			# Base
+			add = {
+				value = -30
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+			# Faith
+			if = {
+				limit = {
+					rite = { rite_has_parameter = male_dominated_law }
+				}
+				add = {
+					value = 25
+					desc = MALE_DOMINATED_RITE_DESC
+				}
+			}
+			# Culture
+			if = {
+				limit = {
+					culture = {
+						has_cultural_parameter = male_only_inheritance
+					}
+				}
+				add = {
+					value = 25
+					desc = MALE_DOMINATED_CULTURE_DESC
+				}
+			}
+			# Staunch Traditionalists never want to change
+			if = {
+				limit = {
+					culture ?= { has_cultural_tradition = tradition_staunch_traditionalists }
+					NOT = { has_realm_law = male_only_law }
+				}
+				add = {
+					value = -100
+					desc = "[GetCultureTradition('tradition_staunch_traditionalists').GetName]"
+				}
+			}
+		}
+	}
 }
+
 
 male_preference_law = {
 	law_group_type = succession_gender_laws
@@ -2209,6 +2769,12 @@ male_preference_law = {
 		trigger_else_if = {
 			limit = { should_synchronize_liege_law = yes }
 			top_liege = { has_realm_law = male_preference_law }
+		}
+		trigger_else_if = {
+			limit = {
+				culture = { has_cultural_parameter = male_preference_inheritance }
+			}
+			culture = { has_cultural_parameter = male_preference_inheritance }
 		}
 		trigger_else = {
 			custom_description = {
@@ -2304,7 +2870,73 @@ male_preference_law = {
 	revoke_cost = {
 		prestige = change_succession_law_prestige_cost
 	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	
+	ai_approval = {
+		value = 0
+		if = {
+			limit = {
+				liege ?= {
+					gdp_requires_assembly_approval_trigger = yes
+				}
+			}
+			# Base
+			add = {
+				value = -20
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+			# Faith
+			if = {
+				limit = {
+					rite = { rite_has_parameter = male_dominated_law }
+				}
+				add = {
+					value = 25
+					desc = MALE_DOMINATED_RITE_DESC
+				}
+			}
+			# Culture
+			if = {
+				limit = {
+					culture = {
+						OR = {
+							AND = {
+								has_cultural_parameter = male_only_inheritance
+								root = {
+									NOT = { has_realm_law = male_only_law }
+								}
+							}
+							has_cultural_parameter = male_preference_inheritance
+							NOR = { # A default if the culture has no specific preference
+								has_cultural_parameter = male_only_inheritance
+								has_cultural_parameter = female_only_inheritance
+								has_cultural_parameter = female_preference_inheritance
+								has_cultural_parameter = gender_equal_inheritance
+							}
+						}
+					}
+				}
+				add = {
+					value = 25
+					desc = MALE_DOMINATED_CULTURE_DESC
+				}
+			}
+			# Staunch Traditionalists never want to change
+			if = {
+				limit = {
+					culture ?= { has_cultural_tradition = tradition_staunch_traditionalists }
+					NOT = { has_realm_law = male_preference_law }
+				}
+				add = {
+					value = -100
+					desc = "[GetCultureTradition('tradition_staunch_traditionalists').GetName]"
+				}
+			}
+		}
+	}
 }
+
 
 equal_law = {
 	law_group_type = succession_gender_laws
@@ -2327,11 +2959,16 @@ equal_law = {
 			limit = { should_synchronize_liege_law = yes }
 			top_liege = { has_realm_law = equal_law }
 		}
+		trigger_else_if = {
+			limit = {
+				culture = { has_cultural_parameter = gender_equal_inheritance }
+			}
+			culture = { has_cultural_parameter = gender_equal_inheritance }
+		}
 		trigger_else = {
 			custom_tooltip = {
 				text = equal_law_culture_faith_or_innovation_trigger
 				OR = {
-					culture = { has_cultural_parameter = gender_equal_inheritance }
 					#culture = { has_innovation = innovation_visigothic_codes }
 					rite = { rite_has_parameter = gender_equal_law }
 					AND = { #Culture is female dominated but religion is male dominated
@@ -2396,6 +3033,55 @@ equal_law = {
 		prestige = change_succession_law_prestige_cost
 	}
 
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	
+	ai_approval = {
+		value = 0
+		if = {
+			limit = {
+				liege ?= {
+					gdp_requires_assembly_approval_trigger = yes
+				}
+			}
+			# Base
+			add = {
+				value = -20
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+			# Faith
+			if = {
+				limit = {
+					rite = { rite_has_parameter = gender_equal_law }
+				}
+				add = {
+					value = 25
+					desc = EQUAL_RITE_DESC
+				}
+			}
+			# Culture
+			if = {
+				limit = {
+					culture = { has_cultural_parameter = gender_equal_inheritance }
+				}
+				add = {
+					value = 25
+					desc = EQUAL_CULTURE_DESC
+				}
+			}
+			# Staunch Traditionalists never want to change
+			if = {
+				limit = {
+					culture ?= { has_cultural_tradition = tradition_staunch_traditionalists }
+					NOT = { has_realm_law = equal_law }
+				}
+				add = {
+					value = -100
+					desc = "[GetCultureTradition('tradition_staunch_traditionalists').GetName]"
+				}
+			}
+		}
+	}
+
 	ai_will_do = {
 		if = {
 			limit = {
@@ -2411,6 +3097,7 @@ equal_law = {
 		}
 	}
 }
+
 
 female_preference_law = {
 	law_group_type = succession_gender_laws
@@ -2509,7 +3196,67 @@ female_preference_law = {
 	revoke_cost = {
 		prestige = change_succession_law_prestige_cost
 	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	
+	ai_approval = {
+		value = 0
+		if = {
+			limit = {
+				liege ?= {
+					gdp_requires_assembly_approval_trigger = yes
+				}
+			}
+			# Base
+			add = {
+				value = -20
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+			# Faith
+			if = {
+				limit = {
+					rite = { rite_has_parameter = female_dominated_law }
+				}
+				add = {
+					value = 25
+					desc = FEMALE_DOMINATED_RITE_DESC
+				}
+			}
+			# Culture
+			if = {
+				limit = {
+					culture = {
+						OR = {
+							AND = {
+								has_cultural_parameter = female_only_inheritance
+								root = {
+									NOT = { has_realm_law = female_only_law }
+								}
+							}
+							has_cultural_parameter = female_preference_inheritance
+						}
+					}
+				}
+				add = {
+					value = 25
+					desc = FEMALE_DOMINATED_CULTURE_DESC
+				}
+			}
+			# Staunch Traditionalists never want to change
+			if = {
+				limit = {
+					culture ?= { has_cultural_tradition = tradition_staunch_traditionalists }
+					NOT = { has_realm_law = female_preference_law }
+				}
+				add = {
+					value = -100
+					desc = "[GetCultureTradition('tradition_staunch_traditionalists').GetName]"
+				}
+			}
+		}
+	}
 }
+
 
 female_only_law = {
 	law_group_type = succession_gender_laws
@@ -2600,6 +3347,57 @@ female_only_law = {
 			culture = { has_cultural_parameter = female_only_inheritance }
 		}
 	}
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	
+	ai_approval = {
+		value = 0
+		if = {
+			limit = {
+				liege ?= {
+					gdp_requires_assembly_approval_trigger = yes
+				}
+			}
+			# Base
+			add = {
+				value = -30
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+			# Faith
+			if = {
+				limit = {
+					rite = { rite_has_parameter = female_dominated_law }
+				}
+				add = {
+					value = 25
+					desc = FEMALE_DOMINATED_RITE_DESC
+				}
+			}
+			# Culture
+			if = {
+				limit = {
+					culture = {
+						has_cultural_parameter = female_only_inheritance
+					}
+				}
+				add = {
+					value = 25
+					desc = FEMALE_DOMINATED_CULTURE_DESC
+				}
+			}
+			# Staunch Traditionalists never want to change
+			if = {
+				limit = {
+					culture ?= { has_cultural_tradition = tradition_staunch_traditionalists }
+					NOT = { has_realm_law = female_only_law }
+				}
+				add = {
+					value = -100
+					desc = "[GetCultureTradition('tradition_staunch_traditionalists').GetName]"
+				}
+			}
+		}
+	}
 }
 
 same_faith_only_law = {
@@ -2627,11 +3425,11 @@ same_faith_theocratic_succession_law = {
 
 	shown_in_encyclopedia = no
 	can_keep = {
-		religion != religion:christianity_religion
 		faith = {
 			religious_head = root
 			has_doctrine = doctrine_spiritual_head
 		}
+		religion != religion:christianity_religion
 	}
 	succession = {
 		order_of_succession = theocratic
@@ -2639,6 +3437,7 @@ same_faith_theocratic_succession_law = {
 		pool_character_config = pool_theocratic_succession
 	}
 }
+
 same_faith_succession_law = {
 	law_group_type = succession_rel_head
 	index = 1
@@ -2654,3 +3453,4 @@ same_faith_succession_law = {
 		faith = same_faith
 	}
 }
+

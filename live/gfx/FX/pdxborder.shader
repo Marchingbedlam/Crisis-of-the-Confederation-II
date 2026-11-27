@@ -21,7 +21,7 @@ VertexStruct VS_OUTPUT_PDX_BORDER
 	float4 Position : PDX_POSITION;
 	float3 WorldSpacePos : TEXCOORD0;
 	float2 UV : TEXCOORD1;
-    float4 ShadowProj		: TEXCOORD2;
+    float4 ShadowProj : TEXCOORD2;
 };
 
 
@@ -52,7 +52,6 @@ VertexShader =
 		]]
 	}
 }
-
 
 PixelShader =
 {	
@@ -107,6 +106,20 @@ PixelShader =
 		File = "gfx/map/surround_map/surround_mask.dds"
 	}
 
+	Code
+	[[
+		float2 ApplyWidthScale( float2 UV )
+		{
+			float2 TextureUV = UV;
+			const float StartThinnerHeight = 10.0f;
+			const float EndThinnerHeight = 300.0f;
+			const float ZoomedInThinnerFactor = saturate( ( CameraPosition.y - StartThinnerHeight ) / EndThinnerHeight );
+			float WidthScale = lerp( max( _ZoomedInWidthScale, 0.05f ), 1.0f, ZoomedInThinnerFactor );
+			TextureUV.y = ( TextureUV.y - ( 1.0f - WidthScale ) * 0.5f ) / WidthScale;
+			return TextureUV;
+		}
+	]]
+
 	MainCode PixelShader
 	{
 		Input = "VS_OUTPUT_PDX_BORDER"
@@ -121,10 +134,11 @@ PixelShader =
 					float FlatMapMask = 1.0f - PdxTex2D( SurroundFlatMapMask, float2( MapCoords.x, 1.0f - MapCoords.y ) ).b;
 					clip( FlatMapMask - 0.1f );
 				}
-				float4 Diffuse = PdxTex2D( BorderTexture, Input.UV );
+
+				float2 TextureUV = ApplyWidthScale( Input.UV );
+				float4 Diffuse = PdxTex2D( BorderTexture, TextureUV );
 				float3 BaseDiffuse = Diffuse.rgb;
 				// Get FoW value and darken the border in FoW areas
-
 				float FogOfWarAlphaValue = PdxTex2D( FogOfWarAlpha, MapCoords ).r;
 				Diffuse.rgb *= ( 0.3f + 0.7f * FogOfWarAlphaValue ); // Darken to 30% in FoW
 				Diffuse.rgb = lerp( BaseDiffuse, Diffuse.rgb, 0.03f );
@@ -141,6 +155,7 @@ PixelShader =
 						Diffuse.rgb = lerp( Diffuse.rgb, CloudyColor, CloudMask * 0.6f );
 					}
 				#endif
+<<<<<<< HEAD
 				// MOD(COTC)
 				// Diffuse.rgb = ApplyFogOfWar( Diffuse.rgb, Input.WorldSpacePos, FogOfWarAlpha );
 				// Diffuse.rgb = ApplyMapDistanceFogWithoutFoW( Diffuse.rgb, Input.WorldSpacePos );
@@ -148,6 +163,10 @@ PixelShader =
 				Diffuse.a *= COTC_GetProvinceColorFade();
 				Diffuse.a *= COTC_GetMapEdgeFadeByWorldSpace( Input.WorldSpacePos );
 				// END MOD
+=======
+				Diffuse.rgb = ApplyFogOfWar( Diffuse.rgb, Input.WorldSpacePos, FogOfWarAlpha );
+				Diffuse.rgb = ApplyMapDistanceFogWithoutFoW( Diffuse.rgb, Input.WorldSpacePos );
+>>>>>>> 1.21
 				return Diffuse;
 			}
 		]]
@@ -252,7 +271,8 @@ PixelShader =
 		[[			
 			PDX_MAIN
 			{
-				float4 Diffuse = PdxTex2D( BorderTexture, Input.UV );
+				float2 TextureUV = ApplyWidthScale( Input.UV );
+				float4 Diffuse = PdxTex2D( BorderTexture, TextureUV);
 
 				float vPulseFactor = saturate( smoothstep( 0.0f, 1.0f, 0.4f + sin( GlobalTime * 2.5f ) * 0.25f ) );
 				Diffuse.rgb = saturate( Diffuse.rgb * vPulseFactor );

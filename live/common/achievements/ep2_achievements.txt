@@ -170,9 +170,37 @@ ep2_19_a_e_i_o_u_and_me_achievement = {
 
 # 20. The Iron and Golden King
 ep2_20_the_iron_and_golden_king_achievement = {
+<<<<<<< HEAD
 	possible = { 
 		always = no
 		has_ep2_dlc_trigger = yes
+=======
+	possible = {
+		exists = global_var:started_the_iron_and_golden_king_achievement
+		
+	}
+	happened = {
+		custom_description = {
+			text = the_iron_and_golden_king_achievement_trigger
+			capital_county ?= {
+				# Has any special mine.
+				## We let you have any province in the capital county for this.
+				any_county_province = { county_has_any_special_mine_building_trigger = yes }
+				# But then, we need to be stricter with some triggers.
+				title_province = {
+					# Has insanely high income.
+					total_monthly_tax_income >= 60
+					# Has heavy cavs.
+					has_stationed_regiment_of_base_type = heavy_cavalry
+				}
+			}
+			# Plus make sure you've got an amount: they can be instantly switched around, so we're not fussed where they are.
+			number_maa_soldiers_of_base_type = {
+				type = heavy_cavalry
+				value >= 500
+			}
+		}
+>>>>>>> 1.21
 	}
 	happened = { always = no }
 }
