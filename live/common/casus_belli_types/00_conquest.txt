@@ -23,32 +23,10 @@
 	}
 
 	allowed_against_character = {
-<<<<<<< HEAD
-		scope:attacker = {
-			ALL_FALSE = {
-				top_liege = scope:defender.top_liege
-				liege = scope:defender
-			}
-			trigger_if = {
-				limit = {
-					government_has_flag = government_is_nomadic
-				}
-				scope:defender = {
-					NOT = {
-						government_has_flag = government_is_nomadic
-					}
-				}
-			}
-			trigger_if = {
-				limit = { faith = { has_doctrine_parameter = cannot_use_conquest_cb_against_coreligionists } }
-				NOT = { faith = scope:defender.faith }
-			}
-=======
 		scope:attacker.top_liege != scope:defender.top_liege
 		NAND = {
 			scope:attacker = { government_has_flag = government_is_nomadic }
 			scope:defender = { government_has_flag = government_is_nomadic }
->>>>>>> 1.21
 		}
 	}
 	target_titles = all
@@ -64,33 +42,9 @@
 	}
 	ai_score_mult = {
 		value = viking_conquest_ai_score_value
-
-<<<<<<< HEAD
-		# As a feudal gov, do not attack owner of tribal holdings  if you have a tribal holding to convert already
-		add = {
-			every_in_list = {
-				list = target_titles
-				if = {
-					limit = { feudal_clan_tribal_conquest_constraints = yes }
-					add = -1000
-				}
-			}
-		}
-		# HOUSE RELATIONS
-		add = house_relation_ai_score_value
-		# AI in struggles act insularly for wars that don't have a familial or legal basis.
-		multiply = struggle_wars_prioritise_struggle_targets_value
-		# Tell the Romans to stop going adventuring into the steppe for no gods-damned reason.
-		multiply = byzantium_conquests_ai_score_value
-
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
->>>>>>> 1.21
 	}
 
 	valid_to_start = {
@@ -329,34 +283,9 @@ duchy_conquest_cb = {
 	}
 	ai_score_mult = {
 		value = viking_conquest_ai_score_value
-
-<<<<<<< HEAD
-		# As a feudal gov, do not attack tribal
-		add = {
-			every_in_list = {
-				list = target_titles
-				if = {
-					limit = { feudal_clan_tribal_conquest_constraints = yes }
-					add = -1000
-				}
-			}
-		}
-		# HOUSE RELATIONS
-		add = house_relation_ai_score_value
-		# AI in struggles act insularly for wars that don't have a familial or legal basis.
-		multiply = struggle_wars_prioritise_struggle_targets_value
-		# Tell the Romans to stop going adventuring into the steppe for no gods-damned reason.
-		multiply = byzantium_conquests_ai_score_value
-		multiply = muslim_invasions_prefer_nonmuslims_ai_score_value
-
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
->>>>>>> 1.21
 	}
 
 	valid_to_start = {
@@ -841,16 +770,10 @@ ducal_conquest_cb = {
 
 	ai_score_mult = {
 		value = 1
-<<<<<<< HEAD
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
 
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
->>>>>>> 1.21
 	}
 }
 
@@ -1107,15 +1030,9 @@ ireland_laudabiliter_conquest_cb = {
 
 	ai_score_mult = {
 		value = 1
-<<<<<<< HEAD
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
 
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
->>>>>>> 1.21
 	}
 }

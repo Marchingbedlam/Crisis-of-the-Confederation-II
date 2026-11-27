@@ -53,24 +53,14 @@
 	# }
 # }
 
-<<<<<<< HEAD
 # ### Adopt Mandala Government ###
 # convert_to_mandala_government_decision = {
 	# picture = {
 		# reference = "gfx/interface/illustrations/decisions/tgp_decision_mandala.dds"
 	# }
-	# decision_group_type = major
+	# decision_group_type = realm
+	# sort_order = 40
 	# desc = convert_to_mandala_government_decision_desc
-=======
-### Adopt Mandala Government ###
-convert_to_mandala_government_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/tgp_decision_mandala.dds"
-	}
-	decision_group_type = realm
-	sort_order = 40
-	desc = convert_to_mandala_government_decision_desc
->>>>>>> 1.21
 
 	# ai_check_interval_by_tier = {
 		# barony = 0
@@ -254,13 +244,13 @@ convert_to_mandala_government_decision = {
 	# }
 # }
 
-<<<<<<< HEAD
 # ### Assimilate to Mandala Rule ###
 # assimilate_to_mandala_decision = {
 	# picture = {
 		# reference = "gfx/interface/illustrations/decisions/tgp_decision_mandala.dds"
 	# }
-	# decision_group_type = major
+	# decision_group_type = realm
+	# sort_order = 40
 	# desc = {
 		# first_valid = {
 			# triggered_desc = {
@@ -274,28 +264,6 @@ convert_to_mandala_government_decision = {
 			# desc = assimilate_to_mandala_decision_desc
 		# }
 	# }
-=======
-### Assimilate to Mandala Rule ###
-assimilate_to_mandala_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/tgp_decision_mandala.dds"
-	}
-	decision_group_type = realm
-	sort_order = 40
-	desc = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { government_has_flag = government_is_mandala }
-				desc = assimilate_to_mandala_decision_faith_desc
-			}
-			triggered_desc = {
-				trigger = { faith = overlord.faith }
-				desc = assimilate_to_mandala_decision_government_desc
-			}
-			desc = assimilate_to_mandala_decision_desc
-		}
-	}
->>>>>>> 1.21
 	
 	# ai_check_interval_by_tier = {
 		# barony = 0
@@ -306,9 +274,10 @@ assimilate_to_mandala_decision = {
 		# hegemony = 0
 	# }
 
-<<<<<<< HEAD
 	# is_shown = {
+		# is_landed = yes
 		# highest_held_title_tier > tier_barony
+		# NOT = { government_has_flag = government_is_merchant }
 		# overlord ?= { government_has_flag = government_is_mandala }
 		# NAND = {
 			# government_has_flag = government_is_mandala
@@ -321,24 +290,6 @@ assimilate_to_mandala_decision = {
 		# }
 		# has_tgp_dlc_trigger = yes
 	# }
-=======
-	is_shown = {
-		is_landed = yes
-		highest_held_title_tier > tier_barony
-		NOT = { government_has_flag = government_is_merchant }
-		overlord ?= { government_has_flag = government_is_mandala }
-		NAND = {
-			government_has_flag = government_is_mandala
-			faith = overlord.faith
-		}
-		rite = { rite_has_doctrine = doctrine_polytheist }
-		NAND = {
-			has_title = title:h_china
-			government_has_mechanic = administrative
-		}
-		has_tgp_dlc_trigger = yes
-	}
->>>>>>> 1.21
 
 	# is_valid_showing_failures_only = {
 		# custom_tooltip = {
@@ -485,11 +436,12 @@ assimilate_to_mandala_decision = {
 		# }
 	# }
 
-<<<<<<< HEAD
 	# ai_potential = {
+		# is_landed = yes
 		# this != top_overlord
 		# overlord = { government_has_flag = government_is_mandala }
 		# primary_title.tier > tier_barony
+		# NOT = { government_has_flag = government_is_republic }
 		# #Keep the tributaries Wanua
 		# trigger_if = {
 			# limit = {
@@ -506,7 +458,8 @@ assimilate_to_mandala_decision = {
 			# }
 			# overlord.mandala_radiance_value >= 10
 		# }
-		# NOT = {
+		# NOR = {
+			# government_has_flag = government_is_merchant
 			# any_owned_story = {
 				# OR = {
 					# story_type = story_mongol_invasion
@@ -515,40 +468,6 @@ assimilate_to_mandala_decision = {
 			# }
 		# }
 	# }
-=======
-	ai_potential = {
-		is_landed = yes
-		this != top_overlord
-		overlord = { government_has_flag = government_is_mandala }
-		primary_title.tier > tier_barony
-		NOT = { government_has_flag = government_is_republic }
-		#Keep the tributaries Wanua
-		trigger_if = {
-			limit = {
-				government_has_flag = government_is_wanua
-				is_independent_ruler = yes
-			}
-			overlord.mandala_radiance_value >= 50
-		}
-		#... but be more lenient on the Vassals
-		trigger_if = {
-			limit = {
-				government_has_flag = government_is_wanua
-				is_independent_ruler = no
-			}
-			overlord.mandala_radiance_value >= 10
-		}
-		NOR = {
-			government_has_flag = government_is_merchant
-			any_owned_story = {
-				OR = {
-					story_type = story_mongol_invasion
-					story_type = story_greatest_of_khans
-				}
-			}
-		}
-	}
->>>>>>> 1.21
 
 	# ai_will_do = {
 		# base = 20
@@ -607,24 +526,14 @@ assimilate_to_mandala_decision = {
 	# }
 # }
 
-<<<<<<< HEAD
 # ### Adopt Clan Ways ###
 # mandala_adopt_clan_government_decision = {
 	# picture = {
 		# reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
 	# }
-	# decision_group_type = major
+	# decision_group_type = realm
+	# sort_order = 40
 	# desc = mandala_adopt_clan_government_decision_desc
-=======
-### Adopt Clan Ways ###
-mandala_adopt_clan_government_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
-	}
-	decision_group_type = realm
-	sort_order = 40
-	desc = mandala_adopt_clan_government_decision_desc
->>>>>>> 1.21
 	
 	# ai_check_interval_by_tier = {
 		# barony = 0
@@ -760,7 +669,6 @@ mandala_adopt_clan_government_decision = {
 
 	# ai_check_interval = 0
 
-<<<<<<< HEAD
 	# is_shown = {
 		# government_has_flag = government_is_mandala
 		# any_subject = {
@@ -768,36 +676,19 @@ mandala_adopt_clan_government_decision = {
 			# any_sub_realm_barony = {
 				# title_province ?= {
 					# has_building_with_flag = mandala_capital_building
-					# has_ruined_great_building = no
+					# has_ruined_great_district = no
 				# }
 				# kingdom ?= root.capital_county.kingdom
 			# }
 		# }
 		# has_mandala_capital_trigger = no
 	# }
-=======
-	is_shown = {
-		government_has_flag = government_is_mandala
-		any_subject = {
-			is_ai = yes
-			any_sub_realm_barony = {
-				title_province ?= {
-					has_building_with_flag = mandala_capital_building
-					has_ruined_great_district = no
-				}
-				kingdom ?= root.capital_county.kingdom
-			}
-		}
-		has_mandala_capital_trigger = no
-	}
->>>>>>> 1.21
 
 	# is_valid_showing_failures_only = {
 		# is_imprisoned = no
 		# is_incapable = no
 	# }
 
-<<<<<<< HEAD
 	# effect = {
 		# random_subject = {
 			# limit = {
@@ -806,7 +697,7 @@ mandala_adopt_clan_government_decision = {
 					# kingdom = root.capital_county.kingdom
 					# title_province = {
 						# has_building_with_flag = mandala_capital_building
-						# has_ruined_great_building = no
+						# has_ruined_great_district = no
 					# }
 				# }
 			# }
@@ -815,7 +706,7 @@ mandala_adopt_clan_government_decision = {
 					# kingdom = root.capital_county.kingdom
 					# title_province = {
 						# has_building_with_flag = mandala_capital_building
-						# has_ruined_great_building = no
+						# has_ruined_great_district = no
 					# }
 				# }
 				# holder = { save_scope_as = previous_holder }
@@ -843,53 +734,6 @@ mandala_adopt_clan_government_decision = {
 			# }
 		# }
 	# }
-=======
-	effect = {
-		random_subject = {
-			limit = {
-				is_ai = yes
-				any_sub_realm_barony = {
-					kingdom = root.capital_county.kingdom
-					title_province = {
-						has_building_with_flag = mandala_capital_building
-						has_ruined_great_district = no
-					}
-				}
-			}
-			random_sub_realm_barony = {
-				limit = {
-					kingdom = root.capital_county.kingdom
-					title_province = {
-						has_building_with_flag = mandala_capital_building
-						has_ruined_great_district = no
-					}
-				}
-				holder = { save_scope_as = previous_holder }
-				county = { save_scope_as = target_county }
-			}
-		}
-		create_title_and_vassal_change = {
-			type = returned
-			save_scope_as = change
-			add_claim_on_loss = yes
-		}
-		scope:target_county = {
-			change_title_holder = {
-				holder = root
-				change = scope:change
-			}
-		}
-		resolve_title_and_vassal_change = scope:change
-		set_realm_capital = scope:target_county
-		scope:previous_holder = {
-			progress_towards_rival_effect = {
-				REASON = rival_seized_mandala_complex
-				CHARACTER = root
-				OPINION = -50
-			}
-		}
-	}
->>>>>>> 1.21
 	
 	# ai_potential = {
 		# always = no

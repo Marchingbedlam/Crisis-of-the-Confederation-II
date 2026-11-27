@@ -50,20 +50,7 @@
 	}
 
 	allowed_against_character = {
-<<<<<<< HEAD
-		scope:attacker = {
-			ALL_FALSE = {
-				top_liege = scope:defender.top_liege
-				liege = scope:defender
-			}
-			trigger_if = {
-				limit = { faith = { has_doctrine_parameter = cannot_use_invasion_cb_against_coreligionists } }
-				NOT = { faith = scope:defender.faith }
-			}
-		}
-=======
 		scope:attacker.top_liege != scope:defender.top_liege
->>>>>>> 1.21
 	}
 	target_titles = all
 	target_title_tier = kingdom
@@ -75,24 +62,10 @@
 	}
 	ai_score_mult = {
 		value = viking_conquest_ai_score_value
-<<<<<<< HEAD
-		# HOUSE RELATIONS
-		add = house_relation_ai_score_value
-		# AI in struggles act insularly for wars that don't have a familial or legal basis.
-		multiply = struggle_wars_prioritise_struggle_targets_value
-		# Tell the Romans to stop going adventuring into the steppe for no gods-damned reason.
-		multiply = byzantium_conquests_ai_score_value
-		multiply = muslim_invasions_prefer_nonmuslims_ai_score_value
-		
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
 
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
->>>>>>> 1.21
 	}
 
 	valid_to_start = {
@@ -384,24 +357,10 @@ clan_invasion_war = {
 
 	ai_score_mult = {
 		value = 1
-<<<<<<< HEAD
-		# HOUSE RELATIONS
-		add = house_relation_ai_score_value
-		# AI in struggles act insularly for wars that don't have a familial or legal basis.
-		multiply = struggle_wars_prioritise_struggle_targets_value
-		# Tell the Romans to stop going adventuring into the steppe for no gods-damned reason.
-		multiply = byzantium_conquests_ai_score_value
-		multiply = muslim_invasions_prefer_nonmuslims_ai_score_value
-		
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
 
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
->>>>>>> 1.21
 	}
 
 	valid_to_start = {
@@ -921,16 +880,10 @@ mongol_invasion_war = {
 
 	ai_score_mult = {
 		value = 1
-<<<<<<< HEAD
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
 
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = frankokratia_leader_protection_value
->>>>>>> 1.21
 	}
 }
 
@@ -1270,16 +1223,9 @@ mongol_realm_invasion_war = {
 
 	ai_score_mult = {
 		value = 1
-<<<<<<< HEAD
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
-
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = frankokratia_leader_protection_value
->>>>>>> 1.21
 	}
 }
 
@@ -1518,15 +1464,8 @@ pax_romana_invasion_war = {
 
 	ai_score_mult = {
 		value = 1
-<<<<<<< HEAD
-		multiply = pam_peace_of_god_coreligionist_war_ai_score_value
-		multiply = zealous_war_on_head_of_faith_ai_score_value
-		add = frankokratia_leader_protection_value #Set back to 0. Declaring war on the frankokratia leader can really ruin the whole thing
-=======
-
 		add = common_cb_ai_score_mult_additive
 		multiply = aggressive_cb_ai_score_mult
 		multiply = common_cb_ai_score_mult
->>>>>>> 1.21
 	}
 }

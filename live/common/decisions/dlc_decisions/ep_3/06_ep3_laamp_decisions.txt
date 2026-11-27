@@ -91,33 +91,7 @@ become_landless_adventurer_decision = {
 	}
 
 	is_valid = {
-<<<<<<< HEAD
-		is_valid_for_laampdom = yes
-		# Is not HOF
-		custom_description = {
-			text = "character_is_not_real_head"
-			faith.religious_head != root
-		}
-		custom_tooltip = {
-			text = is_antipope_tt
-			pam_is_antipope_trigger = no
-		}
-		# Counts and dukes only
-		custom_tooltip = {
-			text = become_landless_adventurer_decision_tier_tt
-			highest_held_title_tier >= tier_county
-			highest_held_title_tier <= tier_duchy
-		}
-		# Not too big
-		custom_tooltip = {
-			text = become_landless_adventurer_decision_domain_size_tt
-			domain_size <= 3
-		}
-		# Relevant cultures/faiths
-		trigger_if = {
-=======
 		trigger_if = { # Triggers for non-merchants
->>>>>>> 1.21
 			limit = {
 				NOT = { government_has_flag = government_is_merchant }
 			}
