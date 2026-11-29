@@ -218,50 +218,7 @@ scripted_effect scandinavian_adventurer_start_war_effect = {
 	}
 	# Setup event troops.
 	scope:scandi_adventurer = {
-<<<<<<< HEAD
-		# Set a random spawn location.
-		## Try to pick a good spot in Scandinavia.
-		if = {
-			limit = {
-				any_county_in_region = {
-					region = world_europe_north
-					valid_scandinavian_county_for_embark_trigger = yes
-				}
-			}
-			random_county_in_region = {
-				region = world_europe_north
-				limit = { valid_scandinavian_county_for_embark_trigger = yes }
-				# Weight up according to development, so armies tend to spawn in places where more randos would congregate.
-				weight = {
-					modifier = {
-						add = {
-							value = development_level
-							multiply = 10
-						}
-					}
-				}
-				save_temporary_scope_as = selected_county
-				scope:scandi_adventurer = {
-					set_variable = {
-						name = random_location
-						value = scope:selected_county.title_province
-						days = 365
-					}
-				}
-			}
-		}
-		## Otherwise, we used our backup of Lister, the last Scandinavian province left alive, three million miles into deep space.
-		else = {
-			set_variable = {
-				name = random_location
-				value = title:b_avalon_iii.title_province
-				days = 365
-			}
-		}
-		# Work out how many event troops we should give the adventurer for a 60:40 fight.
-=======
 		# Work out how many event troops we should give the adventurer.
->>>>>>> 1.21
 		spawn_army = {
 			levies = {
 				add = {

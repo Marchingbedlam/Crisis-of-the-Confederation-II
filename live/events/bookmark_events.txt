@@ -1235,23 +1235,7 @@ bookmark.1070 = {
 		
 		custom_tooltip = claim_sicily
 		hidden_effect = {
-			add_pressed_claim = title:d_salerno
-<<<<<<< HEAD
 			add_pressed_claim = title:c_avalon
-			add_pressed_claim = title:d_capua
-			add_pressed_claim = title:c_avalon
-			add_pressed_claim = title:c_avalon
-			add_pressed_claim = title:c_avalon
-=======
-			add_pressed_claim = title:c_napoli
-			add_pressed_claim = title:c_amalfi
-			add_pressed_claim = title:d_capua
-			add_pressed_claim = title:c_siracusa
-			add_pressed_claim = title:c_caltagirone
-			add_pressed_claim = title:c_agrigento
-			add_pressed_claim = title:c_palermo
-			add_pressed_claim = title:c_trapani
->>>>>>> 1.21
 		}
 	}
 
@@ -1667,15 +1651,9 @@ bookmark.1071 = {
 				cb = raiktor_conquest_cb
 				target = title:e_byzantium.holder
 				claimant = scope:raiktor
-<<<<<<< HEAD
 				target_title = title:c_avalon
 				target_title = title:c_avalon
 				target_title = title:c_avalon
-=======
-				target_title = title:c_dyrrachion
-				target_title = title:c_avlonas
-				target_title = title:c_corfu
->>>>>>> 1.21
 			}
 			random_character_war = {
 				limit = {
@@ -1842,26 +1820,8 @@ bookmark.1072 = {
 	}
 
 	trigger = {
-<<<<<<< HEAD
 		exists = title:c_avalon.holder
 		NOT = { title:c_avalon.holder = root }
-=======
-		exists = title:c_cordoba.holder
-		title:c_cordoba.holder = {
-			this != root
-			trigger_if = {
-				limit = { # If root is AI, then Cordoba must also be AI - let's avoid punishing players wanting to play as Cordoba
-					root = { is_ai = yes }
-				}
-				NOR = {
-					is_ai = no
-					any_vassal_or_below = {
-						is_ai = no
-					}
-				}
-			}
-		}
->>>>>>> 1.21
 	}
 
 	immediate = {

@@ -38,7 +38,7 @@ hajj.0010 = {
 		main_rite = { rite_has_doctrine = doctrine_pilgrimage_mandatory_hajj }
 		any_faith_ruler = {
 			is_landed = yes
-			capital_province.barony ?= title:b_avalon_iii
+			capital_province.barony ?= title:b_earth
 			NOT = { has_trait = hajjaj }
 		}
 	}
@@ -46,7 +46,7 @@ hajj.0010 = {
 		random_faith_ruler = {
 			limit = {
 				is_landed = yes
-				capital_province.barony ?= title:b_avalon_iii
+				capital_province.barony ?= title:b_earth
 				NOT = { has_trait = hajjaj }
 			}
 			trigger_event = hajj.0011
@@ -87,12 +87,12 @@ hajj.0011 = {
 			}
 			set_variable = {
 				name = hajj_destination
-				value = title:b_avalon_iii.title_province
+				value = title:b_earth.title_province
 			}
 			# Keep holy-site cooldown tracking consistent with pilgrimage activity memories.
 			set_variable = {
 				name = pilgrimage_destination
-				value = title:b_makka.title_province
+				value = title:b_earth.title_province
 			}
 			set_variable = {
 				name = pilgrimage_holy_site_cooldown
@@ -144,7 +144,7 @@ hajj.0500 = {
 		#Needs to be a mandatory Hajj religion
 		rite = { rite_has_parameter = mandatory_hajj }
 		faith = {
-			any_holy_site_barony = { this = title:b_makka }
+			any_holy_site_barony = { this = title:b_earth }
 		}
 		#This really should take care of most Hajj/Pilgrim-related trigger checks - if you don't have this trait, you really shouldn't have a Hajj cooldown etc
 		NOT = { has_trait = hajjaj }
@@ -181,21 +181,18 @@ hajj.0500 = {
 			faith = root.faith
 			has_trait = hajjaj
 		}
-<<<<<<< HEAD
 		is_available_healthy_adult = yes
 		#Needs to be a mandatory Hajj religion
 		rite = { rite_has_parameter = mandatory_hajj }
 		faith = {
-			any_holy_site_barony = { this = title:b_avalon_iii }
+			any_holy_site_barony = { this = title:b_earth }
 		}
 		#This really should take care of most Hajj/Pilgrim-related trigger checks - if you don't have this trait, you really shouldn't have a Hajj cooldown etc
 		NOT = { has_trait = hajjaj }
-=======
->>>>>>> 1.21
 		#Don't want to be standing in the holy site already / have Mecca as our (invalid) capital
 		NOR = { 
-			root.location.barony = title:b_avalon_iii
-			capital_province.barony ?= title:b_avalon_iii 
+			root.location.barony = title:b_earth
+			capital_province.barony ?= title:b_earth
 		}
 	}
 	immediate = {

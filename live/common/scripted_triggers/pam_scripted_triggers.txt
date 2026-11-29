@@ -792,8 +792,6 @@ pam_cathedral_project_requirements_trigger = {
 	has_spiritual_fulfillment_type = christian_fulfillment
 }
 
-<<<<<<< HEAD
-=======
 # Landless clerical titles: title_capital_county is the holder's current location, not the fixed see
 is_valid_cathedral_clerical_region_capital_trigger = {
 	trigger_if = {
@@ -851,7 +849,6 @@ pam_cathedral_valid_great_district_trigger = {
 }
 
 # root = the character planning the project
->>>>>>> 1.21
 is_valid_cathedral_spot_in_province_trigger = {
 	custom_tooltip = {
 		text = no_under_construction_or_same_level_great_project_cathedral_building_tt
@@ -866,10 +863,7 @@ is_valid_cathedral_spot_in_province_trigger = {
 			}
 		}
 	}
-<<<<<<< HEAD
-=======
 	pam_cathedral_valid_great_district_trigger = { RULER = root }
->>>>>>> 1.21
 }
 
 has_cathedral_great_project_building_trigger = {
@@ -7396,13 +7390,6 @@ pam_study_rite_tenet_bonus_trigger = {
 	}
 }
 
-<<<<<<< HEAD
-# COTC Additions
-pam_ai_meaningful_nahua_presence_trigger = {
-	OR = {
-		any_vassal = {
-			faith ?= { has_doctrine = special_doctrine_is_nahua_faith }
-=======
 can_send_make_external_ruler_puppet_trigger = {
 	custom_tooltip = {
 		text = make_external_ruler_puppet_tt
@@ -7511,31 +7498,9 @@ can_send_make_external_ruler_puppet_trigger = {
 				has_realm_law = company_purpose_creditor
 				has_hook = $RECIPIENT$
 			}
->>>>>>> 1.21
-		}
-		any_sub_realm_county = {
-			faith ?= { has_doctrine = special_doctrine_is_nahua_faith }
-		}
-		any_neighboring_and_across_water_realm_owner = {
-			faith ?= { has_doctrine = special_doctrine_is_nahua_faith }
 		}
 	}
 }
-<<<<<<< HEAD
-pam_ai_meaningful_mechanic_presence_trigger = {
-	OR = {
-		any_vassal = {
-			faith ?= { has_doctrine = special_doctrine_is_mechanic_faith }
-		}
-		any_sub_realm_county = {
-			faith ?= { has_doctrine = special_doctrine_is_mechanic_faith }
-		}
-		any_neighboring_and_across_water_realm_owner = {
-			faith ?= { has_doctrine = special_doctrine_is_mechanic_faith }
-		}
-	}
-}
-=======
 
 can_lift_excommunication_interaction_trigger = {
 	$EXCOMMUNICATED$ = {
@@ -7561,4 +7526,31 @@ can_lift_excommunication_interaction_trigger = {
 		}
 	}
 }
->>>>>>> 1.21
+
+# COTC Additions
+pam_ai_meaningful_nahua_presence_trigger = {
+	OR = {
+		any_vassal = {
+			faith ?= { has_doctrine = special_doctrine_is_nahua_faith }
+		}
+		any_sub_realm_county = {
+			faith ?= { has_doctrine = special_doctrine_is_nahua_faith }
+		}
+		any_neighboring_and_across_water_realm_owner = {
+			faith ?= { has_doctrine = special_doctrine_is_nahua_faith }
+		}
+	}
+}
+pam_ai_meaningful_mechanic_presence_trigger = {
+	OR = {
+		any_vassal = {
+			faith ?= { has_doctrine = special_doctrine_is_mechanic_faith }
+		}
+		any_sub_realm_county = {
+			faith ?= { has_doctrine = special_doctrine_is_mechanic_faith }
+		}
+		any_neighboring_and_across_water_realm_owner = {
+			faith ?= { has_doctrine = special_doctrine_is_mechanic_faith }
+		}
+	}
+}

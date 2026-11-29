@@ -6893,36 +6893,6 @@ ep3_laamp_decision_event.1025 = {
 		}
 	}
 	theme = landless_adventurer
-<<<<<<< HEAD
-=======
-	override_sound = { reference = "event:/SFX/Events/Themes/sfx_event_theme_type_activity" }
-	override_background = {
-		trigger = { 1000_is_a_nomadic_holding_trigger = yes }
-		reference = mpo_camp_steppe
-	}
-	override_background = { reference = market_crowd }
-	left_portrait = {
-		trigger = { exists = scope:visiting_partner }
-		character = scope:visiting_partner
-		animation = survey
-	}
-	center_portrait = {
-		character = root
-		triggered_animation = {
-			trigger = { 1025_no_contracts_trigger = yes }
-			animation = worry
-		}
-		animation = interested
-	}
-	right_portrait = {
-		character = scope:laamp_town_crier
-		triggered_animation = {
-			trigger = { 1025_no_contracts_trigger = yes }
-			animation = boredom
-		}
-		animation = debating
-	}
->>>>>>> 1.21
 	immediate = {
 		#To prevent the character, for whatever reason, managing to not have the variable be removed when exiting VS
 		temporarily_lock_visit_settlement_effect = yes

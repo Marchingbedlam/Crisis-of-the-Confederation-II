@@ -133,42 +133,6 @@ building_requirement_castle_city_church = {
 	}
 }
 
-<<<<<<< HEAD
-building_requirement_castle_city_church_temple_citadel_tribe = {
-	trigger_if = {
-		limit = { has_holding_type = castle_holding }
-		has_building_or_higher = castle_$LEVEL$
-	}
-	trigger_else_if = {
-		limit = { has_holding_type = city_holding }
-		has_building_or_higher = city_$LEVEL$
-	}
-	trigger_else_if = {
-		limit = { has_holding_type = church_holding }
-		has_building_or_higher = temple_$LEVEL$
-	}
-	trigger_else_if = {
-		limit = { has_holding_type = temple_citadel_holding }
-		has_building_or_higher = temple_citadel_$LEVEL$
-	}
-	trigger_else_if = {
-		limit = { has_holding_type = tribal_holding }
-		trigger_if = {
-			limit = {
-				$LEVEL$ > 1
-			}
-			has_building_or_higher = tribe_02
-		}
-		trigger_else = { has_building_or_higher = tribe_01 }
-	}
-	trigger_else = {
-		custom_description = {
-			text = "building_requirement_castle_city_church_tribe_failed"
-			always = no
-		}
-	}
-}
-
 # CotC stellar infrastructure requirements
 building_requirement_space_infrastructure = {
 	trigger_if = {  # Special Counts as Infrastructure
@@ -187,18 +151,6 @@ building_requirement_space_infrastructure = {
 		always = yes
 	}
 }
-
-building_counts_as_infrastructure = {
-	# List of special buildings that count as infrastructure
-	OR = {
-		has_building_or_higher = dharmaalay_archipelago_01
-		has_building_or_higher = uranium_keep_01
-		has_building_or_higher = altair_core_01
-	}
-}
-
-=======
->>>>>>> 1.21
 ######################################################################
 # Special
 ######################################################################
@@ -226,7 +178,6 @@ building_university_requirement = {
 # Terrain
 ######################################################################
 
-<<<<<<< HEAD
 # COTC Building Requirements
 building_ice_collector_requirement_terrain = {
 	OR = {
@@ -375,151 +326,6 @@ building_asteroid_ambushes_requirement_terrain = {
 }
 # End CotC
 
-
-building_common_tradeport_requirement_terrain = {
-	OR = {
-		is_coastal = yes
-		is_riverside_province = yes
-	}
-}
-
-building_pastures_requirement_terrain = {
-	OR = {
-		terrain = farmlands
-		terrain = plains
-		terrain = steppe
-		terrain = desert
-		terrain = drylands
-		terrain = oasis
-		terrain = mountains
-		terrain = desert_mountains
-		terrain = hills
-		terrain = floodplains
-		AND = {
-			terrain = jungle
-			NOT = { geographical_region = world_innovation_elephants }
-		}
-	}
-}
-
-building_hunting_grounds_requirement_terrain = {
-	OR = {
-		terrain = plains
-		terrain = drylands
-		terrain = steppe
-		terrain = hills
-		terrain = taiga
-		terrain = forest
-		terrain = jungle
-		terrain = wetlands
-	}
-}
-
-building_orchards_requirement_terrain = {
-	OR = {
-		terrain = floodplains
-		terrain = oasis
-		has_building_or_higher = qanats_05
-		culture = {
-			has_cultural_parameter = vegetarian_fruit_orchard_allowed
-		}
-	}
-}
-
-building_farm_estates_requirement_terrain = {
-	OR = {
-		terrain = farmlands
-		AND = {
-			OR = {
-				terrain = hills
-				terrain = jungle
-			}
-			county.culture = { has_cultural_parameter = rice_cultivators_can_construct_paddy_fields_in_hills_and_jungle }
-		}
-	}
-}
-
-building_military_camps_requirement_terrain = {
-	#OR = { # All Terrains
-	#	terrain = farmlands
-	#	terrain = plains
-	#	terrain = drylands
-	#	terrain = desert
-	#	terrain = oasis
-	#	terrain = floodplains
-	#	terrain = steppe
-	#	terrain = mountains
-	#	terrain = desert_mountains
-	#	terrain = wetlands
-	#	terrain = forest
-	#	terrain = taiga
-	#	terrain = jungle
-	#	terrain = hills
-	#}
-}
-
-building_regimental_grounds_requirement_terrain = {
-	OR = {
-		terrain = floodplains
-		terrain = farmlands
-	}
-}
-
-building_ramparts_requirement_terrain = {
-	OR = {
-		terrain = taiga
-		terrain = forest
-		terrain = jungle
-	}
-}
-
-building_curtain_walls_requirement_terrain = {
-	OR = {
-		terrain = farmlands
-		terrain = plains
-		terrain = wetlands
-		terrain = floodplains
-	}
-}
-
-building_watchtowers_requirement_terrain = {
-	OR = {
-		terrain = desert
-		terrain = drylands
-		terrain = oasis
-		terrain = steppe
-	}
-}
-
-building_paddy_fields_requirement_terrain = {
-	custom_tooltip = {
-		text = building_paddy_fields_requirement_terrain_tt
-		OR = {
-			terrain = terraced_hills
-			AND = {
-				terrain = floodplains
-				OR = {
-					geographical_region = graphical_east_asia
-					geographical_region = custom_viet_lands
-				}
-			}
-			AND = {
-				terrain = wetlands
-				county.culture = { has_cultural_parameter = champa_rice_wet_land_paddies }
-			}
-			AND = {
-				OR = {
-					terrain = hills
-					terrain = jungle
-				}
-				county.culture = { has_cultural_parameter = rice_cultivators_can_construct_paddy_fields_in_hills_and_jungle }
-			}
-		}
-	}
-}
-
-=======
->>>>>>> 1.21
 building_cereal_fields_requirement_terrain = {
 	OR = {
 		terrain = farmlands
@@ -844,15 +650,7 @@ religious_special_building_exclusion_trigger = { # checks if any special buildin
 }
 
 building_murex_fisheries_requirement_trigger = {
-	is_coastal = yes
-	geographical_region = mediteranean_coast
-<<<<<<< HEAD
-	NOR = {
-		this.barony = title:b_avalon_iii
-		this.barony = title:b_avalon_iii
-	}
-=======
->>>>>>> 1.21
+	always = no
 }
 
 building_examination_hall_requirement = {

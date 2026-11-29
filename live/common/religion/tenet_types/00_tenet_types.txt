@@ -1763,17 +1763,15 @@ tenet_pastoral_isolation = {
 		unattractive_for_character_conversions
 		tenet_unlocks_t3_withdraw_from_view
 	}
-<<<<<<< HEAD
 
 	personal_tenet_parameters = {
 		tenet_pastoral_isolation_endogamy
-=======
+	}
 	
 	special_parameters = {
 		hostility_level_override = {
 			special_doctrine_is_christian_faith = righteous
 		}
->>>>>>> 1.21
 	}
 
 	character_modifier = {
@@ -2558,22 +2556,19 @@ tenet_asceticism = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
-<<<<<<< HEAD
-				trigger = { rite_has_doctrine = religious_hostility_doctrine }
-				desc = tenet_asceticism_desc
-			}
-			desc = tenet_asceticism_secular_desc
-=======
 				trigger = {
 					OR = {
-						rite_religion_tag = hinduism_religion
-						rite_religion_tag = buddhism_religion
-						rite_religion_tag = jainism_religion
+						rite_has_doctrine = special_doctrine_is_buddhist_faith
+						rite_has_doctrine = special_doctrine_is_hindu_faith
 					}
 				}
 				desc = tenet_asceticism_tapas_historical_glossary
 			}
->>>>>>> 1.21
+			triggered_desc = {
+				trigger = { rite_has_doctrine = religious_hostility_doctrine }
+				desc = tenet_asceticism_desc
+			}
+			desc = tenet_asceticism_secular_desc
 		}
 	}
 
@@ -3673,13 +3668,6 @@ tenet_sanctity_of_nature = {
 		atmospheric_attrition_mult = -0.25
 		holding_build_gold_cost = 0.25
 		holding_build_speed = 0.25
-<<<<<<< HEAD
-=======
-		nomad_government_opinion_same_faith = 5
-		tribal_government_opinion_same_faith = 5
-		wanua_government_opinion_same_faith = 5
-		trade_good_wood_sell_price_mult = 0.015
->>>>>>> 1.21
 	}
 	
 	county_modifier = {
@@ -3738,16 +3726,7 @@ tenet_sun_worship = {
 		tenet_sun_worship_free_hikes
 		tenet_sun_worship_desert_pilgrim
 	}
-
-<<<<<<< HEAD
-=======
-	character_modifier = {
-		desert_attrition_mult = -0.25
-		desert_mountains_attrition_mult = -0.25
-		trade_good_gold_sell_price_mult = 0.0075
-	}
-
->>>>>>> 1.21
+	
 	personal_tenet_modifier = {
 		character_travel_speed_mult = 0.15
 		trade_category_precious_metals_xp_gain_mult = 0.2
@@ -4164,9 +4143,6 @@ tenet_household_gods = {
 #############################
 # Syncretic Faith Tenets	#
 #############################
-
-<<<<<<< HEAD
-=======
 # Sinitic Syncretism
 tenet_sinitic_syncretism = {
 	icon = tenet_harmonious_society
@@ -4199,30 +4175,11 @@ tenet_sinitic_syncretism = {
 	}
 
 	can_pick = {
-		NOT = {
-			has_doctrine = sinitic_hostility_doctrine
-		}
-		custom_description = {
-			text = incompatible_tenet_gnosticism_trigger
-			NOT = {
-				tenet:tenet_gnosticism = { is_in_list = selected_doctrines }
-			}
-		}
-		unique_syncretism_trigger = yes
-		trigger_if = {
-			limit = { scope:actor ?= { is_ai = yes } }
-			scope:actor = { pam_ai_meaningful_sinitic_presence_trigger = yes }
-		}
+		always = no # This religion group doesn't exist in COTC
 	}
 
 	can_pick_as_personal_tenet = {
-		NOT = {
-			faith = { has_doctrine = sinitic_hostility_doctrine }
-		}
-		trigger_if = {
-			limit = { is_ai = yes }
-			pam_ai_meaningful_sinitic_presence_trigger = yes
-		}
+		always = no
 	}
 
 	parameters = {
@@ -4267,8 +4224,6 @@ tenet_sinitic_syncretism = {
 		}
 	}
 }
-
->>>>>>> 1.21
 # Dharmic Syncretism
 tenet_eastern_syncretism = {
 	icon = tenet_eastern_syncretism

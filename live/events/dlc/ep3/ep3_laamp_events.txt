@@ -7569,17 +7569,12 @@ ep3_laamps.6003 = {
 		animation = grief
 	}
 	lower_right_portrait = {
-<<<<<<< HEAD
 		trigger = {
 			character:1 = {
 				is_alive = yes
 			}
 		}
 		character = character:1
-=======
-		trigger = { exists = scope:william_nemesis }
-		character = scope:william_nemesis
->>>>>>> 1.21
 	}
 
 	trigger = {
@@ -7590,7 +7585,6 @@ ep3_laamps.6003 = {
 		add_trait = the_wake
 		if = { #If Frederick's brother still exists, Nemesis'em
 			limit = {
-<<<<<<< HEAD
 				character:1 = {
 					is_alive = yes
 				}
@@ -7599,19 +7593,6 @@ ep3_laamps.6003 = {
 				set_relation_nemesis = {
 					target = root
 					reason = nemesis_killed_brother
-=======
-				character:172 = { is_alive = yes }
-				character:175 = {
-					is_alive = no
-					killer ?= root
-				}
-			}
-			character:172 = {
-				save_scope_as = william_nemesis
-				set_relation_nemesis_effect = {
-					TARGET = root
-					REASON = nemesis_killed_brother
->>>>>>> 1.21
 				}
 			}
 		}
