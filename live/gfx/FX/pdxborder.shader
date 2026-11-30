@@ -155,7 +155,6 @@ PixelShader =
 						Diffuse.rgb = lerp( Diffuse.rgb, CloudyColor, CloudMask * 0.6f );
 					}
 				#endif
-<<<<<<< HEAD
 				// MOD(COTC)
 				// Diffuse.rgb = ApplyFogOfWar( Diffuse.rgb, Input.WorldSpacePos, FogOfWarAlpha );
 				// Diffuse.rgb = ApplyMapDistanceFogWithoutFoW( Diffuse.rgb, Input.WorldSpacePos );
@@ -163,10 +162,6 @@ PixelShader =
 				Diffuse.a *= COTC_GetProvinceColorFade();
 				Diffuse.a *= COTC_GetMapEdgeFadeByWorldSpace( Input.WorldSpacePos );
 				// END MOD
-=======
-				Diffuse.rgb = ApplyFogOfWar( Diffuse.rgb, Input.WorldSpacePos, FogOfWarAlpha );
-				Diffuse.rgb = ApplyMapDistanceFogWithoutFoW( Diffuse.rgb, Input.WorldSpacePos );
->>>>>>> 1.21
 				return Diffuse;
 			}
 		]]
