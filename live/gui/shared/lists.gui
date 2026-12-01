@@ -2005,6 +2005,54 @@ types Lists
 			expand = {}
 		}
 	}
+	
+	type widget_compact_vassal_list_item = widget {
+		size = { 80 118 }
+		datacontext = "[CharacterListItem.GetCharacter]"
+		
+		widget = {
+			size = { 85 100% }
+			parentanchor = hcenter
+			
+			background = {
+				using = Background_Area_Border_Solid
+			}
+			background = {
+				using = Background_Frame
+			}
+		}
+		
+		widget = {
+			parentanchor = bottom|hcenter
+			size = { 100% 30 }
+			
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 5 0 }
+				margin_bottom = 5
+				visible = "[Character.HasLandedTitles]"
+				
+				text_single = {
+					raw_text = "@soldier_icon!"
+					align = nobaseline
+					using = Font_Size_Tiny
+				}
+				
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					align = nobaseline|center
+					autoresize = no
+					text = "[Character.GetCurrentMilitaryStrength]"
+					tooltip = "[CharacterListItem.GetMilitaryStrengthTooltip]"
+					default_format = "#low"
+				}
+			}
+		}
+		
+		portrait_head_small = {
+			parentanchor = hcenter
+		}
+	}
 
 	type hbox_beneficiary_information = hbox {
 		visible = "[Character.HasSuzerain]"

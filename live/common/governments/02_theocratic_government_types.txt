@@ -43,6 +43,8 @@ theocracy_government = {
 	min_appointment_tier = county
 	is_mechanic_type_default = yes
 
+	possible_grant_vassal_governments = { feudal_government clan_government tribal_government }
+
 	# Any positive weight is enough
 	grant_vassal_ai_will_do = {
 		value = 0
@@ -99,7 +101,6 @@ ecclesiastical_government = {
 
 	can_get_government = {
 		theocratic_lay_clergy_trigger = yes
-		faith.faith_theocratic_goverment_type = government_type:ecclesiastical_government
 	}
 
 	vassal_contract_group = theocracy_vassal
@@ -129,12 +130,15 @@ ecclesiastical_government = {
 		government_gets_theocratic_building_modifiers
 		government_extra_temple_district_building_slot
 		government_uses_cardinal_budget
+		
 		government_not_used_by_cotc # Should be replaced with a COTC standard government
 	}
 
 	mechanic_type = theocracy
 	min_appointment_tier = county
 	domicile_type = ecclesiastical_domicile
+
+	possible_grant_vassal_governments = { feudal_government clan_government tribal_government }
 
 	# is_grant_government_shown already limits this to ecclesiastical theocracy faiths
 	grant_vassal_ai_will_do = {
