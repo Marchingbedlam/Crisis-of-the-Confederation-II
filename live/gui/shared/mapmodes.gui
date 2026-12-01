@@ -659,13 +659,6 @@
 							shortcut = "map_mode_dejure_counties"
 						}
 					}
-<<<<<<< HEAD
-
-					blockoverride "mm_icon"
-					{
-						texture = "gfx/interface/icons/flat_icons/map_modes/terrain.dds"
-						size = { 26 26 }
-=======
 					
 					icon_button_mapmode = {
 						name = "terrain"
@@ -687,7 +680,6 @@
 						{
 							shortcut = "map_mode_terrain"
 						}
->>>>>>> 1.21
 					}
 					
 					icon_button_mapmode = {
@@ -914,22 +906,10 @@
 						size = { 32 32 }
 					}
 
-<<<<<<< HEAD
-					blockoverride "mm_icon"
-					{
-						texture = "[MapMode.GetIcon]"
-						size = { 26 26 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_12"
-=======
 					icon_button_mapmode_markets = {
 						parentanchor = vcenter
 						visible = "[Not(GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_merchant' ))]"
 						size = { 32 32 }
->>>>>>> 1.21
 					}
 				}
 
@@ -947,276 +927,16 @@
 						size = { 32 32 }
 					}
 
-<<<<<<< HEAD
-					blockoverride "mm_icon"
-					{
-						size = { 26 26 }
-=======
 					icon_button_mapmode_dejure_kingdoms = {
 						size = { 32 32 }
->>>>>>> 1.21
 					}
 
 					icon_button_mapmode_dejure_empires = {
 						size = { 32 32 }
 					}
 
-<<<<<<< HEAD
-					blockoverride "mm_icon"
-					{
-						texture = "gfx/interface/icons/flat_icons/map_modes/confederations.dds"
-						size = { 26 26 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_confederations"
-					}
-				}
-
-				icon_button_mapmode = {
-					name = "map_mode_epidemics_button"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode( 'epidemics' )]"
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_16"
-					}
-				}
-
-
-				icon_button_mapmode = {
-					name = "map_mode_legends_button"
-					visible = "[And( HasDlcFeature( 'legends' ), CanChangeMapMode )]"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode( 'legends' )]"
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_17"
-					}
-				}
-			}
-
-			widget ={
-				size = {0 4}
-			}
-			divider_light = {
-				min_width = 100
-				parentanchor = hcenter
-			}
-			widget ={
-				size = {0 4}
-			}
-
-			flowcontainer = {
-				ignoreinvisible = yes
-				parentanchor = hcenter
-
-				icon_button_mapmode = {
-					name = "map_mode_counties_button"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode( 'dejure_counties' )]"
-					}
-
-					blockoverride "mm_icon"
-					{
-						size = { 22 22 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_6"
-					}
-				}
-
-				icon_button_mapmode = {
-					name = "map_mode_hegemonies_button"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode('dejure_hegemonies')]"
-					}
-
-					blockoverride "mm_icon"
-					{
-						size = { 24 24 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_20"
-					}
-
-					blockoverride "button_bg_color"
-					{
-						color = { 0.12 0.12 0.18 1 }
-					}
-				}
-
-				icon_button_mapmode = {
-					name = "map_mode_government_button"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode( 'government' )]"
-					}
-
-					blockoverride "mm_icon"
-					{
-						size = { 26 26 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_5"
-					}
-				}
-
-				icon_button_mapmode = {
-					name = "map_mode_court_languages_button"
-					visible = "[And( HasDlcFeature( 'royal_court' ), CanChangeMapMode )]"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode('court_languages')]"
-					}
-
-					blockoverride "mm_icon"
-					{
-						size = { 26 26 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_7"
-					}
-				}
-			}
-
-			widget ={
-				size = {0 4}
-			}
-
-			divider_light = {
-				min_width = 100
-				parentanchor = hcenter
-			}
-			widget ={
-				size = {0 4}
-			}
-
-			flowcontainer = {
-				ignoreinvisible = yes
-				parentanchor = hcenter
-
-				icon_button_mapmode = {
-					name = "county_development"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode( 'county_development' )]"
-					}
-
-					blockoverride "mm_icon"
-					{
-						size = { 26 26 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_13"
-					}
-				}
-
-				icon_button_mapmode = {
-					name = "county_control"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode( 'county_control' )]"
-					}
-
-					blockoverride "mm_icon"
-					{
-						size = { 26 26 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_15"
-					}
-				}
-
-				icon_button_mapmode = {
-					name = "economy_buildings"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode( 'economy_buildings' )]"
-					}
-
-					blockoverride "mm_icon"
-					{
-						size = { 26 26 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_14"
-					}
-				}
-
-				icon_button_mapmode = {
-					name = "diplomatic_relations"
-					parentanchor = vcenter
-					size = { 32 32 }
-
-					blockoverride "mm_datacontext"
-					{
-						datacontext = "[GetMapMode( 'diplomatic_relations' )]"
-					}
-
-					blockoverride "mm_icon"
-					{
-						texture = "[MapMode.GetIcon]"
-						size = { 26 26 }
-					}
-
-					blockoverride "mm_button"
-					{
-						shortcut = "map_mode_diplomatic_relations"
-=======
 					icon_button_mapmode_dejure_hegemonies = {
 						size = { 32 32 }
->>>>>>> 1.21
 					}
 				}
 			}
@@ -1827,8 +1547,6 @@
 				visible = "[IsMapMode('dejure_hegemonies')]"
 				text = "HEGEMONY_HEADER"
 			}
-<<<<<<< HEAD
-=======
 
 			text_map_mode_header = {
 				visible = "[IsMapMode('trade_good_top_production')]"
@@ -1854,7 +1572,6 @@
 				visible = "[IsMapMode('mandala')]"
 				text = "MANDALA_HEADER"
 			}
->>>>>>> 1.21
 		} # flowcontainer "map_mode_header"
 
 		button_close = {

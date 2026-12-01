@@ -741,12 +741,8 @@
 	### MOVE DOMICILE BUTTON
 	widget = {
 		name = "move_domicile"
-<<<<<<< HEAD
 		# COTC: Check posture here, invisible to settled
 		visible = "[And( Not( GetPlayer.HasRealmLaw('posture_settled') ), And( DomicileWindow.CanMoveManually(), And( DomicileWindow.IsEditMode, Not( GetVariableSystem.Exists( 'hide_ui' ) ) ) ) )]"
-=======
-		visible = "[And( DomicileWindow.CanMoveManually(), And( DomicileWindow.IsEditMode, Not( DomicileWindow.Exists( 'hide_ui' ) ) ) )]"
->>>>>>> 1.21
 		parentanchor = bottom|hcenter
 		position = { 0 -28 }
 		size = { 200 54 }
@@ -3609,11 +3605,7 @@ types DomicileWindowTypes {
 
 				onclick = "[DomicileWindow.SetShowConstructionStartedNotification( DomicileWindow.GetSelectedSlotIndex )]"
 				onclick = "[PostCommand( Domicile.BuildBuilding( DomicileBuilding.Self, DomicileWindow.Self ) )]"
-<<<<<<< HEAD
-				onclick = "[GetVariableSystem.Clear( 'show_building_panel' )]"
-=======
 				onclick = "[DomicileWindow.PlayConstructionSfx( DomicileBuilding.Self )]"
->>>>>>> 1.21
 				enabled = "[IsValidCommand( Domicile.BuildBuilding( DomicileBuilding.Self, DomicileWindow.Self ) )]"
 
 				tooltip = "[DomicileBuilding.GetBuildTooltip( Character.Self )]"
@@ -4405,16 +4397,9 @@ types DomicileWindowTypes {
 							onclick = "[DomicileWindow.PlayConstructionSfx( DomicileBuilding.Self )]"
 							enabled = "[IsValidCommand( Domicile.BuildBuilding( DomicileBuilding.Self, DomicileWindow.Self ) )]"
 
-<<<<<<< HEAD
-						onclick = "[DomicileWindow.SetShowConstructionStartedNotification( DomicileWindow.GetSelectedSlotIndex )]"
-						onclick = "[PostCommand( Domicile.BuildBuilding( DomicileBuilding.Self, DomicileWindow.Self ) )]"
-						onclick = "[GetVariableSystem.Clear( 'show_building_panel' )]"
-						enabled = "[IsValidCommand( Domicile.BuildBuilding( DomicileBuilding.Self, DomicileWindow.Self ) )]"
-=======
 							tooltip = "[DomicileBuilding.GetBuildTooltip( Character.Self )]"
 							using = tooltip_ne
 						}
->>>>>>> 1.21
 
 						button_primary = {
 							datacontext = "[DomicileWindow.GetNextUpgrade]"

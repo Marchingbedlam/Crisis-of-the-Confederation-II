@@ -4493,41 +4493,6 @@ types MapIcons
 				}
 			}
 
-<<<<<<< HEAD
-			### Cardinal Icon
-			flowcontainer = {
-				datamodel = "[Character.GetTitles]"
-
-				ignoreinvisible = yes
-				parentanchor = bottom|right
-				position = { -11 -7 }
-
-				item = {
-					icon = {
-						visible = "[Title.HasClericalElector]"
-						size = { 20 20 }
-						texture = "gfx/interface/icons/cardinal_ruler_map_icon.dds"
-
-						background = {
-							using = Background_Area_Dark
-							alpha = 0.8
-							margin = { 5 5 }
-
-							modify_texture = {
-								texture = "gfx/interface/component_masks/mask_fade_circle.dds"
-								blend_mode = alphamultiply
-							}
-						}
-
-						glow = {
-							color = { 0 0 0 1 }
-							glow_radius = 1
-							alpha = 0.8
-
-							using = Glow_Standard_Thin
-						}
-					}
-=======
 			widget = {
 				visible = "[And( Character.GetConfederation.IsValid, And( ObjectsEqual( Character.GetConfederation, GetPlayer.GetConfederation ), Not( Character.IsLocalPlayer ) ) )]"
 				visible_at_creation = no
@@ -4553,7 +4518,6 @@ types MapIcons
 					texture = "gfx/interface/icons/same_confederation_map_icon.dds"
 					tooltip = "REALM_FLAG_SAME_CONFEDERATION"
 					using = tooltip_below
->>>>>>> 1.21
 				}
 			}
 		}
@@ -8681,9 +8645,6 @@ container = {
 
 }
 
-<<<<<<< HEAD
-### Landless Head of Faith / Head of Rite Map Icon
-=======
 ### clerical region converting county Icon
 container = {
 	name = "clerical_region_conversion_progress_icon"
@@ -8878,7 +8839,6 @@ flowcontainer = {
 }
 
 ### Head of Faith / Head of Rite Map Icon
->>>>>>> 1.21
 container = {
 	name = "landless_religious_head_widget"
 	datacontext = "[LandlessReligiousHeadMapIcon.GetCharacter]"

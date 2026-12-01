@@ -408,8 +408,6 @@ window = {
 					}
 				}
 
-<<<<<<< HEAD
-=======
 				### Tabs
 				hbox = {
 					visible = "[Not( IsLandlessMerchant( GetPlayer ) )]"
@@ -630,7 +628,6 @@ window = {
 					}
 				}
 
->>>>>>> 1.21
 				## MY_REALM BODY HEADERS
 				vbox = {
 					layoutpolicy_horizontal = expanding
@@ -1506,28 +1503,16 @@ types MyRealmWindow
 									}
 
 									text_single = {
-<<<<<<< HEAD
-										visible = "[Diarchy.IsValid]"
-
-										text = "DIARCHY_WINDOW_STATUS_ACTIVE_DIARCHY"
-=======
 										visible = "[KurultaiSuccession.IsStable]"
 										max_width = @realm_header_text_width
 										text = "MY_REALM_WINDOW_KURULTAI_STABLE"
->>>>>>> 1.21
 										align = nobaseline
 									}
 
 									text_single = {
-<<<<<<< HEAD
-										visible = "[Not( Diarchy.IsValid )]"
-
-										text = "DIARCHY_WINDOW_STATUS_INACTIVE_DIARCHY"
-=======
 										visible = "[Not( KurultaiSuccession.IsStable )]"
 										max_width = @realm_header_text_width
 										text = "MY_REALM_WINDOW_KURULTAI_CHAOTIC"
->>>>>>> 1.21
 										align = nobaseline
 									}
 
@@ -2167,13 +2152,7 @@ types MyRealmWindow
 		datacontext = "[GetPlayer]"
 		layoutpolicy_horizontal = expanding
 
-<<<<<<< HEAD
-		divider_light = {
-			layoutpolicy_horizontal = expanding
-		}
-=======
 		# using = Animation_Tab_Switch
->>>>>>> 1.21
 
 		### MERCHANT LAW ITEM
 		vbox = {
@@ -2189,22 +2168,6 @@ types MyRealmWindow
 				layoutpolicy_horizontal = expanding
 				margin = { 0 8 }
 
-<<<<<<< HEAD
-				text_label_center = {
-					visible = "[And( IsLandlessAdventurer( Character ), GuiLawGroup.GetLawGroup.HasFlag( 'cotc_charter_law' ) )]"
-					text = "[camp_purpose|E]"
-				}
-
-				text_label_center = {
-					visible = "[And( IsLandlessAdventurer( Character ), GuiLawGroup.GetLawGroup.HasFlag( 'cotc_posture_law' ) )]"
-					text = "[posture|E]"
-				}
-
-				text_label_center = {
-					visible = "[And(GuiLawGroup.GetLawGroup.HasFlag( 'realm_law_no_number' ), Not(IsLandlessAdventurer( Character )) )]"
-					datacontext = "[GuiLawGroup.GetCurrentLevel.GetLaw]"
-					text = "MY_REALM_WINDOW_LAW_NAME"
-=======
 				widget = {
 					size = { 530 0 }
 				}
@@ -2226,7 +2189,6 @@ types MyRealmWindow
 					}
 
 					expand = {}
->>>>>>> 1.21
 				}
 
 				spacer = {
@@ -3768,10 +3730,6 @@ types MyRealmWindow
 						datacontext = "[TitleItem.GetTitle]"
 
 						coa_title_tiny_crown = {
-<<<<<<< HEAD
-							
-=======
->>>>>>> 1.21
 							using = tooltip_ne
 							parentanchor = center
 						}
@@ -4314,17 +4272,7 @@ types MyRealmWindow
 						margin_bottom = 10
 						spacing = 20
 
-<<<<<<< HEAD
-					text_single = {
-						text = "[DuchyGroup.GetDuchy.GetNameNoTooltip|U]"
-						default_format = "#low"
-						max_width = 520
-						using = Font_Size_Medium
-					}
-				}
-=======
 						item = {
->>>>>>> 1.21
 
 							vbox = {
 								datacontext = "[CountyGroup.GetCounty]"
@@ -4361,13 +4309,7 @@ types MyRealmWindow
 									spacing = 10
 									margin_bottom = 10
 
-<<<<<<< HEAD
-								text_single = {
-									text = "[development|E]: [County.GetDevelopmentLevel]"
-									max_width = 140
-=======
 									coa_title_tiny = {}
->>>>>>> 1.21
 
 									vbox = {
 										layoutpolicy_horizontal = expanding

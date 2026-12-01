@@ -1201,12 +1201,8 @@ types IntrigueWindowTypes
 					vbox = {
 						name = "my_political_schemes"
 						datacontext = "[IntrigueWindow.GetPoliticalSchemes]"
-<<<<<<< HEAD
-						visible = "[Or(GetPlayer.GetGovernment.HasRule( 'administrative' ), Or(GetPlayer.GetGovernment.IsType( 'japan_feudal_government' ), Or( GetPlayer.GetTopLiege.GetGovernment.HasRule( 'administrative' ), GetPlayer.GetGovernment.IsType( 'mandala_government' ) ) ) )]"
-=======
 						datacontext = "[IntrigueWindow.GetCharacter]"
 						visible = "[Or3( Character.GetGovernment.HasGovernmentFlag( 'government_is_republic' ), GetSituation( 'guelph_ghibelline' ).IsParticipant( Character.Self ), Or4( Character.GetGovernment.HasMechanic( 'administrative' ), Character.GetGovernment.IsType( 'japan_feudal_government' ), Character.GetTopLiege.GetGovernment.HasMechanic( 'administrative' ), Character.GetGovernment.IsType( 'mandala_government' ) ) )]"
->>>>>>> 1.21
 						layoutpolicy_horizontal = expanding
 
 						text_label_center = {
