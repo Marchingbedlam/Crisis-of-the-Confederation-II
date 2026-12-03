@@ -163,7 +163,7 @@ minister = {
 }
 
 ministry = {
-	texture = "gfx/interface/skinned/hud_maintab/maintab_council.dds"
+	texture = "gfx/interface/icons/hud_maintab/maintab_council.dds"
 	parent = council
 	requires_dlc_flag = all_under_heaven
 	alias = {
@@ -302,7 +302,7 @@ treasury = {
 	texture = "gfx/interface/icons/icon_imperial_treasury.dds"
 }
 
-treasury_vassal_development = {
+treasury_vassal_prosperity = {
 	requires_dlc_flag = all_under_heaven
 	texture = "gfx/interface/icons/icon_imperial_treasury.dds"
 }
@@ -564,13 +564,6 @@ cloistered_emperor = {
 	parent = ceremonial_regent
 }
 
-restored_emperor = {
-	alias = { restored_emperor_possessive }
-	texture = "gfx/interface/icons/government_types/japan_administrative_government.dds"
-	requires_dlc_flag = all_under_heaven
-	parent = ceremonial_regent
-}
-
 japanese_emperor = {
 	requires_dlc_flag = all_under_heaven
 	texture = "gfx/interface/icons/government_types/japan_administrative_government.dds"
@@ -606,13 +599,13 @@ house_bloc = {
 	requires_dlc_flag = all_under_heaven
 	texture = "gfx/interface/icons/icon_bloc.dds"
 	alias = { house_blocs house_bloc_possessive bloc blocs bloc_possessive }
+	parent = confederation
 }
 
 bloc_cohesion = {
 	requires_dlc_flag = all_under_heaven
 	texture = "gfx/interface/icons/bloc_cohesion.dds"
 	parent = house_bloc
-	alias = { cohesion }
 }
 
 bloc_member_house = {
@@ -781,7 +774,7 @@ aspect_of_trickery = {
 mandala_ritual = {
 	texture = "gfx/interface/icons/government_types/mandala_government.dds"
 	parent = task_contract
-	alias = { mandala_rituals ritual rituals }
+	alias = { mandala_rituals ritual rituals mandala_ritual_possessive  mandala_rituals_possessive }
 	requires_dlc_flag = all_under_heaven
 }
 

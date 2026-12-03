@@ -58,7 +58,8 @@
 	# picture = {
 		# reference = "gfx/interface/illustrations/decisions/tgp_decision_mandala.dds"
 	# }
-	# decision_group_type = major
+	# decision_group_type = realm
+	# sort_order = 40
 	# desc = convert_to_mandala_government_decision_desc
 
 	# ai_check_interval_by_tier = {
@@ -248,7 +249,8 @@
 	# picture = {
 		# reference = "gfx/interface/illustrations/decisions/tgp_decision_mandala.dds"
 	# }
-	# decision_group_type = major
+	# decision_group_type = realm
+	# sort_order = 40
 	# desc = {
 		# first_valid = {
 			# triggered_desc = {
@@ -273,7 +275,9 @@
 	# }
 
 	# is_shown = {
+		# is_landed = yes
 		# highest_held_title_tier > tier_barony
+		# NOT = { government_has_flag = government_is_merchant }
 		# overlord ?= { government_has_flag = government_is_mandala }
 		# NAND = {
 			# government_has_flag = government_is_mandala
@@ -433,9 +437,11 @@
 	# }
 
 	# ai_potential = {
+		# is_landed = yes
 		# this != top_overlord
 		# overlord = { government_has_flag = government_is_mandala }
 		# primary_title.tier > tier_barony
+		# NOT = { government_has_flag = government_is_republic }
 		# #Keep the tributaries Wanua
 		# trigger_if = {
 			# limit = {
@@ -452,7 +458,8 @@
 			# }
 			# overlord.mandala_radiance_value >= 10
 		# }
-		# NOT = {
+		# NOR = {
+			# government_has_flag = government_is_merchant
 			# any_owned_story = {
 				# OR = {
 					# story_type = story_mongol_invasion
@@ -524,7 +531,8 @@
 	# picture = {
 		# reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
 	# }
-	# decision_group_type = major
+	# decision_group_type = realm
+	# sort_order = 40
 	# desc = mandala_adopt_clan_government_decision_desc
 	
 	# ai_check_interval_by_tier = {
@@ -668,7 +676,7 @@
 			# any_sub_realm_barony = {
 				# title_province ?= {
 					# has_building_with_flag = mandala_capital_building
-					# has_ruined_great_building = no
+					# has_ruined_great_district = no
 				# }
 				# kingdom ?= root.capital_county.kingdom
 			# }
@@ -689,7 +697,7 @@
 					# kingdom = root.capital_county.kingdom
 					# title_province = {
 						# has_building_with_flag = mandala_capital_building
-						# has_ruined_great_building = no
+						# has_ruined_great_district = no
 					# }
 				# }
 			# }
@@ -698,7 +706,7 @@
 					# kingdom = root.capital_county.kingdom
 					# title_province = {
 						# has_building_with_flag = mandala_capital_building
-						# has_ruined_great_building = no
+						# has_ruined_great_district = no
 					# }
 				# }
 				# holder = { save_scope_as = previous_holder }

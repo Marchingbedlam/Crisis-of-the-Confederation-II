@@ -343,7 +343,14 @@ epidemic_events.0100 = {
 		isolate_family_decision_effect = yes
 
 		add_legitimacy_effect = { LEGITIMACY = minor_legitimacy_loss }
-		add_prestige = major_prestige_loss
+
+		if = {
+			limit = { is_landed = yes }
+			add_prestige = {
+				value = tier_scaled_prestige_value
+				multiply = -1
+			}
+		}
 	}
 	#TRIGGERED OPTIONS FROM PLAGUE BEING PRESENT
 	#A good opportunity to teach the kids about self-preservation...
@@ -781,7 +788,7 @@ epidemic_events.0110 = {
 				weight = {
 					base = 1
 					modifier = {
-						add = title_capital_county.development_level
+						add = title_capital_county.prosperity_level
 					}
 				}
 				limit = {
@@ -1270,6 +1277,7 @@ epidemic_events.1000 = {
 				modifier = plague_cult_embraced
 				years = 10
 			}
+			change_county_control = -5
 		}
 		stress_and_fulfillment_impact = {
 			cynical = major_stress_impact_loss
@@ -1343,6 +1351,7 @@ epidemic_events.1000 = {
 				modifier = plague_cult_embraced
 				years = 10
 			}
+			change_county_control = -5
 		}
 		stress_and_fulfillment_impact = {
 			zealous = medium_stress_impact_gain
@@ -1505,6 +1514,7 @@ epidemic_events.1010 = {
 				modifier = beset_by_revenants
 				years = 5
 			}
+			change_county_control = -5
 		}
 		stress_and_fulfillment_impact = {
 			callous = minor_stress_impact_loss
@@ -1535,10 +1545,7 @@ epidemic_events.1010 = {
 			}
 		}
 		capital_county = {
-			add_county_modifier = {
-				modifier = revenant_expelled
-				years = 5
-			}
+			add_popular_opinion = 10
 		}
 		stress_and_fulfillment_impact = {
 			paranoid = minor_stress_impact_loss
@@ -1651,10 +1658,7 @@ epidemic_events.1020 = {
 		add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_gain }
 		remove_treasury_or_gold = minor_treasury_or_gold_value
 		scope:epidemic_county = {
-			add_county_modifier = {
-				modifier = flowers_planted
-				years = 15
-			}
+			add_popular_opinion = 10
 		}
 		stress_and_fulfillment_impact = {
 			callous = minor_stress_impact_gain
@@ -1992,6 +1996,7 @@ epidemic_events.1040 = {
 				modifier = persecuted_flagellants
 				years = 10
 			}
+			change_county_control = 5
 		}
 		stress_and_fulfillment_impact = {
 			zealous = minor_stress_impact_gain
@@ -2026,6 +2031,7 @@ epidemic_events.1040 = {
 				modifier = rampant_flagellants
 				years = 10
 			}
+			change_county_control = -5
 		}
 		stress_and_fulfillment_impact = {
 			flagellant = minor_stress_impact_loss # They're just like me fr!
@@ -2056,6 +2062,7 @@ epidemic_events.1040 = {
 				modifier = rampant_flagellants
 				years = 10
 			}
+			change_county_control = -5
 		}
 		if = {
 			limit = {
@@ -2153,6 +2160,7 @@ epidemic_events.1050 = {
 				modifier = apocalyptic_inquisition
 				years = 10
 			}
+			change_county_control = 5
 		}
 		stress_and_fulfillment_impact = {
 			# What if they're right? D:
@@ -2216,6 +2224,7 @@ epidemic_events.1050 = {
 								modifier = plague_cult
 								years = 10
 							}
+							change_county_control = -5
 						}
 					}
 				}
@@ -2252,6 +2261,7 @@ epidemic_events.1050 = {
 				modifier = plague_cult
 				years = 10
 			}
+			change_county_control = -5
 		}
 		stress_and_fulfillment_impact = {
 			diligent = minor_stress_impact_gain
@@ -2531,10 +2541,7 @@ epidemic_events.1060 = {
 					}
 				}
 			}
-			add_county_modifier = {
-				modifier = witch_trials_slowed
-				years = 10
-			}
+			add_popular_opinion = -10
 		}
 		stress_and_fulfillment_impact = {
 			zealous = minor_stress_impact_gain
@@ -2646,10 +2653,7 @@ epidemic_events.1061 = {
 					}
 				}
 			}
-			add_county_modifier = {
-				modifier = plague_animals_loose
-				years = 5
-			}
+			add_popular_opinion = -10
 		}
 		custom_tooltip = cats_and_dogs_trial_will_end_tt
 		hidden_effect = {
@@ -2724,10 +2728,7 @@ epidemic_events.1061 = {
 					}
 				}
 			}
-			add_county_modifier = {
-				modifier = plague_animals_loose
-				years = 10
-			}
+			add_popular_opinion = -10
 		}
 		add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_loss }
 		stress_and_fulfillment_impact = {
@@ -2866,10 +2867,7 @@ epidemic_events.1062 = {
 					}
 				}
 			}
-			add_county_modifier = {
-				modifier = plague_animals_loose
-				years = 5
-			}
+			add_popular_opinion = -10
 		}
 		custom_tooltip = cats_and_dogs_trial_will_end_tt
 		hidden_effect = {
@@ -3188,10 +3186,7 @@ epidemic_events.1063 = {
 								}
 							}
 						}
-						add_county_modifier = {
-							modifier = refused_to_repent
-							years = 10
-						}
+						add_popular_opinion = -10
 					}
 				}
 			}
@@ -3265,10 +3260,7 @@ epidemic_events.1063 = {
 					}
 				}
 			}
-			add_county_modifier = {
-				modifier = refused_to_repent
-				years = 10
-			}
+			add_popular_opinion = -10
 		}
 		add_legitimacy_effect = { LEGITIMACY = miniscule_legitimacy_loss }
 		stress_and_fulfillment_impact = {
@@ -3337,7 +3329,7 @@ epidemic_events.1064 = {
 			var:blamed_plague_on = flag:trait
 		}
 		any_sub_realm_county = {
-			development_level >= 3
+			prosperity_level >= 3
 			any_county_province = {
 				any_province_epidemic = {
 					this = scope:epidemic_scope
@@ -3349,7 +3341,7 @@ epidemic_events.1064 = {
 	immediate = {
 		random_sub_realm_county = {
 			limit = {
-				development_level >= 3
+				prosperity_level >= 3
 				any_county_province = {
 					any_province_epidemic = {
 						this = scope:epidemic_scope
@@ -3425,7 +3417,7 @@ epidemic_events.1064 = {
 	option = { # The witch trials are fine maybe probably
 		name = epidemic_events.1064.a
 		scope:witch_trial_county = {
-			change_development_level = -2
+			change_prosperity_level = -2
 			change_county_control = -100
 		}
 		ai_chance = {
@@ -3768,10 +3760,10 @@ epidemic_events.1066 = {
 				}
 				this != root.capital_county
 			}
-			change_development_progress = -50
+			change_prosperity_progress = -50
 		}
 		capital_county = {
-			change_development_progress_with_overflow = 50
+			change_prosperity_progress_with_overflow = 50
 			add_county_modifier = {
 				modifier = persecuted_minorities_protected
 				years = 15
@@ -3845,7 +3837,7 @@ epidemic_events.1066 = {
 					}
 				}
 			}
-			change_development_progress = -50
+			change_prosperity_progress = -50
 			add_county_modifier = {
 				modifier = persecuted_minorities_expelled
 				years = 10
@@ -3911,7 +3903,7 @@ epidemic_events.1067 = {
 			has_trait = administrator
 		}
 		capital_county = {
-			change_development_progress_with_overflow = 150
+			change_prosperity_progress_with_overflow = 150
 			add_county_modifier = {
 				modifier = plague_minorities_sanctuary_boosted
 				years = 10
@@ -3938,7 +3930,7 @@ epidemic_events.1067 = {
 		scope:bigoted_ruler_that_everyone_hates = {
 			every_character_to_title_neighboring_and_across_water_county = {
 				custom = every_bordering_county
-				change_development_progress = 50
+				change_prosperity_progress = 50
 				add_county_modifier = {
 					modifier = plague_minorities_sanctuary
 					years = 10
@@ -4068,7 +4060,7 @@ epidemic_events.1068 = {
 		scope:loneless_vassal = {
 			every_sub_realm_county = {
 				custom = all_of_vassals_holding
-				change_development_progress = 15
+				change_prosperity_progress = 15
 				add_county_modifier = {
 					modifier = persecuted_minorities_financial_sanctuary
 					years = 10
@@ -4209,7 +4201,7 @@ epidemic_events.1100 = {
 					scope:infected_county = {
 						OR = {
 							this = root.capital_county
-							development_level >= 20
+							prosperity_level >= 20
 						}
 					}
 				}
@@ -4497,7 +4489,7 @@ epidemic_events.1101 = {
 					scope:infected_county = {
 						OR = {
 							this = root.capital_county
-							development_level >= 20
+							prosperity_level >= 20
 						}
 					}
 				}
@@ -4869,6 +4861,7 @@ epidemic_events.1110 = {
 				modifier = ce1_bodies_in_the_street
 				years = 15
 			}
+			change_county_control = -5
 		}
 		stress_and_fulfillment_impact = {
 			compassionate = minor_stress_impact_gain
@@ -5001,6 +4994,7 @@ epidemic_events.1120 = {
 						modifier = ce1_siege_corpse
 						years = 15
 					}
+					change_county_control = -10
 				}
 			}
 		}
@@ -5219,6 +5213,7 @@ epidemic_events.1121 = {
 				modifier = ce1_siege_corpse
 				years = 15
 			}
+			change_county_control = -10
 		}
 		stress_and_fulfillment_impact = {
 			arrogant = minor_stress_impact_loss
@@ -5343,6 +5338,7 @@ epidemic_events.1123 = {
 				modifier = ce1_siege_corpse
 				years = 15
 			}
+			change_county_control = -10
 		}
 		create_character_memory = {
 			type = ce1_meat_shower
@@ -5642,7 +5638,7 @@ epidemic_events.3010 = {
 	}
 	left_portrait = {
 		character = root
-		animation = jockey_walk
+		scripted_animation = horse_camel_animation
 		camera = camera_event_horse_left
 	}
 	cooldown = { years = 5 }
@@ -5965,10 +5961,7 @@ epidemic_events.5000 = {
 		}
 
 		scope:infected_county = {
-			add_county_modifier = {
-				modifier = pets_eradicated
-				years = 5
-			}
+			add_popular_opinion = -10
 		}
 
 		reverse_add_opinion = {
@@ -6517,11 +6510,17 @@ epidemic_events.5003 = {
 			years = 10
 		}
 		
-		random = {
-			chance = 50
-			contract_disease_effect = { DISEASE = ill TREATMENT_EVENT = yes }
+		if = {
+			limit = {
+				NOT = {
+					has_trait = ill
+				}
+			}
+			random = {
+				chance = 50
+				contract_disease_effect = { DISEASE = ill TREATMENT_EVENT = yes }
+			}
 		}
-
 		stress_and_fulfillment_impact = {
 			compassionate = miniscule_stress_impact_loss
 			trusting = miniscule_stress_impact_loss
@@ -6623,6 +6622,7 @@ epidemic_events.5004 = {
 		NOR = {
 			government_has_flag = government_is_nomadic
 			government_has_flag = government_is_tribal
+			government_has_flag = government_is_merchant
 		}
 	}
 
@@ -8042,6 +8042,7 @@ epidemic_events.5010 = {
 				modifier = plague_alms_donations
 				years = 10
 			}
+			change_county_control = 5
 		}
 
 		stress_and_fulfillment_impact = {

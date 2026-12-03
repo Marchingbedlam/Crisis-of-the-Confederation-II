@@ -264,7 +264,10 @@ major_decisions.0102 = {
 			# Divine Blood if Temporal Head.
 			triggered_desc = {
 				trigger = {
-					scope:scoped_ruler.faith.religious_head = scope:scoped_ruler
+					OR = {
+						scope:scoped_ruler.faith.religious_head = scope:scoped_ruler
+						scope:scoped_ruler.faith = { has_doctrine = doctrine_no_head }
+					}
 				}
 				desc = major_decisions.0102.desc.temporal
 			}
@@ -308,7 +311,10 @@ major_decisions.0103 = {
 			# Divine Blood if Temporal Head.
 			triggered_desc = {
 				trigger = {
-					scope:scoped_ruler.faith.religious_head = scope:scoped_ruler
+					OR = {
+						scope:scoped_ruler.faith.religious_head = scope:scoped_ruler
+						scope:scoped_ruler.faith = { has_doctrine = doctrine_no_head }
+					}
 				}
 				desc = major_decisions.0103.desc.temporal
 			}
@@ -985,12 +991,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1015,12 +1021,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = al_azhar_university
+			add_special_district_slot = al_azhar_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1045,12 +1051,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1075,12 +1081,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1105,12 +1111,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1135,12 +1141,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1165,12 +1171,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1195,12 +1201,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1225,12 +1231,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = siena_university
+			add_special_district_slot = siena_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1255,12 +1261,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1285,12 +1291,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = generic_university
+			add_special_district_slot = generic_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1315,12 +1321,12 @@ major_decisions.2001 = {
 		trigger = {
 			any_sub_realm_barony = { this = title:b_avalon_iii }
 			title:b_avalon_iii = {
-				county = { development_level >= 30 }
-				title_province = { has_special_building_slot = no }
+				county = { prosperity_level >= 30 }
+				title_province = { has_special_district_slot = no }
 			}
 		}
 		title:b_avalon_iii.title_province = {
-			add_special_building_slot = sankore_university
+			add_special_district_slot = sankore_university_district
 			set_variable = { #To unlock the building
 				name = university
 				value = yes
@@ -1341,7 +1347,7 @@ major_decisions.2001 = {
 		name = major_decisions.2001.b_tirakka
 	}	
 
-	option = { # fallback in case development somehow tumbles
+	option = { # fallback in case prosperity somehow tumbles
 		trigger = { always = no }
 		fallback = yes
 		name = major_decisions.2001.fallback
@@ -1760,3 +1766,4 @@ major_decisions.3600 = {
 		name = major_decisions.3600.b
 	}
 }
+
