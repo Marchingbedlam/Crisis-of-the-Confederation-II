@@ -19,6 +19,31 @@ later_historical_copper_mine_trigger = {
 	always = no
 }
 
+# Province scope; whether bp3_survey.1060 can roll each mine type
+survey_copper_mine_possible_trigger = {
+	county = { has_potential_for_trade_good = trade_good_type:trade_good_copper }
+	NOR = {
+		later_historical_gold_mine_trigger = yes
+		later_historical_silver_mine_trigger = yes
+	}
+}
+
+survey_silver_mine_possible_trigger = {
+	county = { has_potential_for_trade_good = trade_good_type:trade_good_silver }
+	NOR = {
+		later_historical_gold_mine_trigger = yes
+		later_historical_copper_mine_trigger = yes
+	}
+}
+
+survey_gold_mine_possible_trigger = {
+	county = { has_potential_for_trade_good = trade_good_type:trade_good_gold }
+	NOR = {
+		later_historical_silver_mine_trigger = yes
+		later_historical_copper_mine_trigger = yes
+	}
+}
+
 reminiscing_event_trigger = {
 	is_ai = no
 	has_variable = reminiscing_location

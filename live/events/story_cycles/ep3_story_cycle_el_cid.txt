@@ -31,7 +31,6 @@
 scripted_trigger cid_0001_hate_trigger = {
 	OR = {
 		has_relation_rival = root
-		has_relation_nemesis = root
 		opinion = {
 			target = root
 			value <= -50
@@ -1675,7 +1674,7 @@ cid.2020 = {
 			}
 			ordered_in_list = {
 				list = granted_title
-				order_by = development_level
+				order_by = prosperity_level
 				save_scope_as = target
 			}
 		}
@@ -1697,7 +1696,7 @@ cid.2020 = {
 			TITLE_LIST = granted_title
 			TYPE = granted
 			REASON = flag:negotiated
-			ENNOBLED_ADVENTURER = flag:no
+			NEVER_ENNOBLED = flag:yes
 		}
 		
 		ai_chance = {
@@ -1897,7 +1896,7 @@ cid.4010 = {
 			every_de_jure_county = { add_to_list = seized_titles }
 			ordered_in_list = {
 				list = seized_titles
-				order_by = development_level
+				order_by = prosperity_level
 				save_scope_as = target
 			}
 		}
@@ -1911,7 +1910,7 @@ cid.4010 = {
 			TITLE_LIST = seized_titles
 			TYPE = usurped
 			REASON = flag:seize_realm
-			ENNOBLED_ADVENTURER = flag:no
+			NEVER_ENNOBLED = flag:yes
 		}
 		
 		ai_chance = {
