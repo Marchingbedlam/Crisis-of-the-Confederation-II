@@ -3,6 +3,8 @@
 # Loads after 00_camp_officers.txt
 #
 # Do not stub these, court position types have many required fields
+@base_position_score = 500
+@base_candidate_score = 500
 
 ### master_bard_camp_officer - DISABLED
 master_bard_camp_officer = {
@@ -586,13 +588,6 @@ camp_priest_camp_officer = {
 			add = {
 				value = 20
 				desc = court_position_theologian_trait
-			}
-		}
-		if = {
-			limit = { has_trait = scholar }
-			add = {
-				value = 15
-				desc = court_position_scholar_trait
 			}
 		}
 		if = {

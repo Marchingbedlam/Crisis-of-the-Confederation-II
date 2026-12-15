@@ -881,11 +881,7 @@ camp_purpose_wanderers = {
 			MODIFIER = landless_local_arbitration_wanderers_modifier
 		}
 	}
-	# COTC: re-roll the group name to suit the new Charter
-	on_after_pass = {
-		cotc_freelancer_rename_group_effect = yes
-	}
-	
+
 	requires_approve = {
 		always = no
 	}
@@ -915,7 +911,12 @@ camp_purpose_mercenaries = {
 	flag = unlocks_camp_perimeter_palisade
 	flag = unlocks_camp_perimeter_ditch
 
-	can_keep = { realm_law_use_camp_purpose = yes }
+	potential = { always = no } # COTC: disabled
+	can_have = { always = no } # COTC: disabled
+	can_keep = {
+		always = no # COTC: disabled
+		realm_law_use_camp_purpose = yes
+	}
 
 	pass_cost = {
 		prestige = {
@@ -946,11 +947,7 @@ camp_purpose_mercenaries = {
 			MODIFIER = landless_local_arbitration_mercenaries_modifier
 		}
 	}
-	# COTC: re-roll the group name to suit the new Charter
-	on_after_pass = {
-		cotc_freelancer_rename_group_effect = yes
-	}
-	
+
 	requires_approve = {
 		always = no
 	}
@@ -1050,7 +1047,12 @@ camp_purpose_scholars = {
 	flag = unlocks_camp_fire_nightly_debates
 	flag = unlocks_proving_grounds_martial_study
 
-	can_keep = { realm_law_use_camp_purpose = yes }
+	potential = { always = no } # COTC: disabled
+	can_have = { always = no } # COTC: disabled
+	can_keep = {
+		always = no # COTC: disabled
+		realm_law_use_camp_purpose = yes
+	}
 
 	pass_cost = {
 		prestige = {
@@ -1075,11 +1077,7 @@ camp_purpose_scholars = {
 			MODIFIER = landless_local_arbitration_scholars_modifier
 		}
 	}
-	# COTC: re-roll the group name to suit the new Charter
-	on_after_pass = {
-		cotc_freelancer_rename_group_effect = yes
-	}
-	
+
 	requires_approve = {
 		always = no
 	}
@@ -1156,7 +1154,8 @@ camp_purpose_scholars = {
 
 camp_purpose_explorers = {
 	law_group_type = camp_purpose
-	index = 1
+	index = 3
+
 	pass_phrase =  camp_purpose_pass_phrase
 	confirmation_title = camp_purpose_pass_phrase
 	confirmation_button_text = camp_purpose_confirmation_button_text
@@ -1181,15 +1180,18 @@ camp_purpose_explorers = {
 	flag = unlocks_camp_perimeter_extra_watch
 
 	potential = {
+		always = no # COTC: disabled
 		has_ep3_dlc_trigger = yes
 	}
 
-	can_keep = { 
-		realm_law_use_camp_purpose = yes 
+	can_keep = {
+		always = no # COTC: disabled
+		realm_law_use_camp_purpose = yes
 		has_ep3_dlc_trigger = yes
 	}
 
 	can_have = {
+		always = no # COTC: disabled
 		has_ep3_dlc_trigger = yes
 	}
 
@@ -1220,11 +1222,7 @@ camp_purpose_explorers = {
 			MODIFIER = landless_local_arbitration_explorers_modifier
 		}
 	}
-	# COTC: re-roll the group name to suit the new Charter
-	on_after_pass = {
-		cotc_freelancer_rename_group_effect = yes
-	}
-	
+
 	requires_approve = {
 		always = no
 	}
@@ -1306,7 +1304,8 @@ camp_purpose_explorers = {
 
 camp_purpose_brigands = {
 	law_group_type = camp_purpose
-	index = 2
+	index = 4
+
 	pass_phrase =  camp_purpose_pass_phrase
 	confirmation_title = camp_purpose_pass_phrase
 	confirmation_button_text = camp_purpose_confirmation_button_text
@@ -1326,18 +1325,20 @@ camp_purpose_brigands = {
 	flag = unlocks_baggage_train_negotiators
 	flag = unlocks_camp_fire_juicy_rumors
 	flag = unlocks_proving_grounds_the_stick_game
-	flag = unlocks_cotc_settled_outlaws_branch
 
 	potential = {
+		always = no # COTC: disabled
 		has_ep3_dlc_trigger = yes
 	}
 
-	can_keep = { 
-		realm_law_use_camp_purpose = yes 
+	can_keep = {
+		always = no # COTC: disabled
+		realm_law_use_camp_purpose = yes
 		has_ep3_dlc_trigger = yes
 	}
 
 	can_have = {
+		always = no # COTC: disabled
 		has_ep3_dlc_trigger = yes
 	}
 
@@ -1369,11 +1370,6 @@ camp_purpose_brigands = {
 		}
 	}
 
-	# COTC: re-roll the group name to suit the new Charter
-	on_after_pass = {
-		cotc_freelancer_rename_group_effect = yes
-	}
-	
 	modifier = {
 		embarkation_cost_mult = -0.5
 		knight_limit = 3
@@ -1489,7 +1485,8 @@ camp_purpose_brigands = {
 
 camp_purpose_legitimists = {
 	law_group_type = camp_purpose
-	index = 3
+	index = 5
+
 	pass_phrase =  camp_purpose_pass_phrase
 	confirmation_title = camp_purpose_pass_phrase
 	confirmation_button_text = camp_purpose_confirmation_button_text
@@ -1508,16 +1505,19 @@ camp_purpose_legitimists = {
 	flag = unlocks_proving_grounds_lockwagon
 
 	potential = {
+		always = no # COTC: disabled
 		has_ep3_dlc_trigger = yes
 	}
 
-	can_keep = { 
-		realm_law_use_camp_purpose = yes 
+	can_keep = {
+		always = no # COTC: disabled
+		realm_law_use_camp_purpose = yes
 		has_ep3_dlc_trigger = yes
 		ep3_can_have_legitimists_camp_purpose_trigger = yes
 	}
 
 	can_have = {
+		always = no # COTC: disabled
 		has_ep3_dlc_trigger = yes
 	}
 
@@ -1549,11 +1549,6 @@ camp_purpose_legitimists = {
 		}
 	}
 
-	# COTC: re-roll the group name to suit the new Charter
-	on_after_pass = {
-		cotc_freelancer_rename_group_effect = yes
-	}
-	
 	modifier = {
 		men_at_arms_cap = 1
 		knight_limit = 8

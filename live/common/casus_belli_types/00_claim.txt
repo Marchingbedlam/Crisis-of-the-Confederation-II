@@ -183,7 +183,17 @@
 	}
 
 	allowed_for_character_display_regardless = {
-		# COTC: Legitimist gate removed, any Charter may press a documented claim
+		#If you're landless, you need the Legitimist camp purpose
+		trigger_if = {
+			limit = {
+				scope:attacker = {
+					government_has_flag = government_is_landless_adventurer
+				}
+			}
+			scope:attacker = {
+				has_realm_law = camp_purpose_legitimists
+			}
+		}
 		tgp_japan_offensive_wars_ban_trigger = yes
 	}
 

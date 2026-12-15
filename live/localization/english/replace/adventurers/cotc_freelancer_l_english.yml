@@ -42,7 +42,7 @@
  # CONCEPTS - descriptions
  ##################################################
 
- game_concept_camp_desc: "A $game_concept_camp$ is whatever a [adventurer|E] group works out of - a hull under way, or a headquarters leased at some [barony_cotc|E].\n\nIt goes where they go, and [camp_buildings|E] are fitted to it, standing in for the [counties_cotc|E] a [landed|E] ruler would draw on. [followers|E] live aboard and may be appointed [officers|E].\n\n#WEAK Like [courts|E], a $game_concept_camp$ carries people too minor to portray - loaders, the third-shift watch, somebody's cousin.#!"
+ game_concept_camp_desc: "A $game_concept_camp$ is the hull a [adventurer|E] group works out of.\n\nIt goes where they go, and [camp_buildings|E] are fitted to it, standing in for the [counties_cotc|E] a [landed|E] ruler would draw on. [followers|E] live aboard and may be appointed [officers|E].\n\n#WEAK Like [courts|E], a $game_concept_camp$ carries people too minor to portray, like cargo loaders, the third-shift watch, somebody's cousin...#!"
 
  game_concept_follower_desc: "A $game_concept_follower$ is an [unlanded|E] character signed to a [adventurer|E] group.\n\nMechanically they are [courtiers|E], under rather less obligation to be respectful or to stay. The collective [opinion|E] of a [camp|E]'s $game_concept_followers$ sets its [camp_temperament|E].\n\n$game_concept_followers$ can:\n$BULLET_WITH_TAB$Hold [officers|E] posts\n$BULLET_WITH_TAB$Serve as [commanders|E] or [knights|E]\n$BULLET_WITH_TAB$Let their [adventurer|E] press their [claims|E] in [war|E]"
 
@@ -54,15 +54,9 @@
 
  game_concept_camp_temperament_desc: "A [camp|E] is not a [court|E]. There is no rank to hide behind, and grumbling from people who are #EMP not#! the [adventurer|E] matters a great deal.\n\n#P $DOMICILE_WINDOW_BOOKMARK_FOLLOWERS_TEMPERAMENT_POSITIVE$#! requires the majority [opinion|E] of all named [characters|E] to be [GetDefine('NDomicile', 'TEMPERAMENT_THRESHOLD_HIGH')|=P0] or better, and confers positive [character_modifiers|E].\n\n#N $DOMICILE_WINDOW_BOOKMARK_FOLLOWERS_TEMPERAMENT_NEGATIVE$#! requires it to be [GetDefine('NDomicile', 'TEMPERAMENT_THRESHOLD_LOW')|=N0] or worse, and applies negative ones.\n\n#V $DOMICILE_WINDOW_BOOKMARK_FOLLOWERS_TEMPERAMENT_NEUTRAL$#! is everything between.\n\n#WEAK Effects scale with [prestige_level|E]. The better known the group, the further its mood carries.#!"
 
- game_concept_provisions_desc: "$game_concept_provisions$ are everything it takes to keep a [adventurer|E] group running: water, air, fuel and food, as well as the wages and services that keep [followers|E] turning up.\n\nA roaming [camp|E] spends them when moving, draining them while under way and replenishing at friendly [baronies_cotc|E]. A settled one spends them staying somewhere, as quarterly upkeep on the Staff and the premises.\n\nEither way, run low and people will start complaining.#!"
- game_concept_privation_desc: "When $game_concept_provisions$ run low, a [camp|E] begins to come apart.\n\nOn the move this arrives fast - sickness, desertion, and worse. In a settled [camp|E] this fails more quietly: wages go unpaid, and [followers|E] stop turning up in the morning.#!"
+ game_concept_provisions_desc: "$game_concept_provisions$ are everything it takes to keep a [adventurer|E] group running: water, air, fuel and food, as well as the wages and services that keep [followers|E] turning up.\n\nA [camp|E] spends them when moving, draining them while under way and replenishing at friendly [baronies_cotc|E].\n\nPeople may complain if they're low."
+ game_concept_privation_desc: "When $game_concept_provisions$ run low, a [camp|E] begins to come apart: sickness, desertion, and worse."
 
- cotc_settled_stores_low_title: "[camp|E] Running Low"
- cotc_settled_stores_low_desc: "Your [provisions|E] will not cover another quarter of wages and upkeep."
- cotc_settled_stores_empty_title: "Wages Unpaid"
- cotc_settled_stores_empty_desc: "Your [provisions|E] are gone. [followers|E] have not been paid, and [scope:cotc_unpaid_staff.GetShortUIName] has stopped turning up."
-
- # The breakdown tooltip a settled player now reads regularly
  DOMICILE_PROVISIONS_BREAKDOWN_GAIN_MULT: "#bold [provisions|E] Gain#!"
  DOMICILE_PROVISIONS_BREAKDOWN_LOSS_MULT: "#bold [provisions|E] Loss#!"
 
@@ -78,40 +72,11 @@
  camp_purpose_confirmation_button_text: "Refile"
 
  camp_purpose_wanderers: "Freelancers"
- camp_purpose_wanderers_effects: "$EFFECT_LIST_BULLET$Equal chance of [task_contracts|E] of any kind\n$EFFECT_LIST_BULLET$May file any other [camp_purpose|E] without the usual [prestige|E] cost\n\n#WEAK No charter on file.#!"
-
- camp_purpose_mercenaries: "Private Contractors"
- camp_purpose_mercenaries_effects: "$EFFECT_LIST_BULLET$Finds more [mercenary_task_contracts|E]\n$EFFECT_LIST_BULLET$Finds more [prowess|E] and [martial|E] [task_contracts|E]\n\n#WEAK Registered to provide armed services for hire. The paperwork is usually in order; the work is usually not.#!"
-
- camp_purpose_scholars: "Researchers"
- camp_purpose_scholars_effects: "$EFFECT_LIST_BULLET$Finds more [learning|E] and [stewardship|E] [task_contracts|E]\n$EFFECT_LIST_BULLET$Finds slightly more [diplomacy|E] [task_contracts|E]\n\n#WEAK Chartered as an institute or a foundation for the purposes of research and development.#!"
-
- camp_purpose_explorers: "Prospectors"
- camp_purpose_explorers_effects: "$EFFECT_LIST_BULLET$Finds more [transport_task_contracts|E]\n$EFFECT_LIST_BULLET$Finds more [diplomacy|E] and [intrigue|E] [task_contracts|E]\n$EFFECT_LIST_BULLET$Finds slightly more [martial|E] [task_contracts|E]\n\n#WEAK Licensed to survey and excavate. Carries the endurance to reach places nobody has seen yet, and the nerve to investigate them.#!"
-
- camp_purpose_brigands: "Outlaws"
- camp_purpose_brigands_effects: "$EFFECT_LIST_BULLET$Finds [criminal_task_contracts|E] of all kinds\n$EFFECT_LIST_BULLET$Finds more [prowess|E] and [intrigue|E] [task_contracts|E]\n\n#WEAK Registered somewhere that asks nothing and records even less.#!"
+ camp_purpose_wanderers_effects: "$EFFECT_LIST_BULLET$Equal chance of [task_contracts|E] of any kind\n\n#WEAK No charter on file.#!"
 
  # consumed by GetCampPurposeType / GetAdventurerType.
  camp_purpose_type_wanderer: "freelancer"
  camp_purpose_type_wanderers: "freelancers"
- camp_purpose_type_mercenary: "contractor"
- camp_purpose_type_mercenaries: "contractors"
- camp_purpose_type_scholar: "researcher"
- camp_purpose_type_scholars: "researchers"
- camp_purpose_type_explorer: "prospector"
- camp_purpose_type_explorers: "prospectors"
- camp_purpose_type_freebooter: "privateer"
- camp_purpose_type_freebooters: "privateers"
-
- ##################################################
- # POSTURE - see cotc_freelancer_custom_loc.txt
- ##################################################
-
- cotc_crew_word_crew: "crew"
- cotc_crew_word_staff: "staff"
- cotc_base_word_ship: "ship"
- cotc_base_word_hq: "headquarters"
 
  ##################################################
  # OFFICERS
@@ -224,7 +189,7 @@
  laamp_base_contract_schemes.3661.o.lacking_officers.moa_mos_man_haggler: "You have neither an [GetCourtPositionType('master_of_arms_camp_officer').GetName()], nor a [GetCourtPositionType('master_of_spoils_camp_officer').GetName()], nor a [GetCourtPositionType('person_haggler_camp_officer').GetName()]"
 
  ##################################################
- # FREELANCER RULER TITLES (per Charter)
+ # FREELANCER RULER TITLES
  #
  # Gender-neutral throughout
  ##################################################
@@ -240,26 +205,6 @@
  duke_landless_adventurer_camp_wanderers: ""
  duchess_landless_adventurer_camp_wanderers: ""
 
- # Private Contractors
- duke_landless_adventurer_camp_mercenaries: "Commander"
- duchess_landless_adventurer_camp_mercenaries: "Commander"
-
- # Researchers
- duke_landless_adventurer_camp_scholars: "Head Researcher"
- duchess_landless_adventurer_camp_scholars: "Head Researcher"
-
- # Prospectors
- duke_landless_adventurer_camp_explorers: "Expedition Lead"
- duchess_landless_adventurer_camp_explorers: "Expedition Lead"
-
- # Outlaws
- duke_landless_adventurer_camp_brigands: "Outlaw"
- duchess_landless_adventurer_camp_brigands: "Outlaw"
-
- # Legitimists - placeholder, should take from character's previous title if possible
- duke_landless_adventurer_camp_legitimists: "Governor-in-Exile"
- duchess_landless_adventurer_camp_legitimists: "Governor-in-Exile"
-
  # Spouse of a Freelancer
  spouse_landless_adventurer_male: ""
  spouse_landless_adventurer_holder_female: ""
@@ -269,35 +214,6 @@
  ##################################################
 
  ep3_laamp_flavour_ewan.0051.desc.buildings.barber_tent_dentists_tools: "muffled complaints of somebody having their teeth seen to properly for once,"
-
- ##################################################
- # POSTURE
- ##################################################
-
- game_concept_posture: "Posture"
- game_concept_postures: "Postures"
- game_concept_posture_desc: "Whether a [adventurer|E] works out of a ship or from a fixed headquarters.\n\n#P Roaming#! keeps the [camp|E] mobile, and new [task_contracts|E] are found by making port somewhere else.\n\n#P Settled#! plants the [camp|E] at one location for good, and work comes to you instead. Your diplomatic range is increased in order to deal with [rulers|E] further afield, and the operation earns more steadily - but it no longer travels.\n\nPosture is separate from [camp_purpose|E], and most Charters can be worked either way."
-
- cotc_posture_pass_phrase: "Adopt [Law.GetNameNoTooltip]"
- cotc_posture_confirmation_button_text: "Commit"
-
- posture_roaming: "Roaming"
- posture_roaming_effects: "$EFFECT_LIST_BULLET$Your [camp|E] becomes a ship, and relocates freely\n$EFFECT_LIST_BULLET$New [task_contracts|E] appear wherever you make port"
-
- posture_settled: "Settled"
- posture_settled_effects: "$EFFECT_LIST_BULLET$Your [camp|E] becomes a fixed headquarters, and cannot relocate freely\n$EFFECT_LIST_BULLET$[task_contracts|E] come to you instead of being found on the move\n$EFFECT_LIST_BULLET$You can deal with [rulers|E] considerably further away\n$EFFECT_LIST_BULLET$#N You travel more slowly#!"
-
- cotc_posture_cooldown_tt: "You have not changed [posture|E] recently"
- cotc_base_is_settled_cannot_move_tt: "Your [camp|E] is a fixed headquarters and does not travel"
- cotc_cannot_evict_settled_freelancer_tt: "They hold no registered headquarters here #weak (a settled [adventurer|E] is a registered property owner, not a squatter, and cannot be moved on)#!"
- cotc_posture_base_liquidated_tt: "Every [camp_building|E] is sold off with a portion of their cost returned, but the operational infrastructure of the [camp|E] is kept and rebuilt at its current level"
- cotc_group_renamed_tt: "Your [camp|E] may take a new name"
- cotc_freelancer_events.0001.t: "A New Charter"
- cotc_freelancer_events.0001.desc: "Our enterprise has changed, and we stand to take on a new name to reflect our new occupation.\n\nWe are [ROOT.Char.GetPrimaryTitle.GetNameNoTierNoTooltip] today. We need not be tomorrow."
- cotc_freelancer_events.0001.a: "Let us make a new name."
- cotc_freelancer_events.0001.b: "We keep the name we have."
- cotc_freelancer_events.0001.b.tt: "Your [camp|E] will #EMP keep#! its current name"
- cotc_posture_cooldown_warning_tt: "@warning_icon! #X You cannot change your [posture|E] for another 10 years#!"
 
  ##################################################
  # COURT VOCABULARY
