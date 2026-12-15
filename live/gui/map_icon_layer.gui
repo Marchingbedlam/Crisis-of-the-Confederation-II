@@ -5903,8 +5903,7 @@ types MapIcons
 				size = { 50 50 }
 				name = "move_camp_quick_button"
 				datacontext = "[GetPlayer.GetDomicile]"
-				# COTC: Check posture here, invisible to settled
-				visible = "[And( Or(GetPlayer.GetGovernment.IsType('landless_adventurer_government'),Or(GetPlayer.GetGovernment.IsType('celestial_government'),Or(GetPlayer.GetGovernment.IsType('meritocratic_government'),Or(GetPlayer.GetGovernment.IsType('japan_feudal_government'),GetPlayer.GetGovernment.IsType('japan_administrative_government'))))), Not( GetPlayer.HasRealmLaw('posture_settled') ) )]"
+				visible = "[Or(GetPlayer.GetGovernment.IsType('landless_adventurer_government'),Or(GetPlayer.GetGovernment.IsType('celestial_government'),Or(GetPlayer.GetGovernment.IsType('meritocratic_government'),Or(GetPlayer.GetGovernment.IsType('japan_feudal_government'),GetPlayer.GetGovernment.IsType('japan_administrative_government')))))]"
 
 				enabled = "[Domicile.CanMove]"
 				onclick = "[OpenGameView( 'move_domicile_planner' )]"
