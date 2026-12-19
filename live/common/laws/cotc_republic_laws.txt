@@ -1,4 +1,5 @@
 ﻿### COTC ASSEMBLY LAWS ###
+# ASSEMBLY COMPOSITION #
 republic_assembly_composition_federal = { # Federal Council
 	law_group_type = republic_assembly_composition_laws
 	index = 6
@@ -79,7 +80,15 @@ republic_assembly_composition_elected_barony = { # Baronies elect representative
 		}
 	}
 	
-	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	can_pass = {
+		gdp_can_pass_republic_law_trigger = yes
+		NOT = {
+			custom_tooltip = {
+				primary_title = { has_variable = assembly_election }
+				text = HAS_ONGOING_ASSEMBLY_ELECTION
+			}
+		}
+	}
 	pass_cost = { prestige = total_republic_law_prestige_cost }
 	on_pass = {
 		gdp_consume_republic_assembly_preparation_effect = yes
@@ -98,6 +107,7 @@ republic_assembly_composition_elected_barony = { # Baronies elect representative
 					gdp_is_assembly_head_trigger = yes
 					AND = {
 						is_adult = yes
+						exists = liege.primary_title
 						in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders }
 						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 					}
@@ -108,6 +118,7 @@ republic_assembly_composition_elected_barony = { # Baronies elect representative
 			sources = { courtiers }
 			limit = {
 				is_adult = yes
+				exists = liege.primary_title
 				in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = assembly_members }
 				NOT = { in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders } }
 				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
@@ -154,7 +165,15 @@ republic_assembly_composition_elected_county = { # Counties elect representative
 		}
 	}
 	
-	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	can_pass = {
+		gdp_can_pass_republic_law_trigger = yes
+		NOT = {
+			custom_tooltip = {
+				primary_title = { has_variable = assembly_election }
+				text = HAS_ONGOING_ASSEMBLY_ELECTION
+			}
+		}
+	}
 	pass_cost = { prestige = total_republic_law_prestige_cost }
 	on_pass = {
 		gdp_consume_republic_assembly_preparation_effect = yes
@@ -173,6 +192,7 @@ republic_assembly_composition_elected_county = { # Counties elect representative
 					gdp_is_assembly_head_trigger = yes
 					AND = {
 						is_adult = yes
+						exists = liege.primary_title
 						in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders }
 						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 					}
@@ -183,6 +203,7 @@ republic_assembly_composition_elected_county = { # Counties elect representative
 			sources = { courtiers }
 			limit = {
 				is_adult = yes
+				exists = liege.primary_title
 				in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = assembly_members }
 				NOT = { in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders } }
 				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
@@ -225,7 +246,15 @@ republic_assembly_composition_elected_duchy = { # Duchies elect representatives
 		}
 	}
 	
-	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	can_pass = {
+		gdp_can_pass_republic_law_trigger = yes
+		NOT = {
+			custom_tooltip = {
+				primary_title = { has_variable = assembly_election }
+				text = HAS_ONGOING_ASSEMBLY_ELECTION
+			}
+		}
+	}
 	pass_cost = { prestige = total_republic_law_prestige_cost }
 	on_pass = {
 		gdp_consume_republic_assembly_preparation_effect = yes
@@ -244,6 +273,7 @@ republic_assembly_composition_elected_duchy = { # Duchies elect representatives
 					gdp_is_assembly_head_trigger = yes
 					AND = {
 						is_adult = yes
+						exists = liege.primary_title
 						in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders }
 						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 					}
@@ -254,6 +284,7 @@ republic_assembly_composition_elected_duchy = { # Duchies elect representatives
 			sources = { courtiers }
 			limit = {
 				is_adult = yes
+				exists = liege.primary_title
 				in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = assembly_members }
 				NOT = { in_assembly_group = { ASSEMBLY = liege.primary_title GROUP = party_leaders } }
 				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
@@ -310,6 +341,7 @@ republic_assembly_composition_military = { # Military Junta
 					gdp_is_assembly_head_trigger = yes
 					AND = {
 						is_adult = yes
+						exists = liege.primary_title
 						OR = {
 							AND = {
 								government_has_flag = government_is_military
@@ -326,6 +358,7 @@ republic_assembly_composition_military = { # Military Junta
 			sources = { baronies courtiers }
 			limit = {
 				is_adult = yes
+				exists = liege.primary_title
 				OR = {
 					AND = {
 						government_has_flag = government_is_military
@@ -387,6 +420,7 @@ republic_assembly_composition_commercial = { # Board of Directors
 					AND = {
 						any_held_title = { is_noble_family_title = yes }
 						is_adult = yes
+						exists = liege.primary_title
 						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 					}
 				}
@@ -398,6 +432,7 @@ republic_assembly_composition_commercial = { # Board of Directors
 				government_has_flag = government_is_commercial
 				NOT = { any_held_title = { is_noble_family_title = yes } }
 				is_adult = yes
+				exists = liege.primary_title
 				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 			}
 		}
@@ -451,6 +486,7 @@ republic_assembly_composition_technocratic = { # Administrative Council
 					gdp_is_assembly_head_trigger = yes
 					AND = {
 						is_councillor = yes
+						exists = liege.primary_title
 						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 					}
 				}
@@ -462,6 +498,7 @@ republic_assembly_composition_technocratic = { # Administrative Council
 				government_has_flag = government_is_technocratic
 				is_councillor = no
 				is_adult = yes
+				exists = liege.primary_title
 				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 			}
 		}
@@ -515,6 +552,7 @@ republic_assembly_composition_theocratic = { # Holy Synod
 					gdp_is_assembly_head_trigger = yes
 					AND = {
 						is_adult = yes
+						exists = liege.primary_title
 						government_has_flag = government_is_theocratic
 						party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 					}
@@ -526,6 +564,7 @@ republic_assembly_composition_theocratic = { # Holy Synod
 			limit = {
 				is_clergy = yes
 				is_adult = yes
+				exists = liege.primary_title
 				party_is_legal_in_title = { RITE = rite TITLE = liege.primary_title }
 			}
 		}
@@ -545,4 +584,270 @@ republic_assembly_composition_theocratic = { # Holy Synod
 	}
 
 	ai_will_do = { value = ai_will_do_republic_assembly_composition_theocratic_value }
+}
+# ASSEMBLY TERM LENGTH
+two_year_assembly_terms_law = {
+	law_group_type = assembly_term_length_law
+	index = 0
+	can_keep = { has_realm_law_flag = democratic_assembly }
+	can_pass = {
+		gdp_can_pass_republic_law_trigger = yes
+		NOT = {
+			custom_tooltip = {
+				primary_title = { has_variable = assembly_election }
+				text = HAS_ONGOING_ASSEMBLY_ELECTION
+			}
+		}
+	}
+	should_start_with = { always = no }
+	modifier = { }
+	shown_in_encyclopedia = no
+	on_pass = { }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = 0
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = 0 }
+}
+four_year_assembly_terms_law = {
+	law_group_type = assembly_term_length_law
+	index = 1
+	can_keep = { has_realm_law_flag = democratic_assembly }
+	can_pass = {
+		gdp_can_pass_republic_law_trigger = yes
+		NOT = {
+			custom_tooltip = {
+				primary_title = { has_variable = assembly_election }
+				text = HAS_ONGOING_ASSEMBLY_ELECTION
+			}
+		}
+	}
+	should_start_with = { always = yes }
+	modifier = { }
+	shown_in_encyclopedia = no
+	on_pass = { }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = 0
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = 0 }
+}
+six_year_assembly_terms_law = {
+	law_group_type = assembly_term_length_law
+	index = 2
+	can_keep = { has_realm_law_flag = democratic_assembly }
+	can_pass = {
+		gdp_can_pass_republic_law_trigger = yes
+		NOT = {
+			custom_tooltip = {
+				primary_title = { has_variable = assembly_election }
+				text = HAS_ONGOING_ASSEMBLY_ELECTION
+			}
+		}
+	}
+	should_start_with = { always = no }
+	modifier = { }
+	shown_in_encyclopedia = no
+	on_pass = { }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = 0
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = 0 }
+}
+eight_year_assembly_terms_law = {
+	law_group_type = assembly_term_length_law
+	index = 3
+	can_keep = { has_realm_law_flag = democratic_assembly }
+	can_pass = {
+		gdp_can_pass_republic_law_trigger = yes
+		NOT = {
+			custom_tooltip = {
+				primary_title = { has_variable = assembly_election }
+				text = HAS_ONGOING_ASSEMBLY_ELECTION
+			}
+		}
+	}
+	should_start_with = { always = no }
+	modifier = { }
+	shown_in_encyclopedia = no
+	on_pass = { }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = 0
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = 0 }
+}
+ten_year_assembly_terms_law = {
+	law_group_type = assembly_term_length_law
+	index = 4
+	can_keep = { has_realm_law_flag = democratic_assembly }
+	can_pass = {
+		gdp_can_pass_republic_law_trigger = yes
+		NOT = {
+			custom_tooltip = {
+				primary_title = { has_variable = assembly_election }
+				text = HAS_ONGOING_ASSEMBLY_ELECTION
+			}
+		}
+	}
+	should_start_with = { always = no }
+	modifier = { }
+	shown_in_encyclopedia = no
+	on_pass = { }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = 0
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = 0 }
+}
+
+# PARTY LEGALITY
+single_party_law = { # Only state ideology allowed
+	law_group_type = party_legality_law
+	index = 0
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_allows = state_faith
+	}
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	should_start_with = { always = no }
+	modifier = { different_faith_opinion = -20 }
+	shown_in_encyclopedia = no
+	on_pass = { }
+	on_after_pass = { update_assembly = yes }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_single_party_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = ai_will_do_single_party_value }
+}
+restricted_parties_law = { # Astray ideologies allowed
+	law_group_type = party_legality_law
+	index = 1
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_allows = state_faith
+	}
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	should_start_with = { always = no }
+	modifier = { different_faith_opinion = -10 }
+	shown_in_encyclopedia = no
+	on_pass = { }
+	on_after_pass = { update_assembly = yes }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_restricted_parties_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = ai_will_do_restricted_parties_value }
+}
+extremists_banned_law = { # Hostile ideologies allowed
+	law_group_type = party_legality_law
+	index = 2
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_allows = state_faith
+	}
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	should_start_with = { always = yes }
+	modifier = { different_faith_opinion = -5 }
+	shown_in_encyclopedia = no
+	on_pass = { }
+	on_after_pass = { update_assembly = yes }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_extremists_banned_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = ai_will_do_extremists_banned_value }
+}
+freedom_of_thought_law = { # All ideologies allowed
+	law_group_type = party_legality_law
+	index = 3
+	can_keep = {
+		should_have_assembly_trigger = yes
+		government_allows = state_faith
+	}
+	can_pass = { gdp_can_pass_republic_law_trigger = yes }
+	should_start_with = { always = no }
+	modifier = { different_faith_opinion = 5 }
+	shown_in_encyclopedia = no
+	on_pass = { }
+	on_after_pass = { update_assembly = yes }
+
+	requires_approve = { gdp_requires_assembly_approval_trigger = yes }
+	ai_approval = {
+		if = {
+			limit = { scope:proposer ?= root }
+			value = ai_law_approval_self_proposer_value
+		}
+		else = {
+			value = ai_law_approval_freedom_of_thought_value
+			add = ai_law_approval_republic_base_value
+		}
+	}
+	ai_will_do = { value = ai_will_do_freedom_of_thought_value }
 }

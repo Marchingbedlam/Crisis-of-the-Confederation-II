@@ -1,224 +1,189 @@
-﻿endorse_legislative_campaign_interaction = {
-	icon = support_candidacy
-	category = interaction_category_succession
+﻿endorse_assembly_campaign_interaction = { # Endorse another character's ongoing campaign for the assembly
+	category = interaction_category_diplomacy
+	interface_priority = 100
+	icon = icon_scheme_promote
 	common_interaction = yes
-	interface_priority = 110
-	desc = endorse_legislative_campaign_interaction_desc
+	desc = endorse_assembly_campaign_interaction.desc
 	
-	greeting = positive
-	notification_text = {
-		first_valid = {
-			triggered_desc = {
-				trigger = {
-					exists = scope:pay_off_hook
-					scope:recipient = { has_strong_hook = scope:actor }
-				}
-				desc = LEGISLATIVE_ENDORSEMENT_PROPOSAL_PAY_OFF_HOOK_STRONG
+	use_diplomatic_range = yes
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_available_quick = {
+				adult = yes
+				incapable = no
+				imprisoned = no
+				ruler = yes
 			}
-			triggered_desc = {
-				trigger = { exists = scope:pay_off_hook }
-				desc = LEGISLATIVE_ENDORSEMENT_PROPOSAL_PAY_OFF_HOOK_WEAK
-			}
-			triggered_desc = {
-				trigger = { exists = scope:gain_favor }
-				desc = LEGISLATIVE_ENDORSEMENT_PROPOSAL_GAIN_FAVOR
-			}
-			desc = LEGISLATIVE_ENDORSEMENT_PROPOSAL
+		}
+		OR = {
+			primary_title ?= { has_variable = assembly_election }
+			any_liege_or_above = { primary_title ?= { has_variable = assembly_election } }
 		}
 	}
-	
 	is_shown = {
-		scope:recipient != scope:actor
-		
-		# Recipient has a relevant election campaign
-		scope:recipient = {
-			any_scheme = {
-				scheme_type = legislative_election_campaign
-				OR = {
-					scheme_target_title = { character_is_incumbent_in_title = { TITLE = THIS CHARACTER = scope:actor } }
-					var:legislature ?= { var:legislature_title ?= { character_is_incumbent_in_title = { TITLE = THIS CHARACTER = scope:actor } } }
+		scope:puppet_or_actor != scope:recipient
+		scope:recipient.var:political_campaign ?= {
+			var:assembly ?= {
+				holder = {
+					OR = {
+						this = scope:puppet_or_actor
+						is_liege_or_above_of = scope:puppet_or_actor
+					}
 				}
 			}
 		}
 	}
-	
 	is_valid_showing_failures_only = {
-		custom_description = {
-			text = has_not_endorsed_this_campaign_desc
-			scope:recipient = {
-				any_scheme = {
-					scheme_type = legislative_election_campaign
-					NOT = { is_target_in_variable_list = { name = endorsements target = scope:actor } }
-				}
+		scope:puppet_or_actor = {
+			trigger_if = {
+				limit = { is_ai = no }
+				is_capable_adult = yes
+				is_prisoner = no
+				is_ruler = yes
 			}
 		}
-		custom_description = {
-			text = has_not_endorsed_rival_campaign_desc
-			scope:recipient = {
-				any_scheme = {
-					scheme_type = legislative_election_campaign
-					NOT = {
-						any_in_list = {
-							variable = rival_campaigns
-							is_target_in_variable_list = { name = endorsements target = scope:actor }
-						}
-					}
-				}
+		scope:recipient = { any_scheme = { type = campaign_for_assembly save_temporary_scope_as = campaign } }
+		scope:campaign = {
+			custom_tooltip = {
+				NOT = { is_target_in_variable_list = { name = endorsements target = scope:puppet_or_actor } }
+				desc = HAS_NOT_ALREADY_ENDORSED_CAMPAIGN
 			}
-		}
-		custom_description = {
-			text = "has_already_rejected_renegotiation"
-			subject = scope:recipient
-			NOT = {
-				scope:actor = {
-					has_opinion_modifier = {
-						modifier = opinion_refused_endorsement
-						target = scope:recipient
+			custom_tooltip = {
+				NOT = {
+					any_in_list = {
+						variable = rivals
+						is_target_in_variable_list = { name = endorsements target = scope:puppet_or_actor }
 					}
 				}
+				desc = HAS_NOT_ALREADY_ENDORSED_RIVAL
 			}
 		}
 	}
-
-	can_send = {
-		custom_description = { # Exploit prevention
-			text = "has_sent_interaction_already"
-			subject = scope:recipient
-			scope:actor = { NOT = { has_pending_interaction_of_type = endorse_legislative_campaign_interaction } }
-		}
-	}
-	
 	cost = {
-		influence = {
-			value = 0
-			scope:recipient = {
-				every_scheme = {
-					type = legislative_election_campaign
-					add = political_campaign_cost_modifier
-				}
-			}
-			multiply = miniscule_influence_value
-		}
-	}
-	
-	options_heading = endorse_political_campaign.t.conditions
-	send_options_exclusive = yes
-	send_option = { # No strings attached
-		flag = no_strings_attached
-		localization = endorse_political_campaign.tt.no_strings_attached
-	}
-	send_option = { # To pay off a hook
-		is_shown = { scope:recipient = { has_usable_hook = scope:actor } }
-		flag = pay_off_hook
-		localization = endorse_political_campaign.tt.pay_off_hook
-	}
-	send_option = { # For a future favor
-		is_shown = { scope:recipient = { NOT = { has_hook = scope:actor } } }
-		is_valid = { scope:actor = { can_add_hook = { target = scope:recipient type = favor_hook } } }
-		flag = gain_favor
-		localization = endorse_political_campaign.tt.gain_favor
-	}
-	
-	on_accept = {
-		scope:recipient = {
-			random_scheme = {
-				limit = { scheme_type = legislative_election_campaign }
-				save_scope_as = campaign
-			}
-			endorse_legislator_campaign_effect = { CAMPAIGN = scope:campaign ENDORSER = scope:actor }
+		prestige = {
 			if = {
-				limit = {
-					scope:pay_off_hook = yes
-					has_usable_hook = scope:actor
-				}
-				use_hook = scope:actor
+				limit = { scope:puppet_or_actor = { NOT = { government_has_flag = government_has_influence } } }
+				value = 50
+				scope:recipient.var:political_campaign ?= { var:assembly ?= { multiply = title_basic_cost_multiplier } }
 			}
 		}
-		if = {
-			limit = {
-				scope:gain_favor = yes
-				scope:actor = { can_add_hook = { target = scope:recipient type = favor_hook } }
+		influence = {
+			if = {
+				limit = { scope:puppet_or_actor = { government_has_flag = government_has_influence } }
+				value = 50
+				scope:recipient.var:political_campaign ?= { var:assembly ?= { multiply = title_basic_cost_multiplier } }
 			}
-			scope:actor = { add_hook_no_toast = { type = favor_hook target = scope:recipient } }
-		}
-		hidden_effect = { scope:actor = { trigger_event = cotc_political_campaign_events.1000 } }
-	}
-	on_decline = {
-		scope:actor = {
-			add_opinion = { modifier = opinion_refused_endorsement target = scope:recipient }
-			hidden_effect = { trigger_event = cotc_political_campaign_events.1010 }
 		}
 	}
-	
+	ai_targets = { # Look at candidates we might have a vested interest in
+		ai_recipients = hooked_characters
+		ai_recipients = dynasty
+		ai_recipients = family
+		ai_recipients = scripted_relations
+		ai_recipients = puppets
+	}
 	ai_frequency_by_tier = {
-		barony = 12
-		county = 6
-		duchy = 3
+		barony = 3
+		county = 3
+		duchy = 2
 		kingdom = 1
 		empire = 1
 		hegemony = 1
 	}
-	
-	ai_target_quick_trigger = { adult = yes }
-	ai_targets = { ai_recipients = realm_characters }
-	
-	ai_accept = {
-		base = 0
-		modifier = {
-			add = {
-				value = 0
-				scope:recipient = {
-					random_scheme = {
-						limit = { type = legislative_election_campaign }
-						scheme_target_title = { save_temporary_scope_as = temp_riding }
-						var:legislature ?= { save_temporary_scope_as  = temp_legislature }
-					}
-				}
-				if = {
-					limit = { exists = scope:temp_legislature }
-					scope:actor = { add = legislator_endorsement_score }
-				}
-			}
-		}
-		modifier = {
-			add = {
-				value = 0
-				scope:recipient = { add = "opinion(scope:actor)" }
-				multiply = 0.25
-				max = 0
-			}
-			exists = scope:gain_favor
-		}
-		modifier = {
-			factor = 0.8
-			scope:recipient = { has_weak_hook = scope:actor }
-			exists = scope:pay_off_hook
-		}
-		modifier = {
-			factor = 0.8
-			exists = scope:pay_off_hook
-		}
-	}
 	ai_will_do = {
 		base = 0
-		is_most_favored_candidate_modifier = { CAMPAIGN_TYPE = legislative_election_campaign }
-		modifier = { # Wait until the actual year of the election in order to allow time for candidates to declare themselves
-			factor = 0.1
-			scope:recipient = {
-				any_scheme = {
-					has_variable = var:legislature
-					var:legislature ?= { months_until_next_election <= 12 }
-				}
+		modifier = { # Get your own puppet to endorse you!
+			scope:actor = scope:recipient
+			scope:recipient = { save_temporary_scope_as = candidate }
+			scope:puppet_or_actor = { assembly_endorsement_score > 1 }
+			add = 100
+		}
+		candidate_judgement_modifier = { CANDIDATE = scope:recipient JUDGE = scope:actor }
+	}
+	
+	on_accept = { endorse_political_campaign_effect = { CANDIDATE = scope:recipient ENDORSER = scope:puppet_or_actor CAMPAIGN_TYPE = campaign_for_assembly } }
+	ai_accept = {
+		base = 50
+		modifier = {
+			scope:recipient = { save_temporary_scope_as = candidate }
+			scope:puppet_or_actor = { assembly_endorsement_score > 1 }
+			add = 50
+			desc = WILL_HELP_MY_CAMPAIGN
+		}
+		modifier = {
+			scope:recipient = { save_temporary_scope_as = candidate }
+			scope:puppet_or_actor = { assembly_endorsement_score <= 1 }
+			add = -50
+			desc = WILL_NOT_HELP_MY_CAMPAIGN
+		}
+	}
+}
+
+start_assembly_campaign_interaction_non_barony = { # Start a campaign to represent a county or duchy
+	category = interaction_category_diplomacy
+	interface_priority = 200 # This is a high-priority scheme
+	icon = icon_scheme_promote # Placeholder
+	common_interaction = no # This one is important
+	desc = start_assembly_campaign_interaction_non_barony.desc
+	
+	filter_tags = { political_campaign assembly_campaign }
+	
+	auto_accept = yes
+	
+	scheme = campaign_for_assembly
+
+	send_name = START_SCHEME
+	
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_available_quick = {
+				adult = yes
+				incapable = no
+				imprisoned = no
+				landed = no
 			}
+			NOT = { any_scheme = { is_scheme_category = political } }
 		}
-		# Be eager to gain or get rid of hooks
-		modifier = {
-			factor = 2
-			exists = scope:pay_off_hook
+	}
+	is_shown = {
+		scope:puppet_or_actor != scope:recipient
+		scope:puppet_or_actor.top_liege = scope:recipient.top_liege # Actor and target are in the same realm
+		scope:recipient = { # Target has elections
+			has_realm_law_flag = democratic_assembly
+			NOT = { has_realm_law = republic_assembly_composition_elected_barony } # This needs to be handled with a different interaction because of baronies
 		}
-		modifier = {
-			factor = 1.5
-			exists = scope:gain_favor
-		}
+	}
+	is_valid_showing_failures_only = {
+		# Players must still pass all the availability checks
+		NOT = { any_scheme = { is_scheme_category = political } }
+		eligible_candidate_for_target_assembly = { CANDIDATE = scope:puppet_or_actor TARGET = scope:recipient }
+	}
+	cooldown_against_recipient = { years = 1 }
+	
+	ai_targets = {
+		ai_recipients = realm_characters
+		ai_recipients = domicile_location_top_ruler
+		ai_recipients = domicile_location_top_realm_vassals
+	}
+	
+	# Picking the target riding
+	target_type = title
+	target_source = recipient
+	target_filter = realm_titles
+	can_be_picked_title = { eligible_candidate_for_target_riding = { CANDIDATE = scope:puppet_or_actor RIDING = scope:target ASSEMBLY = scope:recipient.primary_title } }
+	
+	auto_accept = yes
+	on_accept = { start_assembly_election_campaign_effect = { CANDIDATE = scope:puppet_or_actor RIDING = scope:target ASSEMBLY = scope:recipient.primary_title } }
+	
+	# The AI should never actually do this interaction on its own; AI election campaigns are started by event
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
 	}
 }

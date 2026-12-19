@@ -15,20 +15,41 @@ window = {
 
 	using = Window_Size_MainTab
 
-	state = {
-		name = on_create
-		trigger_on_create = yes
-
-		on_start = "[GetVariableSystem.Set( 'bookmark_domain', 'true'  )]"
-		on_start = "[GetVariableSystem.Clear( 'bookmark_laws' )]"
-		on_start = "[GetVariableSystem.Clear( 'bookmark_subjects' )]"
-		on_start = "[GetVariableSystem.Clear( 'bookmark_succession' )]"
+	container = {
+		visible = "[MyRealmWindow.IsActiveTab( 'bookmark_domain' )]"
+		visible_at_creation = no
+		state = {
+			name = _show
+			on_finish = "[GetVariableSystem.Set( 'bookmark', 'domain'  )]"
+		}
+	}
+	container = {
+		visible = "[MyRealmWindow.IsActiveTab( 'bookmark_subjects' )]"
+		visible_at_creation = no
+		state = {
+			name = _show
+			on_finish = "[GetVariableSystem.Set( 'bookmark', 'subjects'  )]"
+		}
+	}
+	container = {
+		visible = "[MyRealmWindow.IsActiveTab( 'bookmark_laws' )]"
+		visible_at_creation = no
+		state = {
+			name = _show
+			on_finish = "[GetVariableSystem.Set( 'bookmark', 'laws'  )]"
+		}
+	}
+	container = {
+		visible = "[MyRealmWindow.IsActiveTab( 'bookmark_succession' )]"
+		visible_at_creation = no
+		state = {
+			name = _show
+			on_finish = "[GetVariableSystem.Set( 'bookmark', 'succession'  )]"
+		}
 	}
 
 	state = {
 		name = _show
-		next = refresh_bookmark_tabs
-
 		using = Animation_FadeIn_Quick
 		using = Sound_WindowShow_Standard
 		using = Window_Position_MainTab
@@ -39,229 +60,16 @@ window = {
 		using = Animation_FadeOut_Quick
 		using = Sound_WindowHide_Standard
 		using = Window_Position_MainTab_Hide
-	}
-
-	state = {
-		name = refresh_bookmark_tabs
-		on_start = "[GetVariableSystem.Set( 'bookmark_domain', 'true' )]"
-		on_start = "[GetVariableSystem.Set( 'bookmark_subjects', 'true' )]"
-		on_start = "[GetVariableSystem.Set( 'bookmark_succession', 'true' )]"
-		on_start = "[GetVariableSystem.Set( 'bookmark_laws', 'true' )]"
-		on_start = "[GetVariableSystem.ClearIf( 'bookmark_domain', Not( MyRealmWindow.IsActiveTab( 'bookmark_domain' ) ) )]"
-		on_start = "[GetVariableSystem.ClearIf( 'bookmark_subjects', Not( MyRealmWindow.IsActiveTab( 'bookmark_subjects' ) ) )]"
-		on_start = "[GetVariableSystem.ClearIf( 'bookmark_succession', Not( MyRealmWindow.IsActiveTab( 'bookmark_succession' ) ) )]"
-		on_start = "[GetVariableSystem.ClearIf( 'bookmark_laws', Not( MyRealmWindow.IsActiveTab( 'bookmark_laws' ) ) )]"
-	}
-
-	### BOOKMARK SIDE TABS
-	widget = {
-		position = { -64 220 }
-		size = { 100 208 }
-		scissor = yes
-
-		allow_outside = yes
-
-		flowcontainer = {
-			parentanchor = right|vcenter
-			position = { 7 0 }
-			direction = vertical
-			ignoreinvisible = yes
-			allow_outside = yes
-
-			### BOOKMARK TAB DOMAIN
-			button_tab_vertical_bookmark = {
-				name = "tab_domain" #tutorial uses this
-				down = "[GetVariableSystem.Exists( 'bookmark_domain' )]"
-
-				blockoverride "tab_button"
-				{
-					onclick = "[GetVariableSystem.Set( 'bookmark_domain', 'true' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_subjects' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_succession' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_laws' )]"
-					onclick = "[MyRealmWindow.SetActiveTab( 'bookmark_domain' )]"
-					onclick = "[MyRealmWindow.ResetMapMode]"
-
-					tooltip = "MY_REALM_WINDOW_BOOKMARK_DOMAIN_TT"
-				}
-
-				blockoverride = "tab_glow"
-				{
-					visible = "[GetVariableSystem.Exists( 'bookmark_domain' )]"
-				}
-
-				blockoverride "tab_active"
-				{
-					trigger_when = "[GetVariableSystem.Exists( 'bookmark_domain' )]"
-				}
-
-				blockoverride "tab_inactive"
-				{
-					trigger_when = "[Not( GetVariableSystem.Exists( 'bookmark_domain' ) )]"
-				}
-
-				blockoverride "tab_texture"
-				{
-					texture = "gfx/interface/icons/flat_icons/legend_province_modifier.dds"
-
-					down = "[GetVariableSystem.Exists( 'bookmark_domain' )]"
-				}
-
-				blockoverride "tab_frame_texture"
-				{
-					down = "[GetVariableSystem.Exists( 'bookmark_domain' )]"
-				}
-			}
-
-			### BOOKMARK TAB SUBJECTS (OR VASSALS)
-			button_tab_vertical_bookmark = {
-				name = "tutorial_highlight_vassals_tab"
-				visible = "[GetPlayer.IsLandedRuler]"
-				down = "[GetVariableSystem.Exists( 'bookmark_subjects' )]"
-
-				blockoverride "tab_button"
-				{
-					onclick = "[GetVariableSystem.Clear( 'bookmark_domain' )]"
-					onclick = "[GetVariableSystem.Set( 'bookmark_subjects', 'true' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_succession' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_laws' )]"
-					onclick = "[MyRealmWindow.SetActiveTab( 'bookmark_subjects' )]"
-
-					tooltip = "MY_REALM_WINDOW_BOOKMARK_SUBJECTS_TT"
-				}
-
-				blockoverride = "tab_glow"
-				{
-					visible = "[GetVariableSystem.Exists( 'bookmark_subjects' )]"
-				}
-
-				blockoverride "tab_active"
-				{
-					trigger_when = "[GetVariableSystem.Exists( 'bookmark_subjects' )]"
-				}
-
-				blockoverride "tab_inactive"
-				{
-					trigger_when = "[Not( GetVariableSystem.Exists( 'bookmark_subjects' ) )]"
-				}
-
-				blockoverride "tab_texture"
-				{
-					texture = "gfx/interface/icons/flat_icons/clan_contract.dds"
-
-					down = "[GetVariableSystem.Exists( 'bookmark_subjects' )]"
-				}
-
-				blockoverride "tab_frame_texture"
-				{
-					down = "[GetVariableSystem.Exists( 'bookmark_subjects' )]"
-				}
-			}
-
-			### BOOKMARK TAB LAWS
-			button_tab_vertical_bookmark = {
-				name = "tutorial_highlight_laws_tab"
-				down = "[GetVariableSystem.Exists( 'bookmark_laws' )]"
-
-				blockoverride "tab_button"
-				{
-					onclick = "[GetVariableSystem.Clear( 'bookmark_domain' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_subjects' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_succession' )]"
-					onclick = "[GetVariableSystem.Set( 'bookmark_laws', 'true' )]"
-					onclick = "[MyRealmWindow.SetActiveTab( 'bookmark_laws' )]"
-					onclick = "[MyRealmWindow.ResetMapMode]"
-
-					tooltip = "MY_REALM_WINDOW_BOOKMARK_LAWS_TT"
-				}
-
-				blockoverride = "tab_glow"
-				{
-					visible = "[GetVariableSystem.Exists( 'bookmark_laws' )]"
-				}
-
-				blockoverride "tab_active"
-				{
-					trigger_when = "[GetVariableSystem.Exists( 'bookmark_laws' )]"
-				}
-
-				blockoverride "tab_inactive"
-				{
-					trigger_when = "[Not( GetVariableSystem.Exists( 'bookmark_laws' ) )]"
-				}
-
-				blockoverride "tab_texture"
-				{
-					texture = "gfx/interface/icons/title_actions/add_laws.dds"
-
-					down = "[GetVariableSystem.Exists( 'bookmark_laws' )]"
-				}
-
-				blockoverride "tab_frame_texture"
-				{
-					down = "[GetVariableSystem.Exists( 'bookmark_laws' )]"
-				}
-			}
-
-			### BOOKMARK TAB SUCCESSION
-			button_tab_vertical_bookmark = {
-				name = "tutorial_highlight_succession_tab"
-				down = "[GetVariableSystem.Exists( 'bookmark_succession' )]"
-
-				blockoverride "tab_button"
-				{
-					onclick = "[GetVariableSystem.Clear( 'bookmark_domain' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_subjects' )]"
-					onclick = "[GetVariableSystem.Set( 'bookmark_succession', 'true' )]"
-					onclick = "[GetVariableSystem.Clear( 'bookmark_laws' )]"
-					onclick = "[MyRealmWindow.SetActiveTab( 'bookmark_succession' )]"
-					onclick = "[MyRealmWindow.ResetMapMode]"
-
-					tooltip = "MY_REALM_WINDOW_BOOKMARK_SUCCESSION_TT"
-				}
-
-				blockoverride = "tab_glow"
-				{
-					visible = "[GetVariableSystem.Exists( 'bookmark_succession' )]"
-				}
-
-				blockoverride "tab_active"
-				{
-					trigger_when = "[GetVariableSystem.Exists( 'bookmark_succession' )]"
-				}
-
-				blockoverride "tab_inactive"
-				{
-					trigger_when = "[Not( GetVariableSystem.Exists( 'bookmark_succession' ) )]"
-				}
-
-				blockoverride "tab_texture"
-				{
-					texture = "gfx/interface/icons/flat_icons/heir.dds"
-
-					down = "[GetVariableSystem.Exists( 'bookmark_succession' )]"
-				}
-
-				blockoverride "tab_frame_texture"
-				{
-					down = "[GetVariableSystem.Exists( 'bookmark_succession' )]"
-				}
-			}
-		}
-	}
-
-	### Solution to make tabs look like they are layered under main tab window without code support since Maintab background seems to be set in by code somehow
-	icon = {
-		position = { 22 195 }
-		size = { 14 260 }
-		texture = "gfx/interface/component_tiles/tab_group_edge.dds"
-		alpha = 0.95
-		texture_density = 2
+		on_finish = "[GetVariableSystem.Clear('mass_directives_window')]"
+		# on_finish = "[GetVariableSystem.Clear( 'bookmark' )]"
+		# so you can keep same tab opened
+		# also, due to some unknown reason (probably executing order), cleaning this actually cause open_view_data go wrong page
 	}
 
 	margin_widget = {
 		size = { 100% 100% }
-		margin = { 0 30 }
+		margin_top = 30
+		margin_bottom = 25
 		margin_right = 13
 
 		widget = {
@@ -276,44 +84,10 @@ window = {
 				header_pattern = {
 					layoutpolicy_horizontal = expanding
 
-					header_text = {
-						visible = "[GetVariableSystem.Exists( 'bookmark_domain' )]"
-						parentanchor = top|hcenter
-						position = { 0 8 }
-
-						text = "MY_REALM_WINDOW_HEADER"
-						align = nobaseline
+					blockoverride "header_text"
+					{
+						text = "MY_REALM_WINDOW_TITLE"
 					}
-
-					header_text = {
-						visible = "[GetVariableSystem.Exists( 'bookmark_subjects' )]"
-						parentanchor = top|hcenter
-						position = { 0 8 }
-
-						text = "MY_REALM_WINDOW_BODY_TITLE_SUBJECTS"
-						align = nobaseline
-					}
-
-					header_text = {
-						datacontext = "[MyRealmWindow.GetKurultaiSuccession]"
-						visible = "[GetVariableSystem.Exists( 'bookmark_succession' )]"
-						parentanchor = top|hcenter
-						position = { 0 8 }
-
-						text = "MY_REALM_WINDOW_BODY_TITLE_SUCCESSION"
-						align = nobaseline
-					}
-
-					header_text = {
-						visible = "[GetVariableSystem.Exists( 'bookmark_laws' )]"
-						parentanchor = top|hcenter
-						position = { 0 8 }
-
-						text = "MY_REALM_WINDOW_BODY_TITLE_LAWS"
-						align = nobaseline
-					}
-
-					blockoverride "header_text" {}
 
 					blockoverride "button_close"
 					{
@@ -633,20 +407,20 @@ window = {
 					layoutpolicy_horizontal = expanding
 
 					vbox_my_realm_subjects_top = {
-						visible = "[GetVariableSystem.Exists( 'bookmark_subjects' )]"
+						visible = "[GetVariableSystem.HasValue( 'bookmark', 'subjects' )]"
 					}
 
 					mandala_laws = {
-						visible = "[And(GetPlayer.GetGovernment.IsType( 'mandala_government' ), GetVariableSystem.Exists( 'bookmark_laws' ))]"
+						visible = "[And(GetPlayer.GetGovernment.IsType( 'mandala_government' ), GetVariableSystem.HasValue( 'bookmark', 'laws' ))]"
 					}
 
 					vbox_my_realm_laws_top = {
-						visible = "[GetVariableSystem.Exists( 'bookmark_laws' ) ]"
+						visible = "[GetVariableSystem.HasValue( 'bookmark', 'laws' )]"
 					}
 
 					vbox_my_realm_succession_body_top = {
 						datacontext = "[MyRealmWindow.GetKurultaiSuccession]"
-						visible = "[And( GetVariableSystem.Exists( 'bookmark_succession' ), Not( KurultaiSuccession.IsValid ) )]"
+						visible = "[And( GetVariableSystem.HasValue( 'bookmark', 'succession' ), Not( KurultaiSuccession.IsValid ) )]"
 					}
 
 					vbox = {
@@ -762,19 +536,19 @@ window = {
 					{
 						vbox_my_realm_domain_body = {
 							widgetid = "my_realm_domain_body" #ra_merit_governor_holdings_open uses this
-							visible = "[GetVariableSystem.Exists( 'bookmark_domain' )]"
+							visible = "[Or(GetVariableSystem.HasValue( 'bookmark', 'domain' ), Not(GetVariableSystem.Exists( 'bookmark' )))]"
 						}
 
 						vbox_my_realm_subjects_body = {
-							visible = "[GetVariableSystem.Exists( 'bookmark_subjects' )]"
+							visible = "[GetVariableSystem.HasValue( 'bookmark', 'subjects' )]"
 						}
 
 						vbox_my_realm_succession_body = {
-							visible = "[GetVariableSystem.Exists( 'bookmark_succession' )]"
+							visible = "[GetVariableSystem.HasValue( 'bookmark', 'succession' )]"
 						}
 
 						vbox_my_realm_laws_body = {
-							visible = "[GetVariableSystem.Exists( 'bookmark_laws' )]"
+							visible = "[GetVariableSystem.HasValue( 'bookmark', 'laws' )]"
 						}
 
 						vbox = {
@@ -942,7 +716,7 @@ window = {
 
 				### MY_REALM FOOTER STATS
 				hbox_my_realm_footer_stats = {
-					visible = "[And( Not( MyRealmWindow.IsPrimaryTitleTitular ), Or( GetVariableSystem.Exists( 'bookmark_domain' ), GetVariableSystem.Exists( 'bookmark_subjects' ) ) )]"
+					visible = "[And( GreaterThan_int32(MyRealmWindow.GetCharacter.RealmSize, '(int32)0' ), Or( Or(GetVariableSystem.HasValue( 'bookmark', 'domain' ), Not(GetVariableSystem.Exists( 'bookmark' ))), GetVariableSystem.HasValue( 'bookmark', 'subjects' ) ) )]"
 				}
 			}
 		}
@@ -1972,7 +1746,7 @@ types MyRealmWindow
 
 						blockoverride "icon_texture"
 						{
-							texture = "gfx/interface/_debug/placeholder.dds"
+							texture = "gfx/interface/icons/icon_barter.dds"
 						}
 
 						blockoverride "cell_subjects"
@@ -2620,6 +2394,7 @@ types MyRealmWindow
 			pass_law_tooltip = {}
 		}
 		using = tooltip_sw
+		tooltip_offset = { 40 0 }
 
 		icon_button_decorative = {
 			size = { 54 54 }
@@ -2654,6 +2429,8 @@ types MyRealmWindow
 	type mandala_laws = vbox {
 		name = "mandala emperor laws"
 		layoutpolicy_vertical = expanding
+
+		using = Animation_Tab_Switch
 
 		block "crown_laws" {}
 
@@ -3687,28 +3464,31 @@ types MyRealmWindow
 				text_single = {
 					name = "heir_name"
 					visible = "[Character.IsValid]"
-					layoutpolicy_horizontal = expanding
 
 					text = "MY_REALM_WINDOW_TITLES_LOST_LABEL"
+					layoutpolicy_horizontal = expanding
+					autoresize = no
 				}
 
 				text_single = {
 					name = "heir_not_your_dynasty"
 					visible = "[And( Character.IsValid, Not( ObjectsEqual( Character.GetHouse.GetDynasty.Self, GetPlayer.GetHouse.GetDynasty.Self ) ) )]"
-					layoutpolicy_horizontal = expanding
 
 					text = "MY_REALM_WINDOW_HEIR_NOT_MY_DYNASTY"
 					using = Font_Size_Small
+					layoutpolicy_horizontal = expanding
+					autoresize = no
 				}
 
 				text_single = {
 					name = "heir_share"
 					datacontext = "[GetPlayer]"
 					visible = "[DataModelHasItems( TitleSuccessionItem.GetPartitionTitles )]"
-					layoutpolicy_horizontal = expanding
 
 					text = "MY_REALM_WINDOW_SUCCESSION_LAW_AND_DESC"
 					default_format = "#weak"
+					layoutpolicy_horizontal = expanding
+					autoresize = no
 				}
 			}
 
@@ -3875,7 +3655,7 @@ types MyRealmWindow
 					text_label_left = {
 						layoutpolicy_horizontal = expanding
 						text = "MY_REALM_WINDOW_SUCCESSION_TITLES_INHERITED"
-						max_width = 580
+						max_width = 500
 					}
 
 					expand = {}
@@ -3938,7 +3718,7 @@ types MyRealmWindow
 					text_label_left = {
 						layoutpolicy_horizontal = expanding
 						text = "MY_REALM_WINDOW_EXCEPTIONS"
-						max_width = 580
+						max_width = 520
 					}
 
 					expand = {}
@@ -3979,6 +3759,7 @@ types MyRealmWindow
 
 								text_label_left = {
 									layoutpolicy_horizontal = expanding
+									autoresize = no
 
 									text = "TITLE_NAME_NO_TOOLTIP"
 								}
@@ -3993,6 +3774,7 @@ types MyRealmWindow
 
 										text = "[Title.GetTitleLawsTooltip]"
 										align = nobaseline
+										autoresize = no
 									}
 								}
 
@@ -4009,11 +3791,11 @@ types MyRealmWindow
 								}
 							}
 
-							
+
 						}
 					}
 
-				}	
+				}
 			}
 		}
 
@@ -4205,6 +3987,7 @@ types MyRealmWindow
 			spacing = 10
 
 			text_label_center = {
+				max_width = 500
 				text = "[Character.GetDomicile.GetYourDomicileText]"
 				default_format = "#low"
 				using = Font_Size_Medium
@@ -4772,9 +4555,7 @@ types MyRealmWindow
 		widgetid = "tab_vassals"
 		layoutpolicy_horizontal = expanding
 
-		divider_light = {
-			layoutpolicy_horizontal = expanding
-		}
+		using = Animation_Tab_Switch
 
 		vbox = {
 			layoutpolicy_horizontal = expanding
@@ -4849,6 +4630,7 @@ types MyRealmWindow
 				text_single = {
 					text = MY_REALM_WINDOW_VASSAL_STANCES
 					align = nobaseline
+					max_width = 100
 				}
 
 				hbox = {
@@ -4868,6 +4650,9 @@ types MyRealmWindow
 							using = Background_Area_Border
 
 							tooltip = "MY_REALM_WINDOW_VASSAL_STANCE_COUNT_TT"
+
+							max_width = 56
+
 						}
 					}
 				}
@@ -5071,24 +4856,11 @@ types MyRealmWindow
 					max_width = 510
 				}
 			}
-		}
-
-		fixedgridbox = {
-			datacontext = "[MyRealmWindow.GetRegularVassals]"
-			datamodel = "[CharacterSelectionList.GetList]"
-			visible = "[And( Not( CharacterSelectionList.IsBuildingList ), Not( IsDataModelEmpty( CharacterSelectionList.GetList ) ) )]"
-			layoutpolicy_horizontal = expanding
-
-			addcolumn = 538
-			addrow = 185
-			setitemsizefromcell = yes
-
-			item = {
-				widget_vassal_list_item = {
-					name = tutorial_highlight_vassal
-					datacontext = "[CharacterListItem.GetCharacter]"
-					datacontext = "[MyRealmWindow.GetVassalInfo( Character.Self )]"
-					datacontext = "[MyRealmWindowVassalItem.GetContract]"
+			vbox_compact_subjects = {
+				datacontext = "[MyRealmWindow.GetRegularVassals]"
+				blockoverride "text" {
+					raw_text = "[GetDataModelSize(CharacterSelectionList.GetList)] [vassals|e]"
+					max_width = 510
 				}
 			}
 			vbox_compact_subjects = {
@@ -5190,9 +4962,12 @@ types MyRealmWindow
 			}
 		}
 	}
+
 	type vbox_my_realm_succession_body_top = vbox {
 		layoutpolicy_horizontal = expanding
 		margin_bottom = 5
+
+		using = Animation_Tab_Switch
 
 		text_single = {
 			visible = "[MyRealmWindow.HasHeir]"
@@ -5201,6 +4976,7 @@ types MyRealmWindow
 			text = "MRW_YOUR_PLAYER_HEIR"
 			align = nobaseline
 			default_format = "#I"
+			max_width = 500
 		}
 
 		text_single = {
@@ -5248,10 +5024,10 @@ types MyRealmWindow
 					datacontext = "[MyRealmWindow.GetCharacter.GetPlayerHeir]"
 					visible = "[And3( Not( IsLandlessAdventurerOrMerchant( GetPlayer ) ), MyRealmWindow.HasHeir, Not( StringIsEmpty( MyRealmWindow.GetCharacter.GetVassalStancesThatPrefer( Character.Self ) ) ) )]"
 					layoutpolicy_horizontal = expanding
+					autoresize = no
 
 					text = "MY_REALM_WINDOW_SUCCESSION_PREFERRED_BY"
 					default_format = "#weak"
-					max_width = 415
 				}
 
 				hbox = {
@@ -5266,9 +5042,10 @@ types MyRealmWindow
 						text = "[MyRealmWindow.GetCharacter.GetVassalStancesThatPrefer( Character.Self )]"
 						align = nobaseline
 						using = Font_Size_Medium
-					}
 
-					expand = {}
+						layoutpolicy_horizontal = expanding
+						autoresize = no
+					}
 				}
 
 				hbox = {
@@ -5647,6 +5424,7 @@ types MyRealmWindow
 			text_single = {
 				text = "MY_REALM_WINDOW_LAWS_PROGRESS_BAR_TITLE"
 				align = nobaseline
+				max_width = 500
 			}
 
 			### POWERFUL VASSALS PROGRESS BAR
@@ -5661,6 +5439,7 @@ types MyRealmWindow
 					text_single = {
 						text = "MY_REALM_WINDOW_LAWS_PROGRESS_BAR_APPROVES"
 						align = nobaseline
+						max_width = 150
 					}
 
 					progressbar_standard = {
@@ -5676,6 +5455,7 @@ types MyRealmWindow
 					text_single = {
 						text = "MY_REALM_WINDOW_LAWS_PROGRESS_BAR_OPPOSES"
 						align = nobaseline
+						max_width = 150
 					}
 				}
 			}
@@ -5849,28 +5629,10 @@ types MyRealmWindow
 				}
 			}
 
-			### TAX LAWS
-			vbox_law_item = {
-				datacontext = "[GetPlayer]"
-				visible = "[And( GuiLawGroup.IsAvailable, GuiLawGroup.GetLawGroup.HasFlag( 'province_tax_law' ) )]"
-
-				blockoverride "item_title"
-				{
-					text = "MY_REALM_WINDOW_LAWS_PROVINCE_TAX_LAWS"
-				}
-
-				blockoverride "show_law"
-				{
-					visible = "[And( GuiLawGroup.IsAvailable, GuiLawGroup.GetLawGroup.HasFlag( 'province_tax_law' ) )]"
-
-					tooltip_when_disabled = "MY_REALM_WINDOW_LAWS_PROVINCE_TAX_LAWS_DESC_DISABLED"
-				}
-			}
-
 			### TREASURY BUDGET LAWS
 			vbox_law_item = {
 				datacontext = "[GetPlayer]"
-				visible = "[And( Character.IsIndependentRuler, Character.HasTreasury )]"
+				visible = "[And( Character.HasTreasury, MyRealmWindow.HasBudgetLaws )]"
 
 				blockoverride "item_title"
 				{

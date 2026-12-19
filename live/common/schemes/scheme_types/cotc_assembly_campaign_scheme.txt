@@ -1,0 +1,22 @@
+﻿campaign_for_assembly = {
+	# Basic Setup
+	skill = diplomacy
+	desc = "campaign_for_assembly_desc"
+	success_desc = "CAMPAIGN_FOR_ASSEMBLY_DESC"
+	icon = icon_scheme_promote
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	target_type = title
+	category = political
+	is_secret = no
+	is_basic = yes
+	
+	valid = {
+		# There must be an ongoing election
+		trigger_if = {
+			limit = { has_variable = assembly }
+			var:assembly = { has_variable = assembly_election }
+		}
+		# You must be a candidate in the election
+		scheme_target_title = { is_key_in_variable_map = { name = candidates target = scope:owner } }
+	}
+}

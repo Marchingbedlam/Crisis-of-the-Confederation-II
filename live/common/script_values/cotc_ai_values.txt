@@ -355,6 +355,10 @@ ai_political_ambition = { # How much does this character want to hold political 
 		add = ai_zeal
 	}
 	else = { add = ai_greed }
+	if = {
+		limit = { ai_sociability < 0 }
+		add = ai_sociability
+	}
 	add = ai_energy
 }
 ai_personal_fear_of = { # How scared is this character of another character, in a personal way?

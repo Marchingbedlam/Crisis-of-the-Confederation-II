@@ -1,4 +1,199 @@
-﻿has_court_chaplain_trigger_gui = {
+﻿has_democratic_assembly_trigger_gui = {
+	scope = character
+	is_shown = { has_realm_law_flag = democratic_assembly }
+}
+has_ongoing_assembly_election_trigger_gui = {
+	scope = title
+	is_valid = { has_variable = assembly_election }
+}
+election_starts_next_month_trigger_gui = {
+	scope = title
+	is_valid = { remaining_assembly_term_length = 1 }
+}
+election_ends_next_month_trigger_gui = {
+	scope = title
+	is_valid = { remaining_assembly_election = 1 }
+}
+on_show_sort_assembly_candidates_effect_gui = {
+	scope = title
+	effect = {
+		save_temporary_scope_as = assembly_title
+		clear_variable_list = gui_ridings
+		holder = {
+			switch = {
+				trigger = has_realm_law
+				republic_assembly_composition_elected_barony = {
+					every_sub_realm_barony = {
+						scope:assembly_title = {
+							add_to_variable_list = { name = gui_ridings target = PREV }
+						}
+					}
+				}
+				republic_assembly_composition_elected_county = {
+					every_sub_realm_county = {
+						scope:assembly_title = {
+							add_to_variable_list = { name = gui_ridings target = PREV }
+						}
+					}
+				}
+				republic_assembly_composition_elected_duchy = {
+					every_sub_realm_duchy = {
+						scope:assembly_title = {
+							add_to_variable_list = { name = gui_ridings target = PREV }
+						}
+					}
+				}
+			}
+		}
+		every_in_list = {
+			variable = gui_ridings
+			save_temporary_scope_as = riding
+			scope:assembly_title = {
+				if = {
+					limit = { is_value_in_variable_map = { name = assembly_members target = scope:riding } }
+					random_key_in_variable_map = {
+						limit = {
+							save_temporary_scope_as = assembly_member
+							scope:assembly_title = { "variable_map(assembly_members|scope:assembly_member)" ?= { this = scope:riding } }
+						}
+						scope:riding = { set_variable = { name = gui_incumbent value = PREV } }
+					}
+				}
+			}
+			clear_variable_list = gui_candidates
+			if = {
+				limit = { has_variable_map = candidates }
+				ordered_key_in_variable_map = {
+					variable = candidates
+					limit = {
+						save_temporary_scope_as = candidate
+						scope:riding = { "variable_map(candidates|scope:candidate)" ?= { this = scope:assembly_title } }
+					}
+					order_by = assembly_election_score
+					min = 0
+					check_range_bounds = yes
+					set_variable = { name = gui_assembly_election_score value = assembly_election_score }
+					scope:riding = { add_to_variable_list = { name = gui_candidates target = PREV } }
+				}
+			}
+		}
+	}
+}
+has_gui_incumbent_trigger_gui = {
+	scope = title
+	is_shown = { has_variable = gui_incumbent }
+}
+update_assembly_election_information_effect_gui = {
+	scope = title
+	effect = {
+		save_temporary_scope_as = assembly_title
+		if = { # If there's an active election, lock in the ridings we had when the election was called
+			limit = { has_variable = assembly_election }
+			every_in_list = {
+				variable = ridings
+				scope:assembly_title = {
+					if = {
+						limit = { NOT = { is_target_in_variable_list = { name = gui_ridings target = PREV } } }
+						add_to_variable_list = { name = gui_ridings target = PREV }
+					}
+				}
+			}
+			every_in_list = {
+				variable = gui_ridings
+				scope:assembly_title = {
+					if = {
+						limit = { NOT = { is_target_in_variable_list = { name = ridings target = PREV } } }
+						remove_list_variable = { name = gui_ridings target = PREV }
+					}
+				}
+			}
+		}
+		else = { # Otherwise, calculate the ridings that we would have if an election was called today
+			holder = {
+				switch = {
+					trigger = has_realm_law
+					republic_assembly_composition_elected_barony = { every_sub_realm_barony = { add_to_list = ridings } }
+					republic_assembly_composition_elected_county = { every_sub_realm_county = { add_to_list = ridings } }
+					republic_assembly_composition_elected_duchy = { every_sub_realm_duchy = { add_to_list = ridings } }
+				}
+			}
+			every_in_list = {
+				list = ridings
+				scope:assembly_title = {
+					if = {
+						limit = { NOT = { is_target_in_variable_list = { name = gui_ridings target = PREV } } }
+						add_to_variable_list = { name = gui_ridings target = PREV }
+					}
+				}
+			}
+			every_in_list = {
+				variable = gui_ridings
+				if = {
+					limit = { NOT = { is_in_list = ridings } }
+					scope:assembly_title = { remove_list_variable = { name = gui_ridings target = PREV } }
+				}
+			}
+		}
+		every_in_list = {
+			variable = gui_ridings
+			save_temporary_scope_as = riding
+			if = {
+				limit = {
+					scope:assembly_title = {
+						has_variable_map = assembly_members
+						is_value_in_variable_map = { name = assembly_members target = scope:riding }
+					}
+				}
+				scope:assembly_title = {
+					random_key_in_variable_map = {
+						variable = assembly_members
+						limit = {
+							NOT = { scope:riding.var:gui_incumbent ?= { this = PREV } }
+							save_temporary_scope_as = assembly_member
+							scope:assembly_title = { "variable_map(assembly_members|scope:assembly_member)" = scope:riding }
+						}
+						scope:riding = { set_variable = { name = gui_incumbent value = PREV } }
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_variable_map = candidates
+					is_value_in_variable_map = { name = candidates target = scope:assembly_title }
+				}
+				clear_variable_list = gui_candidates
+				ordered_key_in_variable_map = {
+					variable = candidates
+					limit = {
+						save_temporary_scope_as = candidate
+						scope:riding = { "variable_map(candidates|scope:candidate)" ?= { this = scope:assembly_title } }
+					}
+					order_by = assembly_election_score
+					min = 0
+					check_range_bounds = yes
+					set_variable = { name = gui_assembly_election_score value = assembly_election_score }
+					scope:riding = { add_to_variable_list = { name = gui_candidates target = PREV } }
+				}
+			}
+		}
+	}
+}
+clear_assembly_election_information_effect_gui = {
+	scope = title
+	effect = {
+		every_in_list = {
+			name = gui_ridings
+			every_in_list = {
+				name = gui_candidates
+				remove_variable = gui_assembly_election_score
+			}
+			clear_variable_list = gui_candidates
+			remove_variable = gui_incumbent
+		}
+		clear_variable_list = gui_ridings
+	}
+}
+has_court_chaplain_trigger_gui = {
 	is_valid = { scope:owner ?= { has_court_chaplain_trigger = yes } }
 }
 gui_is_county_legislature = {

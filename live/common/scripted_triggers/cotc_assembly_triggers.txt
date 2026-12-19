@@ -12,7 +12,12 @@ eligible_assembly_candidate_trigger = {
 	is_landed = no
 }
 initial_assembly_candidate_trigger = {
-	NOT = { $ASSEMBLY$ = { is_key_in_variable_map = { name = assembly_members key = PREV } } }
+	$ASSEMBLY$ = {
+		trigger_if = {
+			limit = { has_variable_map = assembly_members }
+			NOT = { is_key_in_variable_map = { name = assembly_members target = PREV } }
+		}
+	}
 	OR = {
 		is_ruler = no
 		liege = $ASSEMBLY$.holder
@@ -23,6 +28,127 @@ initial_assembly_candidate_trigger = {
 	trigger_if = {
 		limit = { is_assembly_member = yes }
 		liege = { tier_difference = { target = $ASSEMBLY$.holder value <= 0 } }
+	}
+}
+eligible_candidate_for_target_assembly = {
+	eligible_assembly_candidate_trigger = yes
+	# There must be an ongoing election
+	$TARGET$ = {
+		custom_tooltip = {
+			primary_title = { has_variable = assembly_election }
+			text = HAS_ONGOING_ASSEMBLY_ELECTION
+		}
+		save_temporary_scope_as = target_name
+	}
+	# We must be a citizen
+	$CANDIDATE$ = {
+		OR = {
+			custom_tooltip = {
+				liege_or_court_owner ?= {
+					OR = {
+						this = $TARGET$
+						any_liege_or_above = { this = $TARGET$ }
+					}
+				}
+				text = RECIPIENT_IS_LIEGE_OR_COURT_OWNER_OR_ABOVE
+			}
+			custom_tooltip = {
+				AND = {
+					has_domicile = yes
+					domicile = {
+						domicile_location = {
+							province_owner = {
+								OR = {
+									this = $TARGET$
+									any_liege_or_above = { this = $TARGET$ }
+								}
+							}
+						}
+					}
+				}
+				text = DOMICILE_IS_IN_RECIPIENT_SUB_REALM
+			}
+			custom_tooltip = {
+				liege_or_court_owner ?= {
+					AND = {
+						has_domicile = yes
+						domicile = {
+							domicile_location = {
+								province_owner = {
+									OR = {
+										this = $TARGET$
+										any_liege_or_above = { this = $TARGET$ }
+									}
+								}
+							}
+						}
+					}
+				}
+				text = LIEGE_OR_COURT_OWNER_DOMICILE_IS_IN_RECIPIENT_SUB_REALM
+			}
+		}
+	}
+}
+eligible_candidate_for_target_riding = {
+	# First, verify that this title is an actual riding in the election
+	$ASSEMBLY$ = {
+		has_variable_list = ridings
+		is_target_in_variable_list = { name = ridings target = $RIDING$ }
+	}
+	# Second, verify that we are eligible to represent this riding
+	$CANDIDATE$ = {
+		trigger_if = { # We already represent it!
+			limit = { has_variable = riding }
+			var:riding = {
+				OR = {
+					this = $RIDING$
+					target_is_de_facto_liege_or_above = $RIDING$
+					target_is_de_jure_liege_or_above = $RIDING$
+					is_de_facto_liege_or_above_target = $RIDING$
+					is_de_jure_liege_or_above_target = $RIDING$
+				}
+			}
+		}
+		trigger_else_if = { # This is where our domicile is
+			limit = { has_domicile = yes }
+			domicile = {
+				domicile_location = {
+					barony = {
+						OR = {
+							this = $RIDING$
+							target_is_de_facto_liege_or_above = $RIDING$
+							target_is_de_jure_liege_or_above = $RIDING$
+						}
+					}
+				}
+			}
+		}
+		trigger_else_if = { # This is where our liege's domicile is
+			limit = { liege_or_court_owner ?= { has_domicile = yes } }
+			liege_or_court_owner = {
+				domicile = {
+					domicile_location = {
+						barony = {
+							OR = {
+								this = $RIDING$
+								target_is_de_facto_liege_or_above = $RIDING$
+								target_is_de_jure_liege_or_above = $RIDING$
+							}
+						}
+					}
+				}
+			}
+		}
+		trigger_else_if = { # We're in either the de jure or de facto hierarchy of this title
+			limit = { is_landed = no }
+			liege_or_court_owner ?= {
+				OR = {
+					this = $RIDING$.holder
+					capital_barony = { target_is_de_facto_liege_or_above = $RIDING$ }
+					capital_barony = { target_is_de_jure_liege_or_above = $RIDING$ }
+				}
+			}
+		}
 	}
 }
 eligible_legislator_candidate_trigger = {

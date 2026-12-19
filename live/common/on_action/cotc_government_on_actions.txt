@@ -454,7 +454,16 @@ no_longer_federation_ruler_on_action = {
 ##############
 initialize_starting_assembly_on_action = {
 	trigger = { has_realm_law_flag = democratic_assembly }
-	effect = { initialize_starting_assembly = yes }
+	effect = {
+		debug_log = "Initializing starting assembly..."
+		switch = {
+			trigger = has_realm_law
+			republic_assembly_composition_elected_barony = { initialize_starting_assembly = { TIER = barony } }
+			republic_assembly_composition_elected_county = { initialize_starting_assembly = { TIER = county } }
+			republic_assembly_composition_elected_duchy = { initialize_starting_assembly = { TIER = duchy } }
+			fallback = { trigger_event = { on_action = abolish_assembly_on_action } }
+		}
+	}
 }
 assembly_term_length_tick_on_action = { # Progress toward the next election
 	trigger = { NOT = { has_variable = assembly_election } }
@@ -513,15 +522,19 @@ abolish_assembly_on_action = { # Call this whenever an elected assembly is made 
 					has_variable_map = party_leaders
 				}
 			}
+			save_temporary_scope_as = temp_assembly_title
+			every_key_in_variable_map = {
+				variable = assembly_members
+				resign_from_assembly = { ASSEMBLY = scope:temp_assembly_title }
+			}
 			remove_variable = assembly_term_length
 			remove_variable = assembly_election
 			remove_variable = assembly_members
 			remove_variable = party_leaders
-			save_temporary_scope_as = temp_assembly_title
 			every_in_list = {
 				variable = ridings
 				save_temporary_scope_as = temp_riding
-				every_in_variable_map = {
+				every_key_in_variable_map = {
 					variable = candidates
 					limit = { "scope:temp_riding.variable_map(candidates|THIS)" = scope:temp_assembly_title }
 					scope:temp_riding = { remove_from_variable_map = { name = candidates key = PREV } }
@@ -596,6 +609,18 @@ change_assembly_title_on_action = { # We changed our primary title, move all rel
 		transfer_assembly_members = { OLD_ASSEMBLY = scope:previous_title NEW_ASSEMBLY = scope:new_title }
 		transfer_assembly_parties = { OLD_ASSEMBLY = scope:previous_title NEW_ASSEMBLY = scope:new_title }
 		transfer_assembly_elections = { OLD_ASSEMBLY = scope:previous_title NEW_ASSEMBLY = scope:new_title }
+	}
+}
+assembly_seniority_tick_on_action = { # Assembly members gain seniority the longer they're in the assembly
+	trigger = { scope:assembly ?= { is_key_in_variable_map = { name = assembly_members target = PREV } } }
+	effect = {
+		change_variable = { name = years_in_assembly add = 1 }
+		trigger_event = { on_action = assembly_seniority_tick_on_action years = 1 }
+	}
+}
+start_assembly_election_campaign_ai_on_action = { # AI considers whether or not to run in a recently declared election
+	trigger = {
+		is_ai = yes
 	}
 }
 ################

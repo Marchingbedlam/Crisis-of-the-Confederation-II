@@ -27,44 +27,52 @@ theocratic_provinces_laws = {
 }
 
 military_province_tax_law = {
-	required_government_flag = { government_has_legislature }
+	required_government_flag = { government_has_assembly }
 	default = military_province_tax_law_2
 	cumulative = no
 	flag = province_tax_law
 	flag = military_province_tax_law
 }
 commercial_province_tax_law = {
-	required_government_flag = { government_has_legislature }
+	required_government_flag = { government_has_assembly }
 	default = commercial_province_tax_law_2
 	cumulative = no
 	flag = province_tax_law
 	flag = commercial_province_tax_law
 }
 technocratic_province_tax_law = {
-	required_government_flag = { government_has_legislature }
+	required_government_flag = { government_has_assembly }
 	default = technocratic_province_tax_law_2
 	cumulative = no
 	flag = province_tax_law
 	flag = technocratic_province_tax_law
 }
 theocratic_province_tax_law = {
-	required_government_flag = { government_has_legislature }
+	required_government_flag = { government_has_assembly }
 	default = theocratic_province_tax_law_0
 	cumulative = no
 	flag = province_tax_law
 	flag = theocratic_province_tax_law
 }
 
-legislative_term_length_law = {
-	required_government_flag = { government_has_legislature }
-	can_change_law_group = { legislature_blocks_law_trigger = no }
+assembly_term_length_law = {
+	required_government_flag = { government_has_assembly }
+	can_change_law_group = { has_realm_law_flag = democratic_assembly }
 	default = four_year_terms_law
+	flag = republican_law
+	flag = republican_assembly_law
+
+	can_propose = { gdp_can_propose_law_changes_trigger = yes }
 	cumulative = no
 }
 party_legality_law = {
-	required_government_flag = { government_has_legislature }
-	can_change_law_group = { legislature_blocks_law_trigger = no }
+	required_government_flag = { government_has_assembly }
+	can_change_law_group = { gdp_can_pass_republic_law_trigger = yes }
 	default = extremists_banned_law
+	flag = republican_law
+	flag = republican_assembly_law
+
+	can_propose = { gdp_can_propose_law_changes_trigger = yes }
 	cumulative = no
 }
 

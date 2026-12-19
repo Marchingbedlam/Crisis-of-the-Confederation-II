@@ -1,0 +1,345 @@
+﻿namespace = cotc_assembly_events
+
+cotc_assembly_events.100 = { # Elections called!
+	title = cotc_assembly_events.100.title
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:assembly_title.holder = ROOT }
+				desc = cotc_assembly_events.100.desc.ruler
+			}
+			triggered_desc = {
+				trigger = {
+					scope:assembly_title.holder = liege
+					is_assembly_member = yes
+					has_variable = riding
+				}
+				desc = cotc_assembly_events.100.desc.incumbent
+			}
+			desc = cotc_assembly_events.100.desc.other
+		}
+	}
+	theme = republic
+	right_portrait = {
+		character = scope:assembly_title.holder
+		animation = idle
+	}
+	left_portrait = {
+		trigger = {
+			scope:assembly_title.holder = liege
+			is_assembly_member = yes
+		}
+		character = ROOT
+		animation = idle
+	}
+	option = { # Ruler acknowledges
+		trigger = { scope:assembly_title.holder = ROOT }
+		name = cotc_assembly_events.100.a
+	}
+	option = { # Incumbent runs for re-election
+		trigger = {
+			scope:assembly_title.holder = liege
+			is_assembly_member = yes
+			has_variable = riding
+		}
+		name = cotc_assembly_events.100.b
+	}
+	option = { # Other acknowledges
+		trigger = { always = no }
+		fallback = yes
+		name = cotc_assembly_events.100.c
+	}
+}
+cotc_assembly_events.101 = { # Inform characters that an election for a particular riding has begun
+	title = cotc_assembly_events.100.title
+	desc = cotc_assembly_events.101.desc # Players should only ever see this event if they're up for re-election
+	theme = republic
+	right_portrait = {
+		character = scope:assembly_title.holder
+		animation = idle
+	}
+	left_portrait = {
+		character = ROOT
+		animation = idle
+	}
+	option = { # Stand for re-election
+		trigger = {
+			has_variable = riding
+			var:riding = scope:riding
+			influence >= scope:assembly_title.assembly_stand_for_election_cost # Needs enough influence to afford the campaign
+		}
+		name = cotc_assembly_events.101.a
+		become_candidate_in_assembly_election_effect = { CANDIDATE = ROOT ASSEMBLY = scope:assembly_title RIDING = scope:riding }
+		ai_will_do = {
+			value = 25 # Strong bias because this is our job
+			add = assembly_stand_for_election_ai_value
+		}
+	}
+	option = { # Decline to stand for re-election
+		trigger = {
+			has_variable = riding
+			var:riding = scope:riding
+		}
+		name = cotc_assembly_events.101.b
+		ai_will_do = {
+			value = 0
+			add = assembly_do_not_stand_for_election_ai_value
+			if = { # Don't start a campaign if we've already got something cooking
+				limit = { any_scheme = { is_scheme_category = political } }
+				multiply = 0
+			}
+		}
+	}
+	option = { # I'm an AI and not the incumbent, I'll consider maybe standing for election later
+		trigger = { always = no }
+		fallback = yes
+		name = cotc_assembly_events.101.c
+		trigger_event = { id = cotc_assembly_events.102 days = { 1 60 } }
+	}
+}
+cotc_assembly_events.102 = { # AI-only; consider running for election to the assembly
+	trigger = {
+		is_ai = yes
+		NOT = { any_scheme = { is_scheme_category = political } }
+		eligible_candidate_for_target_assembly = { CANDIDATE = ROOT TARGET = scope:assembly_title.holder }
+		eligible_candidate_for_target_riding = { CANDIDATE = ROOT ASSEMBLY = scope:assembly_title RIDING = scope:riding }
+		influence >= scope:assembly_title.assembly_stand_for_election_cost # Needs enough influence to afford the campaign
+	}
+	title = cotc_assembly_events.102.title
+	desc = cotc_assembly_events.102.desc
+	theme = republic
+	
+	option = { # Run for election
+		name = cotc_assembly_events.102.a
+		start_assembly_election_campaign_effect = { CANDIDATE = ROOT ASSEMBLY = scope:assembly_title RIDING = scope:riding }
+		ai_will_do = {
+			value = 0
+			add = assembly_stand_for_election_ai_value
+		}
+	}
+	option = { # Don't run for election
+		name = cotc_assembly_events.102.b
+		ai_will_do = {
+			value = 10 # Slight bias so that this wins if the character isn't inclined either way
+			add = assembly_do_not_stand_for_election_ai_value
+		}
+	}
+}
+
+scripted_effect cotc_assembly_events_110_msg = {
+	send_interface_message = {
+		type = msg_representative_elected_$STYLE$
+		title = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:victor = {
+							has_variable = var:riding
+							var:riding = scope:riding
+						}
+					}
+					desc = cotc_assembly_events.110.tt.title.incumbent
+				}
+				desc = cotc_assembly_events.110.tt.title.new
+			}
+		}
+		desc = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						scope:victor = {
+							has_variable = var:riding
+							var:riding = scope:riding
+						}
+					}
+					desc = cotc_assembly_events.110.tt.desc.incumbent
+				}
+				desc = cotc_assembly_events.110.tt.desc.new
+			}
+		}
+		left_icon = scope:victor
+		right_icon = scope:riding
+	}
+}
+cotc_assembly_events.110 = { # You were elected to an assembly!
+	trigger = { ROOT = scope:victor }
+	title = cotc_assembly_events.title.110
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = var:riding
+					var:riding = scope:riding
+					NOT = { exists = scope:runner_up }
+				}
+				desc = cotc_assembly_events.110.desc.incumbent.unopposed
+			}
+			triggered_desc = {
+				trigger = {
+					has_variable = var:riding
+					var:riding = scope:riding
+				}
+				desc = cotc_assembly_events.110.desc.incumbent
+			}
+			triggered_desc = {
+				trigger = { NOT = { exists = scope:runner_up } }
+				desc = cotc_assembly_events.110.desc.new.unopposed
+			}
+			desc = cotc_assembly_events.110.desc.new
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = scope:runner_up
+					exists = scope:second_runner_up
+					exists = scope:third_runner_up
+				}
+				desc = cotc_assembly_events.110.desc.three_opponents
+			}
+			triggered_desc = {
+				trigger = {
+					exists = scope:runner_up
+					exists = scope:second_runner_up
+				}
+				desc = cotc_assembly_events.110.desc.two_opponents
+			}
+			triggered_desc = {
+				trigger = { exists = scope:runner_up }
+				desc = cotc_assembly_events.110.desc.one_opponent
+			}
+		}
+	}
+	theme = republic
+	right_portrait = {
+		character = ROOT
+		animation = war_over_win
+	}
+	left_portrait = {
+		character = scope:assembly_title.holder
+		animation = acknowledging
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:runner_up }
+		character = scope:runner_up
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:second_runner_up }
+		character = scope:second_runner_up
+	}
+	lower_left_portrait = {	
+		trigger = { exists = scope:third_runner_up }
+		character = scope:third_runner_up
+	}
+	
+	immediate = { add_to_list = all_candidates } # Suppress other election-related news
+	option = {
+		name = cotc_assembly_events.110.a
+		elect_candidate_to_assembly = { $ASSEMBLY$ = scope:assembly_title $RIDING$ = scope:riding }
+		scope:riding.holder ?= { # Inform the ruler of our riding that we were elected
+			if = {
+				limit = { opinion = { target = scope:victor value >= 25 } }
+				cotc_assembly_events_110_msg = { STYLE = good }
+			}
+			else_if = {
+				limit = { opinion = { target = scope:victor value <= -25 } }
+				cotc_assembly_events_110_msg = { STYLE = bad }
+			}
+			else = { cotc_assembly_events_110_msg = { STYLE = neutral } }
+		}
+	}
+}
+cotc_assembly_events.111 = { # You lost an assembly election
+	trigger = { ROOT != scope:victor }
+	title = cotc_assembly_events.title.111
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_variable = var:riding
+					var:riding = scope:riding
+				}
+				desc = cotc_assembly_events.111.desc.incumbent
+			}
+			desc = cotc_assembly_events.111.desc.new
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:second_runner_up ?= ROOT }
+				desc = cotc_assembly_events.111.desc.second_runner_up
+			}
+			triggered_desc = {
+				trigger = { scope:third_runner_up ?= ROOT }
+				desc = cotc_assembly_events.111.desc.third_runner_up
+			}
+			triggered_desc = {
+				trigger = { NOT = { scope:runner_up ?= ROOT } }
+				desc = cotc_assembly_events.111.desc.not_even_fourth
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:runner_up ?= ROOT
+					exists = scope:third_runner_up
+				}
+				desc = cotc_assembly_events.111.desc.beat_two_runners_up
+			}
+			triggered_desc = {
+				trigger = { scope:runner_up ?= ROOT }
+				desc = cotc_assembly_events.111.desc.beat_one_runner_up.second
+			}
+			triggered_desc = {
+				trigger = {
+					scope:second_runner_up ?= ROOT
+					exists = scope:third_runner_up
+				}
+				desc = cotc_assembly_events.111.desc.beat_one_runner_up.third
+			}
+		}
+	}
+	theme = republic
+	right_portrait = {
+		character = ROOT
+		animation = war_over_lose
+	}
+	left_portrait = {
+		character = scope:victor
+		animation = war_over_win
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:lower_right }
+		character = scope:lower_right
+	}
+	lower_center_portrait = {
+		trigger = { exists = scope:lower_center }
+		character = scope:lower_center
+	}
+	immediate = {
+		add_to_list = all_candidates # Suppress all other election news
+		if = {
+			limit = { ROOT = scope:second_runner_up }
+			scope:runner_up ?= { save_scope_as = lower_right }
+		}
+		else = { scope:second_runner_up ?= { save_scope_as = lower_right } }
+		if = {
+			limit = { ROOT = scope:third_runner_up }
+			scope:second_runner_up ?= { save_scope_as = lower_center }
+		}
+		else = { scope:third_runner_up ?= { save_scope_as = lower_center } }
+	}
+	option = {
+		name = cotc_assembly_events.111.a
+		resign_from_assembly = { $ASSEMBLY$ = scope:assembly_title }
+	}
+}
+cotc_assembly_events.112 = { # General election resolved
+	trigger = { NOT = { is_in_list = all_candidates } }
+	title = cotc_assembly_events.112.title
+	desc = cotc_assembly_events.112.desc
+	theme = republic
+	right_portrait = {
+		character = scope:assembly_title.holder
+		animation = acknowledging
+	}
+	option = { name = cotc_assembly_events.112.a }
+}

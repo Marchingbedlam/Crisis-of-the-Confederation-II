@@ -1,4 +1,172 @@
-﻿# Goes on the title attached to the legislature
+﻿GetElectionRunnerUpName = {
+	type = character
+	text = {
+		trigger = {
+			exists = scope:riding
+			has_variable = var:riding
+			var:riding = scope:riding
+		}
+		setup_scope = { save_scope_as = char }
+		localization_key = "election_runner_up_incumbent_custom_loc"
+	}
+	text = {
+		setup_scope = { save_scope_as = char }
+		localization_key = ""
+	}
+}
+GetAssemblyName = {
+	type = character
+	text = {
+		trigger = {
+			has_realm_law_flag = democratic_assembly
+			government_has_flag = government_is_parliamentary
+		}
+		localization_key = parliament_custom_loc
+	}
+	text = {
+		trigger = {
+			has_realm_law = democratic_assembly
+			government_has_flag = government_is_presidential
+		}
+		localization_key = congress_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_federal }
+		localization_key = council_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_military }
+		localization_key = commission_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_commercial }
+		localization_key = board_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_technocratic }
+		localization_key = council_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_theocratic }
+		localization_key = synod_custom_loc
+	}
+	text = { localization_key = senate_custom_loc }
+}
+GetAssemblyArticle = {
+	type = character
+	text = {
+		trigger = { has_realm_law_flag = democratic_assembly }
+		localization_key = blank_custom_loc
+	}
+	text = { localization_key = "the_prefix_custom_loc" }
+}
+GetDefinitiveAssemblyName = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = char }
+		localization_key = "definitive_assembly_name_custom_loc"
+	}
+}
+GetDefinitiveAssemblyNameCapitalized = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = char }
+		localization_key = "definitive_assembly_name_capitalized_custom_loc"
+	}
+}
+GetAssemblyMemberName = {
+	type = character
+	text = {
+		trigger = {
+			has_realm_law_flag = democratic_assembly
+			government_has_flag = government_is_parliamentary
+		}
+		localization_key = mp_custom_loc
+	}
+	text = {
+		trigger = {
+			has_realm_law = democratic_assembly
+			government_has_flag = government_is_presidential
+		}
+		localization_key = representative_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_federal }
+		localization_key = councillor_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_military }
+		localization_key = commissioner_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_commercial }
+		localization_key = director_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_technocratic }
+		localization_key = councillor_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_theocratic }
+		localization_key = elder_custom_loc
+	}
+	text = { localization_key = senator_custom_loc }
+}
+GetAssemblyMemberNamePlural = {
+	type = character
+	text = {
+		trigger = {
+			has_realm_law_flag = democratic_assembly
+			government_has_flag = government_is_parliamentary
+		}
+		localization_key = mps_custom_loc
+	}
+	text = {
+		trigger = {
+			has_realm_law = democratic_assembly
+			government_has_flag = government_is_presidential
+		}
+		localization_key = representatives_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_federal }
+		localization_key = councillors_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_military }
+		localization_key = commissioners_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_commercial }
+		localization_key = directors_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_technocratic }
+		localization_key = councillors_custom_loc
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_theocratic }
+		localization_key = elders_custom_loc
+	}
+	text = { localization_key = senators_custom_loc }
+}
+GetAssemblyInOn = {
+	type = character
+	text = {
+		trigger = {
+			OR = {
+				has_realm_law = republic_assembly_composition_federal
+				has_realm_law = republic_assembly_composition_military
+				has_realm_law = republic_assembly_composition_commercial
+				has_realm_law = republic_assembly_composition_technocratic
+			}
+		}
+		localization_key = on_custom_loc
+	}
+	text = { localization_key = in_custom_loc }
+}
+
+# Goes on the title attached to the legislature
 GetLegislatureName = {
 	type = landed_title
 	

@@ -3,42 +3,174 @@ initiate_general_election = {
 	primary_title = {
 		set_variable = { name = assembly_election value = 0 }
 		trigger_event_on_next_month = { TYPE = on_action ID = assembly_election_tick_on_action }
-		save_scope_value_as = assembly_title
+		save_scope_as = assembly_title
 		# Remember incumbents
 		every_key_in_variable_map = {
 			variable = assembly_members
-			scope:assembly_title = { add_to_variable_list = { name = incumbents value = PREV months = election_timeout } }
+			scope:assembly_title = { add_to_variable_list = { name = incumbents target = PREV months = election_timeout } }
 		}
 	}
-	every_sub_realm_$TIER$ = { scope:assembly_title = { add_to_variable_list = { name = ridings value = PREV months = election_timeout } } }
+	every_sub_realm_$TIER$ = { scope:assembly_title = { add_to_variable_list = { name = ridings target = PREV months = election_timeout } } }
 	scope:assembly_title = {
 		every_in_list = {
 			variable = ridings
 			initiate_assembly_election = { ASSEMBLY = scope:assembly_title }
 		}
 	}
+	# Announce the election
+	create_sub_realm_character_list = { NAME = sub_realm_characters }
+	every_in_list = {
+		name = sub_realm_characters
+		trigger_event = cotc_assembly_events.100
+	}
 }
 initiate_assembly_election = {
 	save_scope_as = riding
+	# Build the list of candidates
 	# The incumbent, if any, automatically becomes a candidate
 	$ASSEMBLY$ = {
 		every_key_in_variable_map = {
 			variable = assembly_members
 			limit = {
-				"$ASSEMBLY$.variable_map(assembly_members|THIS)" = {
-					OR = {
-						this = scope:riding
-						is_de_jure_liege_or_above_target = scope:riding
-						target_is_de_jure_liege_or_above = scope:riding
+				save_temporary_scope_as = temp_member
+				$ASSEMBLY$ = {
+					"variable_map(assembly_members|scope:temp_member)" = {
+						OR = {
+							this = scope:riding
+							is_de_jure_liege_or_above_target = scope:riding
+							target_is_de_jure_liege_or_above = scope:riding
+						}
 					}
 				}
 			}
-			become_candidate_in_assembly_election = { RIDING = scope:riding ASSEMBLY = $ASSEMBLY$ }
+			scope:riding = { add_to_variable_list = { name = possible_candidates target = PREV days = 1 } }
+			add_to_list = incumbent_candidates
+		}
+	}
+	build_assembly_candidate_list_recursive = { RIDING = scope:riding }
+	# Now that we have a list of possible candidates, ask them if they'd like to run for office
+	every_in_list = {
+		variable = possible_candidates
+		trigger_event = cotc_assembly_events.101
+	}
+}
+build_assembly_candidate_list_recursive = {
+	holder = {
+		every_courtier_or_guest = {
+			limit = {
+				is_ai = yes # Players start election campaigns through an interaction
+				eligible_assembly_candidate_trigger = yes
+			}
+			$RIDING$ = { add_to_variable_list = { name = possible_candidates target = PREV days = 1 } }
+			add_to_list = prospective_candidates
+		}
+	}
+	switch = {
+		trigger = tier
+		tier_county = { every_county_province = { province_title ?= { build_assembly_candidate_list_recursive = { RIDING = $RIDING$ } } } }
+		tier_duchy = {
+			save_temporary_scope_as = temp_duchy
+			holder = {
+				top_liege = {
+					every_sub_realm_county = {
+						limit = { target_is_de_jure_liege_or_above = scope:temp_duchy }
+						build_assembly_candidate_list_recursive = { RIDING = $RIDING$ }
+					}
+				}
+			}
 		}
 	}
 }
-become_candidate_in_assembly_election = {
-	$RIDING$ = { add_to_variable_map = { name = candidates key = PREV value = $ASSEMBLY$ { add = election_length add = 1 } } }
+become_candidate_in_assembly_election_effect = {
+	$CANDIDATE$ = {
+		every_scheme = { # Abort any existing political schemes to make room
+			limit = { is_scheme_category = political }
+			invalidate_scheme = yes
+		}
+		send_interface_toast = { # Begin the campaign scheme
+			type = event_toast_effect_neutral
+			title = start_assembly_campaign_interaction_notification
+
+			left_icon = $CANDIDATE$
+			right_icon = $RIDING$
+
+			change_influence = { subtract = $ASSEMBLY$.assembly_stand_for_election_cost }
+			begin_scheme_basic_effect = {
+				SCHEME_TYPE = campaign_for_assembly
+				TARGET_TYPE = target_title
+				TARGET_SCOPE = $RIDING$
+			}
+			scope:new_scheme ?= {
+				set_variable = { name = assembly value = $ASSEMBLY$ } # Set our target assembly...
+				set_variable = { name = political_campaign_strength value = 1.0 } # ...and also our starting campaign strength
+			}
+			set_variable = { name = political_campaign target = scope:new_scheme } # Allows us to reference this easily later on
+		}
+	}
+	if = { # If this was a puppet action, inform the puppeteer
+		limit = { scope:is_puppet_action ?= yes }
+		scope:actor ?= {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = start_assembly_campaign_interaction_notification_puppeteer
+				left_icon = $CANDIDATE$
+				right_icon = $RIDING$
+			}
+		}
+	}
+	$RIDING$ = {
+		every_key_in_variable_map = { # Inform any other candidates that we've entered the election
+			variable = candidates
+			limit = {
+				save_temporary_scope_as = temp_rival_candidate
+				$RIDING$ = { "variable_map(candidates|scope:temp_rival_candidate)" = $ASSEMBLY$ }
+			}
+			become_candidate_in_assembly_election_announcement_effect = { STYLE = bad CANDIDATE = $CANDIDATE$ RIDING = $RIDING$ ASSEMBLY = $ASSEMBLY$ }
+			# Also link our campaigns together so that we can quickly check rivalries
+			random_scheme = {
+				type = campaign_for_assembly
+				add_to_variable_list = { name = rivals target = scope:new_scheme }
+				scope:new_scheme = { add_to_variable_list = { name = rivals target = PREV } }
+			}
+		}
+		add_to_variable_map = { name = candidates key = PREV value = $ASSEMBLY$ months = election_timeout }
+		holder ?= { # Inform the ruler of the riding that we've entered the election
+			if = {
+				limit = { opinion = { target = scope:temp_candidate value >= 25 } }
+				become_candidate_in_assembly_election_announcement_effect = { STYLE = good CANDIDATE = $CANDIDATE$ RIDING = $RIDING$ ASSEMBLY = $ASSEMBLY$ }
+			}
+			else_if = {
+				limit = { opinion = { target = scope:victor value <= -25 } }
+				become_candidate_in_assembly_election_announcement_effect = { STYLE = bad CANDIDATE = $CANDIDATE$ RIDING = $RIDING$ ASSEMBLY = $ASSEMBLY$ }
+			}
+			else = { become_candidate_in_assembly_election_announcement_effect = { STYLE = neutral CANDIDATE = $CANDIDATE$ RIDING = $RIDING$ ASSEMBLY = $ASSEMBLY$ } }
+		}
+	}
+}
+become_candidate_in_assembly_election_announcement_effect = {
+	$CANDIDATE$ = { save_temporary_scope_as = candidate_name }
+	$RIDING$ = { save_temporary_scope_as = riding_name }
+	$ASSEMBLY$ = { save_temporary_scope_as = assembly_name }
+	send_interface_message = {
+		msg_started_political_campaign_$STYLE$
+		title = {
+			first_valid = {
+				triggered_desc = {
+					trigger = {
+						$CANDIDATE$ = {
+							has_variable = var:riding
+							var:riding = $RIDING$
+						}
+					}
+					desc = become_candidate_in_assembly_election.title.incumbent
+				}
+				desc = become_candidate_in_assembly_election.title.new
+			}
+		}
+		desc = become_candidate_in_assembly_election.desc
+		left_icon = $CANDIDATE$
+		right_icon = $RIDING$
+	}
 }
 withdraw_from_assembly_election = {
 	$RIDING$ = { remove_from_variable_map = { name = candidates key = PREV } }
@@ -54,6 +186,18 @@ resolve_general_election = {
 		variable = ridings
 		resolve_assembly_election = { ASSEMBLY = PREV }
 	}
+	holder = {
+		update_assembly = yes
+		trigger_event = cotc_assembly_events.112
+	}
+	every_in_list = { # Remove any incumbents we somehow missed
+		name = incumbents
+		limit = { is_assembly_member = no }
+		resign_from_assembly = { ASSEMBLY = PREV }
+	}
+	# Remove election-tracking variables
+	remove_variable = assembly_election
+	remove_variable = ridings
 	# Start countdown to next term
 	set_variable = { name = assembly_term_length value = 0 }
 	trigger_event = { on_action = assembly_term_length_tick_on_action months = 1 }
@@ -67,7 +211,8 @@ resolve_assembly_election = {
 	ordered_key_in_variable_map = {
 		variable = candidates
 		limit = {
-			"scope:riding.variable_map(candidates|THIS)" = $ASSEMBLY$
+			save_temporary_scope_as = temp_candidate
+			"scope:riding.variable_map(candidates|scope:temp_candidate)" = $ASSEMBLY$
 			OR = {
 				liege = $ASSEMBLY$.holder
 				is_ruler = no
@@ -76,9 +221,68 @@ resolve_assembly_election = {
 		order_by = assembly_election_score
 		save_scope_as = victor
 	}
+	ordered_key_in_variable_map = {
+		variable = candidates
+		limit = {
+			save_temporary_scope_as = temp_candidate
+			"scope:riding.variable_map(candidates|scope:temp_candidate)" = $ASSEMBLY$
+			OR = {
+				liege = $ASSEMBLY$.holder
+				is_ruler = no
+			}
+		}
+		order_by = assembly_election_score
+		save_scope_as = victor
+	}
+	ordered_key_in_variable_map = {
+		variable = candidates
+		limit = {
+			save_temporary_scope_as = temp_candidate
+			"scope:riding.variable_map(candidates|scope:temp_candidate)" = $ASSEMBLY$
+			OR = {
+				liege = $ASSEMBLY$.holder
+				is_ruler = no
+			}
+		}
+		order_by = assembly_election_score
+		position = 1
+		save_scope_as = runner_up
+	}
+	ordered_key_in_variable_map = {
+		variable = candidates
+		limit = {
+			save_temporary_scope_as = temp_candidate
+			"scope:riding.variable_map(candidates|scope:temp_candidate)" = $ASSEMBLY$
+			OR = {
+				liege = $ASSEMBLY$.holder
+				is_ruler = no
+			}
+		}
+		order_by = assembly_election_score
+		position = 2
+		save_scope_as = second_runner_up
+	}
+	ordered_key_in_variable_map = {
+		variable = candidates
+		limit = {
+			save_temporary_scope_as = temp_candidate
+			"scope:riding.variable_map(candidates|scope:temp_candidate)" = $ASSEMBLY$
+			OR = {
+				liege = $ASSEMBLY$.holder
+				is_ruler = no
+			}
+		}
+		order_by = assembly_election_score
+		position = 3
+		save_scope_as = third_runner_up
+	}
 	if = {
 		limit = { exists = scope:victor }
-		scope:victor = { elect_candidate_to_assembly = { ASSEMBLY = $ASSEMBLY$ RIDING = scope:riding } }
+		every_key_in_variable_map = {
+			variable = candidates
+			trigger_event = cotc_assembly_events.110
+			trigger_event = cotc_assembly_events.111
+		}
 	}
 	else_if = {
 		create_new_politician_effect = yes
@@ -86,7 +290,8 @@ resolve_assembly_election = {
 	}
 	every_key_in_variable_map = {
 		variable = candidates
-		limit = { "scope:riding.variable_map(candidates|THIS)" = $ASSEMBLY$ }
+		save_temporary_scope_as = temp_candidate
+		limit = { "scope:riding.variable_map(candidates|scope:temp_candidate)" = $ASSEMBLY$ }
 		scope:riding = { remove_from_variable_map = { name = candidates key = PREV } }
 	}
 }
@@ -96,9 +301,19 @@ elect_candidate_to_assembly = {
 		$ASSEMBLY$.holder = { add_courtier = PREV }
 	}
 	$ASSEMBLY$ = { add_to_variable_map = { name = assembly_members key = PREV value = $RIDING$ } }
+	set_variable = { name = riding value = $RIDING$ }
 }
 resign_from_assembly = {
 	$ASSEMBLY$ = { remove_key_from_variable_map = { name = assembly_members key = PREV } }
+	if = {
+		limit = {
+			is_landed = no
+			liege != var:riding.holder
+		}
+		var:riding.holder = { add_courtier = PREV }
+	}
+	remove_variable = years_in_assembly
+	remove_variable = riding
 }
 
 # Initiating game-start elected assemblies
@@ -106,9 +321,10 @@ initialize_starting_assembly = {
 	primary_title = {
 		set_variable = { name = assembly_term_length value = 0 }
 		trigger_event = { on_action = assembly_term_length_tick_on_action months = 1 }
-		save_scope_value_as = assembly_title
+		save_scope_as = assembly_title
 	}
 	every_sub_realm_$TIER$ = { select_starting_assembly_member = { ASSEMBLY = scope:assembly_title } }
+	update_assembly = yes
 }
 select_starting_assembly_member = {
 	save_scope_as = riding
@@ -133,7 +349,7 @@ select_starting_assembly_member = {
 			limit = { liege != $ASSEMBLY$.holder }
 			$ASSEMBLY$.holder = { add_courtier = PREV }
 		}
-		$ASSEMBLY$ = { add_to_variable_map = { name = assembly_members key = PREV value = $RIDING$ } }
+		elect_candidate_to_assembly = { ASSEMBLY = $ASSEMBLY$ RIDING = scope:riding }
 	}
 	clear_variable_list = candidates
 }
@@ -145,7 +361,7 @@ add_province_inhabitants_to_initial_candidates_list = {
 				initial_assembly_candidate_trigger = { ASSEMBLY = $ASSEMBLY$ }
 				party_is_legal_in_title = { RITE = rite TITLE = $ASSEMBLY$ }
 			}
-			add_to_list = candidates
+			scope:riding = { add_to_variable_list = { name = candidates target = PREV } }
 		}
 		every_pool_guest = {
 			limit = {
@@ -153,34 +369,34 @@ add_province_inhabitants_to_initial_candidates_list = {
 				initial_assembly_candidate_trigger = { ASSEMBLY = $ASSEMBLY$ }
 				party_is_legal_in_title = { RITE = rite TITLE = $ASSEMBLY$ }
 			}
-			add_to_list = candidates
+			scope:riding = { add_to_variable_list = { name = candidates target = PREV } }
 		}
-		every_province_domicile = {
-			owner = {
-				if = {
-					limit = {
-						eligible_assembly_candidate_trigger = yes
-						initial_assembly_candidate_trigger = { ASSEMBLY = $ASSEMBLY$ }
-						party_is_legal_in_title = { RITE = rite TITLE = $ASSEMBLY$ }
-					}
-					add_to_list = candidates
+	}
+	every_province_domicile = {
+		owner = {
+			if = {
+				limit = {
+					eligible_assembly_candidate_trigger = yes
+					initial_assembly_candidate_trigger = { ASSEMBLY = $ASSEMBLY$ }
+					party_is_legal_in_title = { RITE = rite TITLE = $ASSEMBLY$ }
 				}
-				every_courtier = {
-					limit = {
-						eligible_assembly_candidate_trigger = yes
-						initial_assembly_candidate_trigger = { ASSEMBLY = $ASSEMBLY$ }
-						party_is_legal_in_title = { RITE = rite TITLE = $ASSEMBLY$ }
-					}
-					add_to_list = candidates
+				scope:riding = { add_to_variable_list = { name = candidates target = PREV } }
+			}
+			every_courtier = {
+				limit = {
+					eligible_assembly_candidate_trigger = yes
+					initial_assembly_candidate_trigger = { ASSEMBLY = $ASSEMBLY$ }
+					party_is_legal_in_title = { RITE = rite TITLE = $ASSEMBLY$ }
 				}
-				every_pool_guest = {
-					limit = {
-						eligible_assembly_candidate_trigger = yes
-						initial_assembly_candidate_trigger = { ASSEMBLY = $ASSEMBLY$ }
-						party_is_legal_in_title = { RITE = rite TITLE = $ASSEMBLY$ }
-					}
-					add_to_list = candidates
+				scope:riding = { add_to_variable_list = { name = candidates target = PREV } }
+			}
+			every_pool_guest = {
+				limit = {
+					eligible_assembly_candidate_trigger = yes
+					initial_assembly_candidate_trigger = { ASSEMBLY = $ASSEMBLY$ }
+					party_is_legal_in_title = { RITE = rite TITLE = $ASSEMBLY$ }
 				}
+				scope:riding = { add_to_variable_list = { name = candidates target = PREV } }
 			}
 		}
 	}
@@ -195,14 +411,19 @@ transfer_assembly_members = {
 	$OLD_ASSEMBLY$ = {
 		every_key_in_variable_map = {
 			variable = assembly_members
-			limit = { # If your riding is already represented in the merged assembly, the existing representative takes priority
-				trigger_if = {
-					limit = { exists = scope:merging_assemblies }
-					NOT = { $NEW_ASSEMBLY$ = { is_value_in_variable_map = { name = assembly_members target = "$OLD_ASSEMBLY$.variable_map(assembly_members|PREV)" } } }
+			save_temporary_scope_as = temp_member
+			$OLD_ASSEMBLY$ = { "variable_map(assembly_members|scope:temp_member)" = { save_temporary_scope_as = temp_riding } }
+			if = {
+				limit = { # If your riding is already represented in the merged assembly, the existing representative takes priority
+					trigger_if = {
+						limit = { exists = scope:merging_assemblies }
+						NOT = { $NEW_ASSEMBLY$ = { is_value_in_variable_map = { name = assembly_members target = scope:temp_riding } } }
+					}
+					trigger_else = { always = yes }
 				}
-				trigger_else = { always = yes }
+				elect_candidate_to_assembly = { ASSEMBLY = $NEW_ASSEMBLY$ RIDING = scope:temp_riding }
 			}
-			$NEW_ASSEMBLY$ = { add_to_variable_map = { name = assembly_members key = PREV value = "$OLD_ASSEMBLY$.variable_map(assembly_members|PREV)" } }
+			resign_from_assembly = { ASSEMBLY = $OLD_ASSEMBLY$ }
 		}
 		clear_variable_map = assembly_members
 	}
@@ -218,11 +439,15 @@ transfer_assembly_parties = {
 			limit = { # If your party already has a leader in the merged assembly, they take priority
 				trigger_if = {
 					limit = { exists = scope:merging_assemblies }
-					NOT = { $NEW_ASSEMBLY$ = { is_value_in_variable_map = { name = party_leaders target = "$OLD_ASSEMBLY$.variable_map(party_leaders|PREV)" } } }
+					save_temporary_scope_as = temp_leader
+					$OLD_ASSEMBLY$ = { "variable_map(party_leaders|scope:temp_leader)" = { save_temporary_scope_as = temp_party } }
+					NOT = { $NEW_ASSEMBLY$ = { is_value_in_variable_map = { name = party_leaders target = scope:temp_party } } }
 				}
 				trigger_else = { always = yes }
 			}
-			$NEW_ASSEMBLY$ = { add_to_variable_map = { name = party_leaders key = PREV value = "$OLD_ASSEMBLY$.variable_map(party_leaders|PREV)" } }
+			save_temporary_scope_as = temp_leader
+			$OLD_ASSEMBLY$ = { "variable_map(party_leaders|scope:temp_leader)" = { save_temporary_scope_as = temp_party } }
+			$NEW_ASSEMBLY$ = { add_to_variable_map = { name = party_leaders key = scope:temp_leader value = scope:temp_party } }
 		}
 		clear_variable_map = party_leaders
 	}
@@ -234,17 +459,18 @@ transfer_assembly_elections = {
 			save_temporary_scope_as = temp_riding
 			every_key_in_variable_map = {
 				variable = candidates
-				limit = { "scope:temp_riding.variable_map(candidates|this)" = $OLD_ASSEMBLY$ }
+				save_temporary_scope_as = temp_candidate
+				limit = { "scope:temp_riding.variable_map(candidates|scope:temp_candidate)" = $OLD_ASSEMBLY$ }
 				scope:temp_riding = {
 					remove_from_variable_map = { name = candidates key = PREV }
 					add_to_variable_map = { name = candidates key = PREV value = $NEW_ASSEMBLY$ months = election_timeout }
 				}
 			}
-			$NEW_ASSEMBLY$ = { add_to_variable_list = { name = ridings value = PREV months = election_timeout } }
+			$NEW_ASSEMBLY$ = { add_to_variable_list = { name = ridings target = PREV months = election_timeout } }
 		}
 		every_in_list = {
 			variable = incumbents
-			$NEW_ASSEMBLY$ = { add_to_variable_list = { name = ridings value = PREV months = election_timeout } }
+			$NEW_ASSEMBLY$ = { add_to_variable_list = { name = ridings target = PREV months = election_timeout } }
 		}
 	}
 }

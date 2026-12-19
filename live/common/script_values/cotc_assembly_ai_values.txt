@@ -655,7 +655,7 @@ ai_will_do_republic_assembly_composition_commercial_value = {
 	# Grace period
 	multiply = ai_law_grace_period_value
 }
-ai_law_approval_assembly_composition_theocratic_value = {
+ai_law_approval_assembly_composition_commercial_value = {
 	# Find the actual assembly we're passing a law about
 	if = {
 		limit = { liege = scope:proposer }
@@ -735,37 +735,6 @@ ai_law_approval_assembly_composition_theocratic_value = {
 			add = ai_zeal
 			multiply = -0.5
 			desc = LAW_SUPPORTS_FEDERALISM
-		}
-	}
-	if = {
-		limit = { ai_zeal != 0 }
-		if = {
-			limit = {
-				OR = {
-					rite = { rite_has_tenet = tenet_capitalism }
-					has_personal_tenet = tenet_capitalism
-				}
-			}
-			add = {
-				add = ai_zeal
-				multiply = 0.25
-				min = 0
-				desc = LAW_SUPPORTS_CAPITALISM
-			}
-		}
-		else_if = {
-			limit = {
-				OR = {
-					rite = { rite_has_tenet = tenet_communal_possessions }
-					has_personal_tenet = tenet_communal_possessions
-				}
-			}
-			add = {
-				add = ai_zeal
-				multiply = -0.25
-				max = 0
-				desc = LAW_OPPOSES_CAPITALISM
-			}
 		}
 	}
 }
@@ -984,6 +953,589 @@ ai_law_approval_assembly_composition_theocratic_value = {
 			add = ai_zeal
 			multiply = 0.25
 			desc = LAW_ZEAL
+		}
+	}
+}
+### ASSEMBLY TERM LENGTH AI VALUES ###
+
+### PARTY LEGALITY AI VALUES ###
+ai_will_do_decrease_party_legality_value = {
+	rite = { save_temporary_scope_as = rite }
+	if = {
+		limit = {
+			scope:state_rite ?= {
+				rite_hostility_level = { target = scope:rite value <= scope:new_hostility }
+				rite_hostility_level = { target = scope:rite value > scope:old_hostility }
+			}
+		}
+		if = {
+			limit = { ai_zeal > 0 }
+			add = 1
+		}
+		else_if = {
+			limit = { ai_zeal < 0 }
+			subtract = 1
+		}
+		if = {
+			limit = { ai_authoritarianism > 0 }
+			add = 1
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			subtract = 1
+		}
+		if = {
+			limit = { rite = { has_doctrine = doctrine_pluralism_fundamentalist } }
+			add = 1
+		}
+		else_if = {
+			limit = { rite = { has_doctrine = doctrine_pluralism_pluralistic } }
+			subtract = 1
+		}
+	}
+	else = { multiply = 0 }
+}
+ai_will_do_increase_party_legality_value = {
+	rite = { save_temporary_scope_as = rite }
+	if = {
+		limit = {
+			scope:state_rite ?= {
+				rite_hostility_level = { target = scope:rite value <= scope:new_hostility }
+				rite_hostility_level = { target = scope:rite value > scope:old_hostility }
+			}
+		}
+		if = {
+			limit = { ai_zeal > 0 }
+			subtract = 1
+		}
+		else_if = {
+			limit = { ai_zeal < 0 }
+			add = 1
+		}
+		if = {
+			limit = { ai_authoritarianism > 0 }
+			subtract = 1
+		}
+		else_if = {
+			limit = { ai_authoritarianism < 0 }
+			add = 1
+		}
+		if = {
+			limit = { rite = { has_doctrine = doctrine_pluralism_fundamentalist } }
+			subtract = 1
+		}
+		else_if = {
+			limit = { rite = { has_doctrine = doctrine_pluralism_pluralistic } }
+			add = 1
+		}
+	}
+	else = {
+		add = 1
+		if = {
+			limit = { ai_zeal > 0 }
+			add = 1
+		}
+		if = {
+			limit = { ai_greed > 0 }
+			add = 1
+		}
+		if = {
+			limit = { ai_authoritarianism < 0 }
+			add = 1
+		}
+	}
+}
+ai_will_do_single_party_value = {
+	save_temporary_scope_value_as = { name = new_hostility value = 0 }
+	highest_liege_matching_rule:uses_assembly = {
+		primary_title ?= { state_rite ?= { save_temporary_scope_as = state_rite } }
+		if = {
+			limit = { has_realm_law = single_party_law }
+			add = 1 # General conservatism, mimicking higher assemblies
+			save_temporary_scope_value_as = { name = old_hostility value = 0 }
+		}
+		else_if = {
+			limit = { has_realm_law = restricted_parties_law }
+			save_temporary_scope_value_as = { name = old_hostility value = 2 }
+		}
+		else_if = {
+			limit = { has_realm_law = extremists_banned_law }
+			subtract = 1
+			save_temporary_scope_value_as = { name = old_hostility value = 3 }
+		}
+		else_if = {
+			limit = { has_realm_law = freedom_of_thought_law }
+			subtract = 2
+			save_temporary_scope_value_as = { name = old_hostility value = 4 }
+		}
+	}
+	add = ai_will_do_decrease_party_legality_value
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_single_party_value = {
+	save_temporary_scope_as = voter
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	scope:assembly_ruler = {
+		if = {
+			limit = { has_realm_law = extremists_banned_law }
+			add = {
+				value = -25
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+		else_if = {
+			limit = { has_realm_law = freedom_of_thought_law }
+			add = {
+				value = -50
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+		else = {
+			add = {
+				value = -10
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+	}
+	# This would exclude me and my rite from the assembly
+	if = {
+		limit = {
+			scope:assembly_ruler = {
+				this != scope:voter
+				primary_title ?= { state_rite ?= { rite_hostility_level = { target = scope:voter.rite value > 0 } } }
+			}
+		}
+		if = {
+			limit = { ai_greed > -25 }
+			add = {
+				value = -25
+				subtract = ai_greed
+				max = 0
+				desc = LAW_WOULD_LOSE_SEAT
+			}
+		}
+		if = {
+			limit = { ai_zeal > -25 }
+			add = {
+				value = -25
+				subtract = ai_zeal
+				max = 0
+				desc = LAW_WOULD_REMOVE_MY_RITE_FROM_ASSEMBLY
+			}
+		}
+	}
+	else = {
+		rite = { # General tolerance levels of our ideology
+			if = {
+				limit = { has_doctrine = doctrine_pluralism_fundamentalist }
+				add = {
+					value = 50
+					desc = RITE_IS_FUNDAMENTALIST
+				}
+			}
+			else_if = {
+				limit = { has_doctrine = doctrine_pluralism_pluralistic }
+				add = {
+					value = -50
+					desc = RITE_IS_PLURALISTIC
+				}
+			}
+		}
+		if = {
+			limit = { ai_zeal != 0 }
+			add = {
+				value = ai_zeal
+				desc = AI_ZEAL
+			}
+		}
+	}
+	if = {
+		limit = { ai_authoritarianism != 0 }
+		add = {
+			value = ai_authoritarianism
+			desc = AI_AUTHORITARIANISM
+		}
+	}
+}
+ai_will_do_restricted_parties_value = {
+	save_temporary_scope_value_as = { name = new_hostility value = 4 }
+	highest_liege_matching_rule:uses_assembly = {
+		primary_title ?= { state_rite ?= { save_temporary_scope_as = state_rite } }
+		if = {
+			limit = { has_realm_law = single_party_law }
+			save_temporary_scope_value_as = { name = old_hostility value = 0 }
+			add = ai_will_do_increase_party_legality_value
+		}
+		else_if = {
+			limit = { has_realm_law = restricted_parties_law }
+			add = 1 # General conservatism, mimicking higher assemblies
+			save_temporary_scope_value_as = { name = old_hostility value = 2 }
+		}
+		else_if = {
+			limit = { has_realm_law = extremists_banned_law }
+			save_temporary_scope_value_as = { name = old_hostility value = 3 }
+			add = ai_will_do_decrease_party_legality_value
+		}
+		else_if = {
+			limit = { has_realm_law = freedom_of_thought_law }
+			subtract = 1
+			save_temporary_scope_value_as = { name = old_hostility value = 4 }
+			add = ai_will_do_decrease_party_legality_value
+		}
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_restricted_parties_value = {
+	save_temporary_scope_as = voter
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	scope:assembly_ruler = {
+		if = {
+			limit = { has_realm_law = freedom_of_thought_law }
+			add = {
+				value = -25
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+		else = {
+			add = {
+				value = -10
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+	}
+	
+	# This would exclude me and my rite from the assembly
+	if = {
+		limit = {
+			scope:assembly_ruler = {
+				this != scope:voter
+				primary_title ?= { state_rite ?= { rite_hostility_level = { target = scope:voter.rite value > 1 } } }
+			}
+		}
+		if = {
+			limit = { ai_greed > -25 }
+			add = {
+				value = -25
+				subtract = ai_greed
+				max = 0
+				desc = LAW_WOULD_LOSE_SEAT
+			}
+		}
+		if = {
+			limit = { ai_zeal > -25 }
+			add = {
+				value = -25
+				subtract = ai_zeal
+				max = 0
+				desc = LAW_WOULD_REMOVE_MY_RITE_FROM_ASSEMBLY
+			}
+		}
+	}
+	else = {
+		rite = { # General tolerance levels of our ideology
+			if = {
+				limit = { has_doctrine = doctrine_pluralism_fundamentalist }
+				add = {
+					value = 50
+					if = {
+						limit = { scope:assembly_ruler = { has_realm_law = single_party_law } }
+						multiply = -1
+					}
+					desc = RITE_IS_FUNDAMENTALIST
+				}
+			}
+			else_if = {
+				limit = { has_doctrine = doctrine_pluralism_pluralistic }
+				add = {
+					value = -50
+					if = {
+						limit = { scope:assembly_ruler = { has_realm_law = single_party_law } }
+						multiply = -1
+					}
+					desc = RITE_IS_PLURALISTIC
+				}
+			}
+		}
+		if = {
+			limit = { ai_zeal != 0 }
+			add = {
+				value = ai_zeal
+				if = {
+					limit = { scope:assembly_ruler = { has_realm_law = single_party_law } }
+					multiply = -1
+				}
+				desc = AI_ZEAL
+			}
+		}
+	}
+	if = {
+		limit = { ai_authoritarianism != 0 }
+		add = {
+			value = ai_authoritarianism
+			if = {
+				limit = { scope:assembly_ruler = { has_realm_law = single_party_law } }
+				multiply = -1
+			}
+			desc = AI_AUTHORITARIANISM
+		}
+	}
+}
+ai_will_do_extremists_banned_value = {
+	save_temporary_scope_value_as = { name = new_hostility value = 4 }
+	highest_liege_matching_rule:uses_assembly = {
+		primary_title ?= { state_rite ?= { save_temporary_scope_as = state_rite } }
+		if = {
+			limit = { has_realm_law = single_party_law }
+			subtract = 1
+			save_temporary_scope_value_as = { name = old_hostility value = 0 }
+			add = ai_will_do_increase_party_legality_value
+		}
+		else_if = {
+			limit = { has_realm_law = restricted_parties_law }
+			save_temporary_scope_value_as = { name = old_hostility value = 2 }
+			add = ai_will_do_increase_party_legality_value
+		}
+		else_if = {
+			limit = { has_realm_law = extremists_banned_law }
+			add = 1 # General conservatism, mimicking higher assemblies
+			save_temporary_scope_value_as = { name = old_hostility value = 3 }
+		}
+		else_if = {
+			limit = { has_realm_law = freedom_of_thought_law }
+			save_temporary_scope_value_as = { name = old_hostility value = 4 }
+			add = ai_will_do_decrease_party_legality_value
+		}
+	}
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_extremists_banned_value = {
+	save_temporary_scope_as = voter
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	scope:assembly_ruler = {
+		if = {
+			limit = { has_realm_law = single_party_law }
+			add = {
+				value = -25
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+		else = {
+			add = {
+				value = -10
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+	}
+	
+	# This would exclude me and my rite from the assembly
+	if = {
+		limit = {
+			scope:assembly_ruler = {
+				this != scope:voter
+				primary_title ?= { state_rite ?= { rite_hostility_level = { target = scope:voter.rite value > 2 } } }
+			}
+		}
+		if = {
+			limit = { ai_greed > -25 }
+			add = {
+				value = -25
+				subtract = ai_greed
+				max = 0
+				desc = LAW_WOULD_LOSE_SEAT
+			}
+		}
+		if = {
+			limit = { ai_zeal > -25 }
+			add = {
+				value = -25
+				subtract = ai_zeal
+				max = 0
+				desc = LAW_WOULD_REMOVE_MY_RITE_FROM_ASSEMBLY
+			}
+		}
+	}
+	else = {
+		rite = { # General tolerance levels of our ideology
+			if = {
+				limit = { has_doctrine = doctrine_pluralism_fundamentalist }
+				add = {
+					value = -50
+					if = {
+						limit = { scope:assembly_ruler = { has_realm_law = freedom_of_thought_law } }
+						multiply = -1
+					}
+					desc = RITE_IS_FUNDAMENTALIST
+				}
+			}
+			else_if = {
+				limit = { has_doctrine = doctrine_pluralism_pluralistic }
+				add = {
+					value = 50
+					if = {
+						limit = { scope:assembly_ruler = { has_realm_law = freedom_of_thought_law } }
+						multiply = -1
+					}
+					desc = RITE_IS_PLURALISTIC
+				}
+			}
+		}
+		if = {
+			limit = { ai_zeal != 0 }
+			add = {
+				subtract = ai_zeal
+				if = {
+					limit = { scope:assembly_ruler = { has_realm_law = freedom_of_thought_law } }
+					multiply = -1
+				}
+				desc = AI_ZEAL
+			}
+		}
+	}
+	if = {
+		limit = { ai_authoritarianism != 0 }
+		add = {
+			subtract = ai_authoritarianism
+			if = {
+				limit = { scope:assembly_ruler = { has_realm_law = freedom_of_thought_law } }
+				multiply = -1
+			}
+			desc = AI_AUTHORITARIANISM
+		}
+	}
+}
+ai_will_do_freedom_of_thought_value = {
+	save_temporary_scope_value_as = { name = new_hostility value = 4 }
+	highest_liege_matching_rule:uses_assembly = {
+		primary_title ?= { state_rite ?= { save_temporary_scope_as = state_rite } }
+		if = {
+			limit = { has_realm_law = single_party_law }
+			subtract = 2
+			save_temporary_scope_value_as = { name = old_hostility value = 0 }
+		}
+		else_if = {
+			limit = { has_realm_law = restricted_parties_law }
+			subtract = 1
+			save_temporary_scope_value_as = { name = old_hostility value = 2 }
+		}
+		else_if = {
+			limit = { has_realm_law = extremists_banned_law }
+			save_temporary_scope_value_as = { name = old_hostility value = 3 }
+		}
+		else_if = {
+			limit = { has_realm_law = freedom_of_thought_law }
+			add = 1 # General conservatism, mimicking higher assemblies
+			save_temporary_scope_value_as = { name = old_hostility value = 4 }
+		}
+	}
+	add = ai_will_do_increase_party_legality_value
+
+	# Grace period
+	multiply = ai_law_grace_period_value
+}
+ai_law_approval_freedom_of_thought_value = {
+	save_temporary_scope_as = voter
+	# Find the actual assembly we're passing a law about
+	if = {
+		limit = { liege = scope:proposer }
+		scope:proposer = { save_temporary_scope_as = assembly_ruler }
+	}
+	else_if = {
+		limit = { liege = scope:proposer.liege }
+		liege = { save_temporary_scope_as = assembly_ruler }
+	}
+	else = { save_temporary_scope_as = assembly_ruler }
+	
+	# Base
+	scope:assembly_ruler = {
+		if = {
+			limit = { has_realm_law = restricted_parties_law }
+			add = {
+				value = -25
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+		else_if = {
+			limit = { has_realm_law = single_party_law }
+			add = {
+				value = -50
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+		else = {
+			add = {
+				value = -10
+				desc = LAW_BASE_RELUCTANCE_DESC
+			}
+		}
+	}
+	
+	rite = { # General tolerance levels of our ideology
+		if = {
+			limit = { has_doctrine = doctrine_pluralism_fundamentalist }
+			add = {
+				value = -50
+				desc = RITE_IS_FUNDAMENTALIST
+			}
+		}
+		else_if = {
+			limit = { has_doctrine = doctrine_pluralism_pluralistic }
+			add = {
+				value = 50
+				desc = RITE_IS_PLURALISTIC
+			}
+		}
+	}
+	if = {
+		limit = { ai_zeal != 0 }
+		add = {
+			subtract = ai_zeal
+			desc = AI_ZEAL
+		}
+	}
+	if = {
+		limit = { ai_authoritarianism != 0 }
+		add = {
+			subtract = ai_authoritarianism
+			desc = AI_AUTHORITARIANISM
 		}
 	}
 }

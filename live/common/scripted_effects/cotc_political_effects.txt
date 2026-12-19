@@ -1,4 +1,82 @@
-﻿abolish_legislature_effect = {
+﻿endorse_political_campaign_effect = {
+	$CANDIDATE$ = {
+		save_scope_as = candidate
+		random_scheme = {
+			type = $CAMPAIGN_TYPE$
+			save_scope_as = campaign
+		}
+	}
+	$ENDORSER$ = { save_scope_as = endorser }
+	scope:campaign = {
+		custom_tooltip = {
+			add_to_variable_list = { name = endorsements target = $ENDORSER$ }
+			text = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { scheme_type = campaign_for_assembly }
+						desc = ASSEMBLY_CAMPAIGN_ENDORSEMENT_TOOLTIP
+					}
+					desc = GENERIC_CAMPAIGN_ENDORSEMENT_TOOLTIP
+				}
+			}
+		}
+	}
+	# Inform various relevant characters
+	$CANDIDATE$ = {
+		add_to_list = informed_characters
+		msg_endorsed_political_campaign = { STYLE = good CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+	}
+	$ENDORSER$ = {
+		add_to_list = informed_characters
+		msg_endorsed_political_campaign = { STYLE = good CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+	}
+	scope:actor ?= {
+		if = {
+			limit = { NOT = { is_in_list = informed_characters } }
+			add_to_list = informed_characters
+			msg_endorsed_political_campaign = { STYLE = good CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+		}
+	}
+	scope:campaign = {
+		every_in_list = {
+			variable = rivals
+			scheme_owner = {
+				if = {
+					limit = { NOT = { is_in_list = informed_characters } }
+					add_to_list = informed_characters
+					msg_endorsed_political_campaign = { STYLE = bad CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+				}
+			}
+		}
+		scheme_target_title = {
+			holder = {
+				if = {
+					limit = { NOT = { is_in_list = informed_characters } }
+					add_to_list = informed_characters
+					if = {
+						limit = { opinion = { target = scope:candidate value >= 25 CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
+						msg_endorsed_political_campaign = { STYLE = good }
+					}
+					else_if = {
+						limit = { opinion = { target = scope:candidate value <= -25 CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
+						msg_endorsed_political_campaign = { STYLE = bad }
+					}
+					else = { msg_endorsed_political_campaign = { STYLE = neutral CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
+				}
+			}
+		}
+	}
+}
+msg_endorsed_political_campaign = {
+	send_interface_message = {
+		type = msg_endorsed_political_campaign_$STYLE$
+		title = msg_endorsed_$CAMPAIGN_TYPE$.title
+		desc = msg_endorsed_$CAMPAIGN_TYPE$.desc
+		left_icon = scope:candidate
+		right_icon = scope:endorser
+	}
+}
+abolish_legislature_effect = {
 	# Clear the legislature from the title
 	var:legislature_title ?= { remove_variable = legislature }
 	# Clear ridings from all legislators

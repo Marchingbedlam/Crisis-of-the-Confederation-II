@@ -1,19 +1,34 @@
 ﻿###########################
 # ELECTED ASSEMBLY VALUES #
 ###########################
-election_length = 3
-election_timeout = 4
+election_length = 6
+election_timeout = 7
+
 max_assembly_term_length = {
 	switch = {
 		trigger = has_realm_law
-		two_year_terms_law = { add = 24 }
-		four_year_terms_law = { add = 48 }
-		six_year_terms_law = { add = 72 }
-		eight_year_terms_law = { add = 96 }
-		ten_year_terms_law = { add = 120 }
+		two_year_assembly_terms_law = { add = 7 }
+		four_year_assembly_terms_law = { add = 48 }
+		six_year_assembly_terms_law = { add = 72 }
+		eight_year_assembly_terms_law = { add = 96 }
+		ten_year_assembly_terms_law = { add = 120 }
 		fallback = { add = 72 }
 	}
 	subtract = election_length
+}
+remaining_assembly_term_length = {
+	add = holder.max_assembly_term_length
+	if = {
+		limit = { has_variable = assembly_term_length }
+		subtract = var:assembly_term_length
+	}
+}
+remaining_assembly_election = {
+	add = election_length
+	if = {
+		limit = { has_variable = assembly_election }
+		subtract = var:assembly_election
+	}
 }
 assembly_election_score = {
 	save_temporary_scope_as = candidate
@@ -50,6 +65,15 @@ assembly_election_score = {
 		value = diplomacy
 		subtract = 10
 		multiply = 3
+	}
+	# Campaign effects
+	every_scheme = {
+		limit = { has_variable = political_campaign_strength }
+		multiply = var:political_campaign_strength
+		every_in_list = {
+			variable = endorsements
+			multiply = assembly_endorsement_score
+		}
 	}
 }
 assembly_election_score_by_county = {
@@ -183,6 +207,123 @@ assembly_election_score_by_county = {
 				}
 			}
 			divide = 10
+		}
+	}
+}
+assembly_endorsement_score = { # How valuable is your endorsement of this assembly candidate?
+	scope:candidate.var:political_campaign ?= {
+		if = {
+			limit = { NOT = { exists = scope:riding } }
+			scheme_target_title = { save_temporary_scope_as = scope:riding }
+		}
+	}
+	add = 100
+	add = {
+		every_sub_realm_county = {
+			limit = {
+				scope:riding ?= {
+					OR = {
+						this = PREV
+						is_de_facto_liege_or_above_target = PREV
+						target_is_de_facto_liege_or_above = PREV
+					}
+				}
+			}
+			add = popular_opinion
+		}
+		divide = {
+			every_sub_realm_county = {
+				limit = {
+					scope:riding ?= {
+						OR = {
+							this = PREV
+							is_de_facto_liege_or_above_target = PREV
+							target_is_de_facto_liege_or_above = PREV
+						}
+					}
+				}
+				add = 1
+			}
+			min = 1
+		}
+	}
+	add = {
+		value = prestige_level
+		multiply = 10
+	}
+	if = {
+		limit = { rite = scope:candidate.rite }
+		add = {
+			value = piety_level
+			multiply = 10
+		}
+	}
+	min = 50
+	max = 200
+	divide = 100
+}
+assembly_stand_for_election_cost = {
+	add = 10
+	multiply = title_basic_cost_multiplier
+}
+assembly_stand_for_election_ai_value = {
+	if = { # We want political power
+		limit = { ai_greed > 0 }
+		add = ai_greed
+	}
+	if = { # We want to represent our ideology
+		limit = {
+			ai_zeal > 0
+			NOT = { # Make sure we aren't stepping on the toes of a credible co-ideologue
+				scope:riding = {
+					any_key_in_variable_map = {
+						variable = candidates
+						rite = ROOT.rite
+						piety_level >= ROOT.piety_level
+					}
+				}
+			}
+		}
+		add = ai_zeal
+	}
+}
+assembly_do_not_stand_for_election_ai_value = {
+	add = { # Consider retiring based on poor health
+		value = 10
+		subtract = health
+		multiply = 5
+	}
+	if = { # Ew people
+		limit = { ai_sociability < 0 }
+		subtract = ai_sociability
+	}
+	if = { # This sounds like work
+		limit = { ai_energy < 0 }
+		subtract = ai_energy
+	}
+	if = { # How tough is the competition?
+		limit = { scope:riding = { has_variable_map = candidates } }
+		if = { # We're pretty smart, measure our chances against the current frontrunner
+			limit = { ai_rationality >= medium_positive_ai_value }
+			add = {
+				scope:riding = {
+					every_key_in_variable_map = {
+						variable = candidates
+						min = assembly_election_score
+					}
+				}
+				subtract = assembly_election_score
+				min = 0
+			}
+		}
+		else_if = { # We're not a complete idiot, at least count how many competitors there are
+			limit = { ai_rationality >= medium_negative_ai_value }
+			scope:riding = {
+				every_key_in_variable_map = {
+					variable = candidates
+					add = 10
+				}
+			}
 		}
 	}
 }
@@ -461,8 +602,8 @@ legislative_seniority = { # Score calculation for how early a legislator gets to
 	}
 	add = piety_level
 	if = {
-		limit = { has_variable = years_in_legislature }
-		add = var:years_in_legislature
+		limit = { has_variable = years_in_assembly }
+		add = var:years_in_assembly
 	}
 }
 months_until_next_election = { # How long until the next election?
