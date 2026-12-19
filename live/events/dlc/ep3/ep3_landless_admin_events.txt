@@ -1607,6 +1607,7 @@ ep3_landless_admin.1040 = {
 				exists = root.player_heir
 				primary_title.current_heir = {
 					NOT = { this = root.player_heir }
+					top_liege = root.top_liege
 				}
 			}
 			primary_title = {
@@ -1616,6 +1617,7 @@ ep3_landless_admin.1040 = {
 						this = root.top_liege
 						this = root.player_heir
 					}
+					top_liege = root.top_liege
 				}
 			}
 		}
@@ -1628,6 +1630,7 @@ ep3_landless_admin.1040 = {
 			exists = root.player_heir
 			primary_title.current_heir = {
 				this != root.player_heir
+				top_liege = root.top_liege
 			}
 		}
 	}
@@ -1639,6 +1642,7 @@ ep3_landless_admin.1040 = {
 				exists = root.player_heir
 				primary_title.current_heir = {
 					this != root.player_heir
+					top_liege = root.top_liege
 				}
 			}
 			primary_title.current_heir = { save_scope_as = rival }
@@ -1654,6 +1658,7 @@ ep3_landless_admin.1040 = {
 							this = root.top_liege
 							this = root.player_heir
 						}
+						top_liege = root.top_liege
 					}
 					order_by = "appointment_candidate_score(root.primary_title)"
 					save_scope_as = rival

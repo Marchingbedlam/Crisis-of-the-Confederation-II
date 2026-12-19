@@ -452,6 +452,8 @@ window = {
 
 					### Subjects Tab
 					button_tab = {
+						name = "tab_subjects"
+
 						onclick = "[MyRealmWindow.ResetMapMode]"
 						shortcut = "tab_2"
 						visible = "[Not( Or( IsLandlessAdventurerOrMerchant( GetPlayer ), IsPatrician(GetPlayer) ) )]"
@@ -5005,6 +5007,7 @@ types MyRealmWindow
 
 				item = {
 					widget_vassal_list_item = {
+						name = tutorial_highlight_vassal
 						datacontext = "[CharacterListItem.GetCharacter]"
 						datacontext = "[MyRealmWindow.GetVassalInfo( Character.Self )]"
 						datacontext = "[MyRealmWindowVassalItem.GetContract]"
@@ -5028,7 +5031,7 @@ types MyRealmWindow
 
 				item = {
 					widget_vassal_list_item = {
-						name = tutorial_highlight_vassal
+						name = tutorial_highlight_tributary
 						datacontext = "[CharacterListItem.GetCharacter]"
 						datacontext = "[MyRealmWindow.GetVassalInfo( Character.Self )]"
 						datacontext = "[MyRealmWindowVassalItem.GetContract]"

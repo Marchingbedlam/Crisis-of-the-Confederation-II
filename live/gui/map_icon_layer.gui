@@ -771,7 +771,7 @@ container = {
 
 	button_rally_point = {
 		datacontext = "[RallyPointMapIcon.GetRallyPoint]"
-		visible = "[And( RallyPointMapIcon.ShouldBeShown, Not(GetPlayer.HasActiveCompanionAISetting('raise_armies')))]"
+		visible = "[And( RallyPointMapIcon.ShouldBeShown, Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies')))]"
 		alwaystransparent = "[Not( RallyPointMapIcon.CanClick )]" # Ignore the clicks if we are moving or placing a rally point so it filters through to the map to handle it instead of trying to show the info of the not existing rally point
 	}
 }
@@ -1039,11 +1039,23 @@ widget = {
 		trigger_when = "[GreaterThan_int32( GetZoomLevel, '(int32)13' )]"
 	}
 
-	icon = {
+	button = {
 		datacontext = "[TopProducedGoodMapIcon.GetGood]"
 		size = { 100% 100% }
+
+		onclick = "[TopProducedGoodMapIcon.OnClick]"
+		onclick = "[TradeGoodType.PlaySelectSound]"
 		texture = "[TradeGoodType.GetSmallIcon]"
-		alwaystransparent = yes
+
+		tooltipwidget = trade_good_type_tooltip
+		using = tooltip_ne
+		blockoverride "call_to_action" {
+			cooltip_paragraph = {
+				text = "TRADE_GOOD_TYPE_TOOLTIP_CTA_SELECT"
+				default_format = "#I"
+				margin_bottom = 16
+			}
+		}
 
 		glow = {
 			color = { 0.2 0.2 0.2 0.6 }
@@ -3442,8 +3454,7 @@ types MapIcons
 							{
 								tooltipwidget = {
 									widget_trade_map_icon_hidden_goods_tooltip = {
-										blockoverride
-										"hidden_header" {
+										blockoverride "hidden_header" {
 											text = "TRADE_MAP_CARD_HIDDEN_SURPLUS_TT"
 										}
 
@@ -3514,8 +3525,7 @@ types MapIcons
 						{
 							tooltipwidget = {
 								widget_trade_map_icon_hidden_goods_tooltip = {
-									blockoverride
-									"hidden_header" {
+									blockoverride "hidden_header" {
 										text = "TRADE_MAP_CARD_HIDDEN_NEEDS_TT"
 									}
 
@@ -6631,7 +6641,7 @@ types MapIcons
 		button_rally_point = {
 			datacontext = "[ProvinceIcon.GetRallyPoint]"
 
-			visible = "[And( ProvinceIcon.HasRallyPoint, Not(GetPlayer.HasActiveCompanionAISetting('raise_armies')))]"
+			visible = "[And( ProvinceIcon.HasRallyPoint, Not(GetPlayer.HasActiveWarfareAutomationSetting('raise_armies')))]"
 			parentanchor = vcenter
 
 			blockoverride "rally_point_click" {

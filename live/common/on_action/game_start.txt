@@ -14,6 +14,570 @@ on_game_start = {
 			value = yes
 			years = 10
 		}
+<<<<<<< HEAD
+=======
+		#Set Cumania name if there is no MPO DLC
+		if = {
+			limit = {
+				has_mpo_dlc_trigger = no
+				current_date >= 1000.1.1
+			}
+			title:e_caspian-pontic_steppe = {
+				set_title_name = cn_cumania
+			}
+		}
+		#Rabbene Gershom outlaws polygamy
+		if = {
+			limit = {
+				current_date >= 1000.1.1
+			}
+			religion:judaism_religion = {
+				every_faith = {
+					limit = {
+						main_rite = {
+							rite_has_doctrine = temple_authority_rabbinic_doctrine
+							rite_has_doctrine = doctrine_polygamy
+						}
+					}
+					remove_doctrine = doctrine_polygamy
+					add_doctrine = doctrine_monogamy
+				}
+			}
+		}
+		### 867 - RADHANITES IN KHAZARIA ###
+		character:74025 = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_playable_character = yes
+				}
+				trigger_event = bookmark.0200
+			}
+		}
+		### 867 - WRATH OF THE NORTHMEN ###
+		#Æthelred dying (probably)
+		character:33358 = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_playable_character = yes
+				}
+				trigger_event = {
+					id = bookmark.0001
+					days = { 365 730 }
+				}
+			}
+		}
+
+		#Alfred the Great becoming the Great
+		character:7627 = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_playable_character = yes
+				}
+				trigger_event = {
+					id = bookmark.0002
+					days = 1800 #~5 years
+				}
+			}
+		}
+
+		### 867 - THE GREAT ADVENTURERS ###
+		character:251187 = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_playable_character = yes
+					AND = {
+						character:251180 = { is_ai = yes }
+						character:251181 = {
+							is_ai = yes
+							is_alive = yes
+						}
+					}
+				}
+				trigger_event = {
+					id = bookmark.0101
+					days = { 21 35 }
+				}
+			}
+		}
+
+		character:bookmark_huang_chao = {
+			if = {
+				limit = {
+					is_alive = yes
+					is_playable_character = yes
+				}
+				trigger_event = {
+					id = bookmark.0500
+					days = 1
+				}
+			}
+		}
+
+		### 1066 - HASAN SABBAH STORY CYCLE ###
+		character:41702 ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_playable_character = yes
+				}
+				house = { set_house_head = prev }
+				trigger_event = {
+					id = hasan_sabbah.1000
+					days = 1
+				}
+			}
+		}
+		### 1066 - EL CID STORY CYCLE ###
+		character:107590 ?= {
+			if = {
+				limit = {
+					cid_story_cycle_start_trigger = yes
+				}
+				trigger_event = {
+					id = cid.0001
+					days = 1
+				}
+			}
+		}
+		### 1066 - LOUIS THE GERMAN ###
+		if = {
+			limit = {
+				exists = character:90107
+				current_date >= 1066.1.1
+			}
+			character:90107 = { give_nickname = nick_the_german_post_mortem }
+		}
+
+		### 1178 - SIBYLLA ###
+		if = {
+			limit = {
+				exists = character:223522
+				current_date >= 1178.1.1
+				character:223541 = {
+					is_ai = yes
+					is_alive = yes
+				}
+			}
+			character:223522 = {
+				trigger_event = {
+					id = bookmark.0300
+					days = { 21 28 }
+				}
+			}
+		}
+		### 1066 - LIANG LUOYAO ###
+		if = {
+			limit = {
+				exists = character:tangut_liang_1
+				current_date >= 1066.1.1
+				character:tangut_liang_1.primary_spouse ?= character:206651
+			}
+			character:tangut_liang_1 = {
+				add_gold = {
+					value = {
+						value = 0
+						add = { 200 350 }
+					}
+				}
+				trigger_event = {
+					id = bookmark.0400
+					days = { 14 21 }
+				}
+			}
+		}
+
+		### HRE SETUP ###
+		if = {
+			limit = { exists = title:e_hre.holder }
+			add_to_global_variable_list = {
+				name = hre_elector_list
+				target = title:c_cologne
+			}
+			add_to_global_variable_list = {
+				name = hre_elector_list
+				target = title:c_mainz
+			}
+			add_to_global_variable_list = {
+				name = hre_elector_list
+				target = title:c_trier
+			}
+			add_to_global_variable_list = {
+				name = hre_elector_list
+				target = title:d_bohemia
+			}
+			add_to_global_variable_list = {
+				name = hre_elector_list
+				target = title:d_east_franconia
+			}
+			add_to_global_variable_list = {
+				name = hre_elector_list
+				target = title:d_ostmark
+			}
+			add_to_global_variable_list = {
+				name = hre_elector_list
+				target = title:d_angria
+			}
+			hre_elector_list_save_effect = yes
+			hre_margraves_effect = yes
+		}
+
+		# Empire Faith Gate: seed global list of empire holders for perf (yearly pulse uses this list).
+		if = {
+			limit = { empire_faith_gate_enabled_trigger = yes }
+			every_independent_ruler = {
+				limit = { highest_held_title_tier >= tier_empire }
+				add_to_global_variable_list = {
+					name = efg_empire_holders
+					target = this
+				}
+			}
+		}
+
+		### ARMENIAN SETUP ###
+		title:e_byzantium.holder ?= {
+			every_vassal = {
+				limit = {
+					government_has_flag = government_is_feudal
+					vassal_contract_has_modifiable_obligations = yes
+					rite = rite:armenian_rite
+				}
+				vassal_contract_set_obligation_level = { type = religious_rights level = 1 }
+				set_subject_contract_modification_blocked = no
+			}
+		}
+		title:e_arabia.holder ?= {
+			every_vassal = {
+				limit = {
+					government_has_flag = government_is_feudal
+					vassal_contract_has_modifiable_obligations = yes
+					rite = rite:armenian_rite
+				}
+				vassal_contract_set_obligation_level = { type = feudal_government_taxes level = 3 }
+				vassal_contract_set_obligation_level = { type = feudal_government_levies level = 2 }
+				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 1 }
+				set_subject_contract_modification_blocked = no
+			}
+		}
+
+		### CORONATION LOCATION SETUP ###
+		if = {
+			limit = {
+				current_date >= 1066.1.1
+				has_dlc_feature = coronations
+			}
+			# London (England)
+			province:1527 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Aachen (Germany)
+			province:2092 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Reims (France)
+			province:2390 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Rome (Italy)
+			province:2575 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Milan (Italy)
+			province:2482 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Gniezno (Poland)
+			province:4905 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Szekesfehervar (Hungary)
+			province:3805 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Scone Abbey, Gowrie (Scotland)
+			province:1741 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Byzantium (Byzantines)
+			province:496 = {
+				add_province_modifier = coronation_long_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 10
+				}
+			}
+			# Mahdiya (Africa)
+			province:4578 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Cairo (Egypt)
+			province:6042 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Damascus (Syria)
+			province:5924 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Baghdad (Mesopotamia)
+			province:4828 = {
+				add_province_modifier = coronation_long_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 10
+				}
+			}
+			# Rayy (Persia)
+			province:4319 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Ghazna (Kabulistan)
+			province:4500 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Lahur (Punjab)
+			province:1362 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Samarkand (Transoxiana)
+			province:4404 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Bukhara (Transoxiana)
+			province:4394 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Medina (Arabia)
+			province:6212 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Kutaisi (Georgia)
+			province:601 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+		}
+		if = {
+			limit = {
+				current_date >= 1178.1.1
+				has_dlc_feature = coronations
+			}
+			# Marrakesh (Maghreb)
+			province:4718 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+			# Karakorum (Mongolia)
+			province:1457 = {
+				add_province_modifier = coronation_tradition_modifier
+				set_variable = {
+					name = coronation_tradition_location
+					value = 5
+				}
+			}
+		}
+
+		### Every nomad and herder in the Steppe Region becomes tribal if DLC not enabled, pre-lobby history setup ###
+		if = {
+			limit = {
+				has_mpo_dlc_trigger = no
+			}
+			# Change Nomad and Herder Holdings to Tribal Holdings for Tribals
+			every_province = {
+				limit = {
+					OR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+				set_holding_type = tribal_holding
+				if = {
+					limit = {
+						county.holder.capital_province ?= this
+					}
+					county.holder ?= {
+						if = {
+							limit = {
+								NOT = {
+									government_has_flag = government_is_tribal
+								}
+							}
+							change_government = tribal_government
+						}
+					}
+				}
+			}
+		}
+
+		### All Under Heaven districts from province history are removed if DLC not enabled, pre-lobby history setup ###
+		if = {
+			limit = {
+				has_tgp_dlc_trigger = no
+			}
+			every_province = {
+				limit = {
+					OR = {
+						province_has_district = mandala_district
+						province_has_district = tribal_wanua_district
+						province_has_district = governance_district
+					}
+				}
+				if = {
+					limit = { province_has_district = mandala_district }
+					remove_district_type = mandala_district
+				}
+				if = {
+					limit = { province_has_district = tribal_wanua_district }
+					remove_district_type = tribal_wanua_district
+				}
+				if = {
+					limit = { province_has_district = governance_district }
+					remove_district_type = governance_district
+				}
+			}
+		}
+
+		# To prevent the Season Changes event from triggering on game start
+		situation:the_great_steppe ?= {
+			every_participant_group = {
+				every_situation_group_participant = {
+					set_variable = {
+						name = steppe_game_start_var
+						years = 1
+					}
+				}
+			}
+		}
+
+		#CP3 Special Buildings - Goes Before Holy Sites
+		if = {
+			limit = {
+				has_cp3_dlc_trigger = yes
+			}
+	        title:b_barcelona.title_province = { add_special_district_slot = drassanes_01_district } #1892
+	        title:b_merv.title_province = { add_special_district = kyz_kala_01_district } #4238
+	        if = { limit = { game_start_date >= 1178.10.1 } title:b_cluny.title_province = { add_special_district = cluny_abbey_01_district special_district = { add_building = cluny_abbey_02 } } } #2304
+	        else_if = { limit = { game_start_date >= 1066.9.15 } title:b_cluny.title_province = { add_special_district = cluny_abbey_01_district } }
+	        else = { title:b_cluny.title_province = { add_special_district_slot = cluny_abbey_01_district } }
+	        title:b_york.title_province = { add_special_district = york_walls_01_district } #1595
+	        title:b_damascus.title_province = { add_special_district = damascus_mosque_01_district } #5924
+	        title:b_lhasa.title_province = { add_special_district = jokhang_01_district } #9237
+	        if = { limit = { game_start_date >= 1178.10.1 } title:b_schmalkalden.title_province = { add_special_district = wartburg_01_district } } #3010
+	        else = { title:b_schmalkalden.title_province = { add_special_district_slot = wartburg_01_district } }
+	        title:b_lalibela.title_province = { add_special_district_slot = beta_giyorgis_01_district } #8301
+	        if = { limit = { game_start_date >= 1066.9.15 } title:b_novgorod.title_province = { add_special_district = holy_wisdom_01_district } } #5137
+	        else = { title:b_novgorod.title_province = { add_special_district_slot = holy_wisdom_01_district } }
+	        title:b_kano.title_province = { add_special_district_slot = kano_walls_01_district } #6519
+	        title:b_somapur.title_province = { add_special_district = somapura_university_01_district } #848
+	        if = { limit = { game_start_date >= 1178.10.1 } title:b_firenze.title_province = { add_special_district = duomo_florence_01_district } } #2543
+	        else = { title:b_firenze.title_province = { add_special_district = duomo_florence_01_district } }
+	        title:b_konarak.title_province = { add_special_district_slot = konark_temple_01_district } #928
+	        title:b_fes.title_province = { add_special_district = al_qarawiyyin_university_01_district } #4694
+	        title:b_kairouan.title_province = { add_special_district = kairouan_basins_01_district } #4594
+	        title:b_al-ghaba.title_province = { add_special_district = ghana_palace_01_district } #6628 #NOTE: likely existed since the 8th, but earliest (only) source on palace is from 1068
+	        title:b_visegrad_hun.title_province = { add_special_district_slot = visegrad_castle_01_district } #3803
+	        if = { limit = { game_start_date >= 1161.9.15 } title:b_leczyca.title_province = { add_special_district = wawel_cathedral_01_district } } #4924 #Date of consecreation of Archcollegiate Church of St. Mary and St. Alexius in Tum
+	        else = { title:b_leczyca.title_province = { add_special_district_slot = wawel_cathedral_01_district } }
+	        title:b_vatapi.title_province = { add_special_district = vatapi_caves_01_district } #1198
+	        if = { limit = { game_start_date >= 1178.10.1 } title:b_jaisalmer.title_province = { add_special_district = jaisalmer_fort_01_district } } #3387
+	        else = { title:b_jaisalmer.title_province = { add_special_district_slot = jaisalmer_fort_01_district } } #3387
+		}
+
+		#CP6 Special Buildings - Goes Before Holy Sites
+		if = {
+			limit = {
+				has_cp6_dlc_trigger = yes
+			}
+			#always exists
+	        title:b_kathmandu.title_province = { add_special_district = boudhanath_01_district } #9116
+	        title:b_indraprastha.title_province = { #1365
+				remove_district_type = iron_pillar_of_delhi_01_district
+				add_special_district = qutb_minar_01_district
+			}
+	        title:b_sanchi.title_province = { add_special_district = sanchi_stupa_01_district } #3323
+			title:b_avranches.title_province = { add_special_district = mont_st_michel_01_district } #2167
+
+			#only buildable
+	        title:b_yazd.title_province = { add_special_district_slot = yazd_mosque_01_district } #4053
+
+		}
+>>>>>>> 1.21
 
 		#CP8 Special Buildings  - Goes Before Holy Sites
 
@@ -409,7 +973,6 @@ on_game_start_after_lobby = {
 			title:c_frontenhausen = { set_de_jure_liege_title = title:d_bavaria }
 			title:c_geisenhausen = { set_de_jure_liege_title = title:d_bavaria }
 			title:c_falkenstein = { set_de_jure_liege_title = title:d_bavaria }
-			title:c_burghausen = { set_de_jure_liege_title = title:d_bavaria }
 		}
 
 		# To prevent the Season Changes event from triggering on game start
@@ -1428,16 +1991,6 @@ on_game_start_after_lobby = {
 							add_realm_law_skip_effects = company_purpose_family
 							merchant_company_law_remove_purpose_effect = yes
 						}
-						if = {
-							limit = {
-								OR = {
-									has_realm_law = company_size_medium
-									has_realm_law = company_size_large
-									has_realm_law = company_size_huge
-								}
-							}
-							add_realm_law_skip_effects = company_size_small
-						}
 					}
 					# Starting company purposes.
 					if = {
@@ -1462,12 +2015,11 @@ on_game_start_after_lobby = {
 					}
 					gdp_update_usury_reputation_effect = yes
 					trigger_event = gdp_merchant.1003
-					
 					if = {
 						limit = { is_ai = yes }
 						set_starting_company_size_effect = yes
-						set_starting_company_acumen_effect = yes
 					}
+					set_starting_company_acumen_effect = yes # player's acumen should also match starting size
 				}
 				### GDP REPUBLIC SETUP ###
 				else_if = {

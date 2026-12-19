@@ -3651,24 +3651,6 @@ swing_scales_cash_cost_value = {
 		## Count.
 		if = {
 			limit = { liege.highest_held_title_tier <= tier_county }
-			add = medium_gold_value
-		}
-		## Duke.
-		else_if = {
-			limit = { liege.highest_held_title_tier <= tier_duchy }
-			add = major_gold_value
-		}
-		## King or Emperor
-		else = { add = massive_gold_value }
-	}
-	## Hybrid HoF route.
-	else_if = {
-		limit = { always = scope:swing_hof }
-		value = 0
-		# Gate by liege tier.
-		## Count.
-		if = {
-			limit = { liege.highest_held_title_tier <= tier_county }
 			add = minor_gold_value
 		}
 		## Duke.
@@ -3678,6 +3660,24 @@ swing_scales_cash_cost_value = {
 		}
 		## King or Emperor
 		else = { add = major_gold_value }
+	}
+	## Hybrid HoF route.
+	else_if = {
+		limit = { always = scope:swing_hof }
+		value = 0
+		# Gate by liege tier.
+		## Count.
+		if = {
+			limit = { liege.highest_held_title_tier <= tier_county }
+			add = tiny_gold_value
+		}
+		## Duke.
+		else_if = {
+			limit = { liege.highest_held_title_tier <= tier_duchy }
+			add = minor_gold_value
+		}
+		## King or Emperor
+		else = { add = medium_gold_value }
 	}
 
 	# Adjust how much this swing costs due to Legitimacy
