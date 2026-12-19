@@ -394,12 +394,14 @@ hasan_sabbah.1022 = {
 	option = {
 		name = hasan_sabbah.1022.a
 		if = {
-			limit = {
-				character:1 ?= { is_alive = yes }
-			}
-			set_relation_friend = {
-				target = character:1
-				reason = friend_supported_my_claim
+			if = {
+				limit = {
+					can_set_relation_friend_trigger = { CHARACTER = character:1 }
+				}
+				set_relation_friend = {
+					target = character:1
+					reason = friend_supported_my_claim
+				}
 			}
 			hidden_effect = {
 				if = {
@@ -483,6 +485,7 @@ hasan_sabbah.1030 = {
 			rite = rite:nizari
 		}
 		exists = faith:shia.religious_head
+		owns_story_of_type = story_hasan
 	}
 
 	immediate = {
