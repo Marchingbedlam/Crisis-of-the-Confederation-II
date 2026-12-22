@@ -5,7 +5,7 @@
  game_concept_representatives: "Representatives"
  game_concept_represent: "Represent"
  game_concept_represents: "Represents"
- game_concept_representative_assembly_desc: "$game_concept_representative$ [assemblies|E] are comprised of [characters|E] who are elected to represent each [barony|E], [county|E], or [duchy|E] in the [realm|E]. [general_elections|E] occur according to the [ruler|E]'s [assembly_term_length|E] [law|E]. When an election concludes, the character with the [political_campaign|E] with the highest [campaign_strength|E] is elected to the seat."
+ game_concept_representative_assembly_desc: "A $game_concept_representative$ [assembly|E] is comprised of [characters|E] who are elected to represent each [barony|E], [county|E], or [duchy|E] in the [realm|E]. [general_elections|E] occur according to the [ruler|E]'s [assembly_term_length|E] [law|E]. When an election concludes, the character with the [political_campaign|E] with the highest [campaign_strength|E] is elected to the seat."
  
  game_concept_electoral_district: "Electoral District"
  game_concept_electoral_districts: "Electoral Districts"
@@ -60,6 +60,8 @@
  republic_assembly_composition_technocratic: "Major Members:\n$EFFECT_LIST_BULLET$[councillors|E]\nMinor Members:\n$EFFECT_LIST_BULLET$[technocratic_power_base_adj|E] [vassals|E]\n$EFFECT_LIST_BULLET$[church|E] [holders|E]\n\n #weak The [assembly|E] is made up of both local governments and the [ruler|E]'s [council|E]."
  republic_assembly_composition_theocratic: "Holy Synod"
  republic_assembly_composition_theocratic_effects: "Major Members:\n$EFFECT_LIST_BULLET$
+ IN_ASSEMBLY_GROUP_assembly_members: "Is an elected [representative|E]"
+ IN_ASSEMBLY_GROUP_party_leaders: "Is a party leader"
  
  assembly_term_length_law: "Assembly Term Length"
  assembly_term_length_law_singular: "$assembly_term_length_law$"
@@ -101,23 +103,4 @@
  freedom_of_thought_law_short: "Unrestricted"
  freedom_of_thought_law_effects: "[characters|E] of any [rite|E] can sit on the [assembly|E]."
  FREEDOM_OF_THOUGHT_LABEL: "$freedom_of_thought_law$"
- 
- campaign_for_assembly: "Campaign for Assembly"
- campaign_for_assembly_action: "Campaign to Represent"
- campaign_for_assembly_desc: "I will campaign to represent [SCHEME.GetNameNoTierNoTooltip] in the [assembly|E]"
- campaign_for_assembly_desc_general: "$game_concept_political_campaign_desc$"
- CAMPAIGN_FOR_ASSEMBLY_DESC: "You are elected to represent [TARGET_TITLE.GetNameNoTier] in the [assembly|E]"
- 
- start_assembly_campaign_interaction_non_barony: "Campaign for Assembly Seat #weak (Scheme)"
- start_assembly_campaign_interaction_non_barony.desc.puppet: "Order [puppet_or_actor.GetShortUIName] to begin a [political_campaign|E] to [represent|E] [target.GetNameNoTier] in the [recipient.GetPrimaryTitle.GetAdjective] [assembly|E]."
- start_assembly_campaign_interaction_non_barony.desc.other: "Announce a [political_campaign|E] to [represent|E] [target.GetNameNoTier] in the [recipient.GetPrimaryTitle.GetAdjective] [assembly|E]."
- HAS_ONGOING_ASSEMBLY_ELECTION: "Has an ongoing [general_election|E]"
- RECIPIENT_IS_LIEGE_OR_COURT_OWNER_OR_ABOVE: "Is a [vassal|E], [courtier|E], [guest|E], or below of [target_name.GetShortUIName]"
- DOMICILE_IS_IN_RECIPIENT_SUB_REALM: "[domicile|E] is in [target_name.GetShortUINamePossessive] [realm|E]"
- LIEGE_OR_COURT_OWNER_DOMICILE_IS_IN_RECIPIENT_SUB_REALM: "[liege|E] or [court_owner|E]'s [domicile|E] is in [target_name.GetShortUINamePossessive] [realm|E]"
- become_candidate_in_assembly_election.title.incumbent: "Re-Election Campaign"
- become_candidate_in_assembly_election.title.new: "Election Campaign"
- become_candidate_in_assembly_election.desc: "[candidate_name.GetShortUIName] announced a [political_campaign|E] to represent [riding_name.GetNameNoTier] [assembly_name.GetHolder.Custom('GetAssemblyInOn')] the [assembly_name.GetAdjective] [assembly_name.GetHolder.Custom('GetAssemblyName')|U]
- 
- endorse_assembly_campaign_interaction: "Endorse Political Campaign"
  

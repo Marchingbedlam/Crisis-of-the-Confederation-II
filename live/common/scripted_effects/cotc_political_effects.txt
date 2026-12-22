@@ -4,21 +4,14 @@
 		random_scheme = {
 			type = $CAMPAIGN_TYPE$
 			save_scope_as = campaign
+			scheme_target_title = { save_scope_as = riding }
 		}
 	}
 	$ENDORSER$ = { save_scope_as = endorser }
 	scope:campaign = {
 		custom_tooltip = {
 			add_to_variable_list = { name = endorsements target = $ENDORSER$ }
-			text = {
-				first_valid = {
-					triggered_desc = {
-						trigger = { scheme_type = campaign_for_assembly }
-						desc = ASSEMBLY_CAMPAIGN_ENDORSEMENT_TOOLTIP
-					}
-					desc = GENERIC_CAMPAIGN_ENDORSEMENT_TOOLTIP
-				}
-			}
+			text = $CAMPAIGN_TYPE$_ENDORSEMENT_TOOLTIP
 		}
 	}
 	# Inform various relevant characters
@@ -28,40 +21,42 @@
 	}
 	$ENDORSER$ = {
 		add_to_list = informed_characters
-		msg_endorsed_political_campaign = { STYLE = good CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+		hide_effect = { msg_endorsed_political_campaign = { STYLE = good CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
 	}
 	scope:actor ?= {
 		if = {
 			limit = { NOT = { is_in_list = informed_characters } }
 			add_to_list = informed_characters
-			msg_endorsed_political_campaign = { STYLE = good CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+			hide_effect = { msg_endorsed_political_campaign = { STYLE = good CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
 		}
 	}
 	scope:campaign = {
-		every_in_list = {
-			variable = rivals
-			scheme_owner = {
-				if = {
-					limit = { NOT = { is_in_list = informed_characters } }
-					add_to_list = informed_characters
-					msg_endorsed_political_campaign = { STYLE = bad CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+		hide_effect = {
+			every_in_list = {
+				variable = rivals
+				scheme_owner = {
+					if = {
+						limit = { NOT = { is_in_list = informed_characters } }
+						add_to_list = informed_characters
+						msg_endorsed_political_campaign = { STYLE = bad CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+					}
 				}
 			}
-		}
-		scheme_target_title = {
-			holder = {
-				if = {
-					limit = { NOT = { is_in_list = informed_characters } }
-					add_to_list = informed_characters
+			scheme_target_title = {
+				holder = {
 					if = {
-						limit = { opinion = { target = scope:candidate value >= 25 CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
-						msg_endorsed_political_campaign = { STYLE = good }
+						limit = { NOT = { is_in_list = informed_characters } }
+						add_to_list = informed_characters
+						if = {
+							limit = { opinion = { target = scope:candidate value >= 25 } }
+							msg_endorsed_political_campaign = { STYLE = good CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+						}
+						else_if = {
+							limit = { opinion = { target = scope:candidate value <= -25 } }
+							msg_endorsed_political_campaign = { STYLE = bad CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ }
+						}
+						else = { msg_endorsed_political_campaign = { STYLE = neutral CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
 					}
-					else_if = {
-						limit = { opinion = { target = scope:candidate value <= -25 CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
-						msg_endorsed_political_campaign = { STYLE = bad }
-					}
-					else = { msg_endorsed_political_campaign = { STYLE = neutral CAMPAIGN_TYPE = $CAMPAIGN_TYPE$ } }
 				}
 			}
 		}
@@ -74,6 +69,7 @@ msg_endorsed_political_campaign = {
 		desc = msg_endorsed_$CAMPAIGN_TYPE$.desc
 		left_icon = scope:candidate
 		right_icon = scope:endorser
+		scope:candidate = { custom_tooltip = $CAMPAIGN_TYPE$_endorsement_value_tooltip }
 	}
 }
 abolish_legislature_effect = {

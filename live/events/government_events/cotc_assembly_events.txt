@@ -26,6 +26,7 @@ cotc_assembly_events.100 = { # Elections called!
 	}
 	left_portrait = {
 		trigger = {
+			ROOT != scope:assembly_title.holder
 			scope:assembly_title.holder = liege
 			is_assembly_member = yes
 		}
@@ -70,7 +71,7 @@ cotc_assembly_events.101 = { # Inform characters that an election for a particul
 		}
 		name = cotc_assembly_events.101.a
 		become_candidate_in_assembly_election_effect = { CANDIDATE = ROOT ASSEMBLY = scope:assembly_title RIDING = scope:riding }
-		ai_will_do = {
+		ai_will_select = {
 			value = 25 # Strong bias because this is our job
 			add = assembly_stand_for_election_ai_value
 		}
@@ -81,7 +82,7 @@ cotc_assembly_events.101 = { # Inform characters that an election for a particul
 			var:riding = scope:riding
 		}
 		name = cotc_assembly_events.101.b
-		ai_will_do = {
+		ai_will_select = {
 			value = 0
 			add = assembly_do_not_stand_for_election_ai_value
 			if = { # Don't start a campaign if we've already got something cooking
@@ -111,15 +112,15 @@ cotc_assembly_events.102 = { # AI-only; consider running for election to the ass
 	
 	option = { # Run for election
 		name = cotc_assembly_events.102.a
-		start_assembly_election_campaign_effect = { CANDIDATE = ROOT ASSEMBLY = scope:assembly_title RIDING = scope:riding }
-		ai_will_do = {
+		become_candidate_in_assembly_election_effect = { CANDIDATE = ROOT ASSEMBLY = scope:assembly_title RIDING = scope:riding }
+		ai_will_select = {
 			value = 0
 			add = assembly_stand_for_election_ai_value
 		}
 	}
 	option = { # Don't run for election
 		name = cotc_assembly_events.102.b
-		ai_will_do = {
+		ai_will_select = {
 			value = 10 # Slight bias so that this wins if the character isn't inclined either way
 			add = assembly_do_not_stand_for_election_ai_value
 		}
@@ -134,7 +135,7 @@ scripted_effect cotc_assembly_events_110_msg = {
 				triggered_desc = {
 					trigger = {
 						scope:victor = {
-							has_variable = var:riding
+							has_variable = riding
 							var:riding = scope:riding
 						}
 					}
@@ -148,7 +149,7 @@ scripted_effect cotc_assembly_events_110_msg = {
 				triggered_desc = {
 					trigger = {
 						scope:victor = {
-							has_variable = var:riding
+							has_variable = riding
 							var:riding = scope:riding
 						}
 					}
@@ -168,7 +169,7 @@ cotc_assembly_events.110 = { # You were elected to an assembly!
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					has_variable = var:riding
+					has_variable = riding
 					var:riding = scope:riding
 					NOT = { exists = scope:runner_up }
 				}
@@ -176,7 +177,7 @@ cotc_assembly_events.110 = { # You were elected to an assembly!
 			}
 			triggered_desc = {
 				trigger = {
-					has_variable = var:riding
+					has_variable = riding
 					var:riding = scope:riding
 				}
 				desc = cotc_assembly_events.110.desc.incumbent
@@ -234,7 +235,7 @@ cotc_assembly_events.110 = { # You were elected to an assembly!
 	immediate = { add_to_list = all_candidates } # Suppress other election-related news
 	option = {
 		name = cotc_assembly_events.110.a
-		elect_candidate_to_assembly = { $ASSEMBLY$ = scope:assembly_title $RIDING$ = scope:riding }
+		elect_candidate_to_assembly = { ASSEMBLY = scope:assembly_title RIDING = scope:riding }
 		scope:riding.holder ?= { # Inform the ruler of our riding that we were elected
 			if = {
 				limit = { opinion = { target = scope:victor value >= 25 } }
@@ -255,7 +256,7 @@ cotc_assembly_events.111 = { # You lost an assembly election
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					has_variable = var:riding
+					has_variable = riding
 					var:riding = scope:riding
 				}
 				desc = cotc_assembly_events.111.desc.incumbent
@@ -329,7 +330,7 @@ cotc_assembly_events.111 = { # You lost an assembly election
 	}
 	option = {
 		name = cotc_assembly_events.111.a
-		resign_from_assembly = { $ASSEMBLY$ = scope:assembly_title }
+		resign_from_assembly = { ASSEMBLY = scope:assembly_title }
 	}
 }
 cotc_assembly_events.112 = { # General election resolved

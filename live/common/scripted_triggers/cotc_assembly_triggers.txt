@@ -3,7 +3,10 @@
 	$ASSEMBLY$ = { save_temporary_scope_as = temp_assembly }
 	custom_tooltip = {
 		text = IN_ASSEMBLY_GROUP_$GROUP$
-		$ASSEMBLY$ = { is_key_in_variable_map = { name = $GROUP$ target = scope:temp_char } }
+		$ASSEMBLY$ = {
+			has_variable_map = $GROUP$
+			is_key_in_variable_map = { name = $GROUP$ target = scope:temp_char }
+		}
 	}
 }
 eligible_assembly_candidate_trigger = {
@@ -149,6 +152,7 @@ eligible_candidate_for_target_riding = {
 				}
 			}
 		}
+		trigger_else = { always = no }
 	}
 }
 eligible_legislator_candidate_trigger = {

@@ -105,7 +105,7 @@ assembly_election_score_by_county = {
 					multiply = 5
 				}
 			}
-			multiply = scope:temp_rite.fervor
+			scope:temp_rite = { faith = { multiply = fervor } }
 			divide = 100
 		}
 		# Opinion of candidate's personality
@@ -151,7 +151,7 @@ assembly_election_score_by_county = {
 		}
 		# Skill effects
 		if = {
-			limit = { scope:temp_rite = { has_doctrine = doctrine_military_power } }
+			limit = { scope:temp_rite = { rite_has_doctrine = doctrine_military_power } }
 			add = {
 				value = martial
 				subtract = 10
@@ -159,7 +159,7 @@ assembly_election_score_by_county = {
 			}
 		}
 		if = {
-			limit = { scope:temp_rite = { has_doctrine = doctrine_commercial_power } }
+			limit = { scope:temp_rite = { rite_has_doctrine = doctrine_commercial_power } }
 			add = {
 				value = stewardship
 				subtract = 10
@@ -170,8 +170,8 @@ assembly_election_score_by_county = {
 			limit = {
 				scope:temp_rite = {
 					OR = {
-						has_doctrine = doctrine_technocratic_power
-						has_doctrine = doctrine_theocratic_power
+						rite_has_doctrine = doctrine_technocratic_power
+						rite_has_doctrine = doctrine_theocratic_power
 					}
 				}
 			}
@@ -187,7 +187,7 @@ assembly_election_score_by_county = {
 			divide = {
 				value = 2
 				if = {
-					limit = { scope:temp_rite = { has_doctrine = doctrine_particularism } }
+					limit = { scope:temp_rite = { rite_has_doctrine = doctrine_particularism } }
 					multiply = 5
 				}
 			}
@@ -198,11 +198,11 @@ assembly_election_score_by_county = {
 				OR = {
 					AND = {
 						is_male_cotc = no
-						scope:temp_rite = { has_doctrine = doctrine_gender_male_dominated }
+						scope:temp_rite = { rite_has_doctrine = doctrine_gender_male_dominated }
 					}
 					AND = {
 						is_female_cotc = no
-						scope:temp_rite = { has_doctrine = doctrine_gender_female_dominated }
+						scope:temp_rite = { rite_has_doctrine = doctrine_gender_female_dominated }
 					}
 				}
 			}
@@ -211,22 +211,15 @@ assembly_election_score_by_county = {
 	}
 }
 assembly_endorsement_score = { # How valuable is your endorsement of this assembly candidate?
-	scope:candidate.var:political_campaign ?= {
-		if = {
-			limit = { NOT = { exists = scope:riding } }
-			scheme_target_title = { save_temporary_scope_as = scope:riding }
-		}
-	}
 	add = 100
+	scope:candidate.var:political_campaign.scheme_target_title = { save_temporary_scope_as = riding }
 	add = {
 		every_sub_realm_county = {
 			limit = {
-				scope:riding ?= {
-					OR = {
-						this = PREV
-						is_de_facto_liege_or_above_target = PREV
-						target_is_de_facto_liege_or_above = PREV
-					}
+				OR = {
+					this = scope:riding
+					is_de_facto_liege_or_above_target = scope:riding
+					target_is_de_facto_liege_or_above = scope:riding
 				}
 			}
 			add = popular_opinion
@@ -234,12 +227,10 @@ assembly_endorsement_score = { # How valuable is your endorsement of this assemb
 		divide = {
 			every_sub_realm_county = {
 				limit = {
-					scope:riding ?= {
-						OR = {
-							this = PREV
-							is_de_facto_liege_or_above_target = PREV
-							target_is_de_facto_liege_or_above = PREV
-						}
+					OR = {
+						this = scope:riding
+						is_de_facto_liege_or_above_target = scope:riding
+						target_is_de_facto_liege_or_above = scope:riding
 					}
 				}
 				add = 1
@@ -261,6 +252,10 @@ assembly_endorsement_score = { # How valuable is your endorsement of this assemb
 	min = 50
 	max = 200
 	divide = 100
+}
+campaign_for_assembly_endorsement_display = {
+	add = assembly_endorsement_score
+	subtract = 1
 }
 assembly_stand_for_election_cost = {
 	add = 10
@@ -445,7 +440,7 @@ county_election_score = { # Returns scope:temp_candidate's popularity in the sco
 		}
 		# Skill effects
 		if = {
-			limit = { scope:temp_faith = { has_doctrine = doctrine_military_power } }
+			limit = { scope:temp_faith = { rite_has_doctrine = doctrine_military_power } }
 			add = {
 				value = martial
 				subtract = 10
@@ -453,7 +448,7 @@ county_election_score = { # Returns scope:temp_candidate's popularity in the sco
 			}
 		}
 		if = {
-			limit = { scope:temp_faith = { has_doctrine = doctrine_commercial_power } }
+			limit = { scope:temp_faith = { rite_has_doctrine = doctrine_commercial_power } }
 			add = {
 				value = stewardship
 				subtract = 10
@@ -464,8 +459,8 @@ county_election_score = { # Returns scope:temp_candidate's popularity in the sco
 			limit = {
 				scope:temp_faith = {
 					OR = {
-						has_doctrine = doctrine_technocratic_power
-						has_doctrine = doctrine_theocratic_power
+						rite_has_doctrine = doctrine_technocratic_power
+						rite_has_doctrine = doctrine_theocratic_power
 					}
 				}
 			}
@@ -481,7 +476,7 @@ county_election_score = { # Returns scope:temp_candidate's popularity in the sco
 			divide = {
 				value = 2
 				if = {
-					limit = { scope:temp_faith = { has_doctrine = doctrine_particularism } }
+					limit = { scope:temp_faith = { rite_has_doctrine = doctrine_particularism } }
 					multiply = 5
 				}
 			}
@@ -492,11 +487,11 @@ county_election_score = { # Returns scope:temp_candidate's popularity in the sco
 				OR = {
 					AND = {
 						is_male_cotc = no
-						scope:temp_faith = { has_doctrine = doctrine_gender_male_dominated }
+						scope:temp_faith = { rite_has_doctrine = doctrine_gender_male_dominated }
 					}
 					AND = {
 						is_female_cotc = no
-						scope:temp_faith = { has_doctrine = doctrine_gender_female_dominated }
+						scope:temp_faith = { rite_has_doctrine = doctrine_gender_female_dominated }
 					}
 				}
 			}

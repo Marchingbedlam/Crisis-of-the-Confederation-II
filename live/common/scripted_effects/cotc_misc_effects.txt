@@ -396,7 +396,7 @@ trigger_event_on_next_month = {
 create_sub_realm_character_list = {
 	# Clear the existing list
 	every_in_list = {
-		name = $NAME$
+		list = $NAME$
 		remove_from_list = $NAME$
 	}
 	# Add self and courtiers/guests
@@ -409,9 +409,9 @@ create_sub_realm_character_list = {
 	}
 	# Domicile owners living in the sub realm
 	every_sub_realm_county = {
-		every_sub_realm_province = {
+		every_county_province = {
 			every_province_domicile = {
-				holder = {
+				owner = {
 					add_to_list = $NAME$
 					every_courtier_or_guest = { add_to_list = $NAME$ }
 				}

@@ -25,8 +25,8 @@ GetAssemblyName = {
 	}
 	text = {
 		trigger = {
-			has_realm_law = democratic_assembly
-			government_has_flag = government_is_presidential
+			has_realm_law_flag = democratic_assembly
+			government_has_flag = government_is_federal
 		}
 		localization_key = congress_custom_loc
 	}
@@ -55,7 +55,17 @@ GetAssemblyName = {
 GetAssemblyArticle = {
 	type = character
 	text = {
-		trigger = { has_realm_law_flag = democratic_assembly }
+		trigger = {
+			has_realm_law_flag = democratic_assembly
+			government_has_flag = government_is_parliamentary
+		}
+		localization_key = blank_custom_loc
+	}
+	text = {
+		trigger = {
+			has_realm_law_flag = democratic_assembly
+			government_has_flag = government_is_federal
+		}
 		localization_key = blank_custom_loc
 	}
 	text = { localization_key = "the_prefix_custom_loc" }
@@ -86,7 +96,7 @@ GetAssemblyMemberName = {
 	text = {
 		trigger = {
 			has_realm_law = democratic_assembly
-			government_has_flag = government_is_presidential
+			government_has_flag = government_is_federal
 		}
 		localization_key = representative_custom_loc
 	}
@@ -124,7 +134,7 @@ GetAssemblyMemberNamePlural = {
 	text = {
 		trigger = {
 			has_realm_law = democratic_assembly
-			government_has_flag = government_is_presidential
+			government_has_flag = government_is_federal
 		}
 		localization_key = representatives_custom_loc
 	}
@@ -164,6 +174,21 @@ GetAssemblyInOn = {
 		localization_key = on_custom_loc
 	}
 	text = { localization_key = in_custom_loc }
+}
+GetAssemblyRidingTier = {
+	type = character
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_elected_barony }
+		localization_key = "[barony|E]"
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_elected_county }
+		localization_key = "[county|E]"
+	}
+	text = {
+		trigger = { has_realm_law = republic_assembly_composition_elected_duchy }
+		localization_key = "[duchy|E]"
+	}
 }
 
 # Goes on the title attached to the legislature

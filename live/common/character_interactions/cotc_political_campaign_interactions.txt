@@ -39,7 +39,7 @@
 			trigger_if = {
 				limit = { is_ai = no }
 				is_capable_adult = yes
-				is_prisoner = no
+				is_imprisoned = no
 				is_ruler = yes
 			}
 		}
@@ -47,7 +47,7 @@
 		scope:campaign = {
 			custom_tooltip = {
 				NOT = { is_target_in_variable_list = { name = endorsements target = scope:puppet_or_actor } }
-				desc = HAS_NOT_ALREADY_ENDORSED_CAMPAIGN
+				text = HAS_NOT_ALREADY_ENDORSED_CAMPAIGN
 			}
 			custom_tooltip = {
 				NOT = {
@@ -56,7 +56,7 @@
 						is_target_in_variable_list = { name = endorsements target = scope:puppet_or_actor }
 					}
 				}
-				desc = HAS_NOT_ALREADY_ENDORSED_RIVAL
+				text = HAS_NOT_ALREADY_ENDORSED_RIVAL
 			}
 		}
 	}
@@ -175,7 +175,7 @@ start_assembly_campaign_interaction_non_barony = { # Start a campaign to represe
 	can_be_picked_title = { eligible_candidate_for_target_riding = { CANDIDATE = scope:puppet_or_actor RIDING = scope:target ASSEMBLY = scope:recipient.primary_title } }
 	
 	auto_accept = yes
-	on_accept = { start_assembly_election_campaign_effect = { CANDIDATE = scope:puppet_or_actor RIDING = scope:target ASSEMBLY = scope:recipient.primary_title } }
+	on_accept = { become_candidate_in_assembly_election_effect = { CANDIDATE = scope:puppet_or_actor RIDING = scope:target ASSEMBLY = scope:recipient.primary_title } }
 	
 	# The AI should never actually do this interaction on its own; AI election campaigns are started by event
 	ai_frequency_by_tier = {

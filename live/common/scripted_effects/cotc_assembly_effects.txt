@@ -20,7 +20,7 @@ initiate_general_election = {
 	# Announce the election
 	create_sub_realm_character_list = { NAME = sub_realm_characters }
 	every_in_list = {
-		name = sub_realm_characters
+		list = sub_realm_characters
 		trigger_event = cotc_assembly_events.100
 	}
 }
@@ -65,24 +65,28 @@ build_assembly_candidate_list_recursive = {
 			add_to_list = prospective_candidates
 		}
 	}
-	switch = {
-		trigger = tier
-		tier_county = { every_county_province = { province_title ?= { build_assembly_candidate_list_recursive = { RIDING = $RIDING$ } } } }
-		tier_duchy = {
-			save_temporary_scope_as = temp_duchy
-			holder = {
-				top_liege = {
-					every_sub_realm_county = {
-						limit = { target_is_de_jure_liege_or_above = scope:temp_duchy }
-						build_assembly_candidate_list_recursive = { RIDING = $RIDING$ }
-					}
+	if = {
+		limit = { tier = tier_county }
+		every_county_province = { barony ?= { build_assembly_candidate_list_recursive = { RIDING = $RIDING$ } } }
+	}
+	else_if = {
+		limit = { tier = tier_duchy }
+		save_temporary_scope_as = temp_duchy
+		holder = {
+			top_liege = {
+				every_sub_realm_county = {
+					limit = { target_is_de_jure_liege_or_above = scope:temp_duchy }
+					build_assembly_candidate_list_recursive = { RIDING = $RIDING$ }
 				}
 			}
 		}
 	}
 }
 become_candidate_in_assembly_election_effect = {
+	$RIDING$ = { save_temporary_scope_as = riding_name }
+	$ASSEMBLY$ = { save_temporary_scope_as = assembly_name }
 	$CANDIDATE$ = {
+		save_temporary_scope_as = candidate_name
 		every_scheme = { # Abort any existing political schemes to make room
 			limit = { is_scheme_category = political }
 			invalidate_scheme = yes
@@ -104,7 +108,7 @@ become_candidate_in_assembly_election_effect = {
 				set_variable = { name = assembly value = $ASSEMBLY$ } # Set our target assembly...
 				set_variable = { name = political_campaign_strength value = 1.0 } # ...and also our starting campaign strength
 			}
-			set_variable = { name = political_campaign target = scope:new_scheme } # Allows us to reference this easily later on
+			set_variable = { name = political_campaign value = scope:new_scheme } # Allows us to reference this easily later on
 		}
 	}
 	if = { # If this was a puppet action, inform the puppeteer
@@ -152,13 +156,13 @@ become_candidate_in_assembly_election_announcement_effect = {
 	$RIDING$ = { save_temporary_scope_as = riding_name }
 	$ASSEMBLY$ = { save_temporary_scope_as = assembly_name }
 	send_interface_message = {
-		msg_started_political_campaign_$STYLE$
+		type = msg_started_political_campaign_$STYLE$
 		title = {
 			first_valid = {
 				triggered_desc = {
 					trigger = {
 						$CANDIDATE$ = {
-							has_variable = var:riding
+							has_variable = riding
 							var:riding = $RIDING$
 						}
 					}
@@ -191,7 +195,7 @@ resolve_general_election = {
 		trigger_event = cotc_assembly_events.112
 	}
 	every_in_list = { # Remove any incumbents we somehow missed
-		name = incumbents
+		list = incumbents
 		limit = { is_assembly_member = no }
 		resign_from_assembly = { ASSEMBLY = PREV }
 	}
@@ -304,7 +308,7 @@ elect_candidate_to_assembly = {
 	set_variable = { name = riding value = $RIDING$ }
 }
 resign_from_assembly = {
-	$ASSEMBLY$ = { remove_key_from_variable_map = { name = assembly_members key = PREV } }
+	$ASSEMBLY$ = { remove_from_variable_map = { name = assembly_members key = PREV } }
 	if = {
 		limit = {
 			is_landed = no
@@ -340,6 +344,12 @@ select_starting_assembly_member = {
 				title_province = { add_province_inhabitants_to_initial_candidates_list = { ASSEMBLY = $ASSEMBLY$ } }
 			}
 		}
+	}
+	# Create a new candidate if there isn't one already
+	if = {
+		limit = { NOT = { has_variable_list = candidates } }
+		create_new_politician_effect = yes
+		add_to_variable_list = { name = candidates target = scope:new_politician }
 	}
 	# Elect the initial assembly member
 	ordered_in_list  = {
